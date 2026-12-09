@@ -464,7 +464,8 @@ const money=n=>'GH₵ '+Number(n||0).toLocaleString('en-GH');
 const uid=()=>Math.random().toString(36).slice(2,9);
 
 const SERVICE_KEYS=[['weddings','Weddings'],['couples','Pre-wedding'],['portraits','Portraits'],['events','Events'],['corporate','Corporate'],['graduations','Graduations'],['video','Video']];
-const SERVICE_LIST=['Wedding photography & video','Pre-wedding & engagement','Portraits','Events & special occasions','Corporate & professional','Graduations','Commercial & promotional video','Not sure yet'];
+const SERVICE_LIST=['Wedding Photography & Video','Pre-Wedding & Engagement','Portraits','Events & Special Occasions','Corporate & Professional','Graduations','Commercial & Promotional Video','Not Sure Yet'];
+const tc=s=>String(s??'').replace(/(^|[\s\-\/(&])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
 const P=(name,price,features,featured)=>({id:uid(),name,price,featured:!!featured,features});
 const DEFAULT={
  settings:{depositAmount:300,currency:"GHS",sheetsWebhookUrl:""},
@@ -565,12 +566,12 @@ let rw=0;addEventListener('resize',()=>{const w=$('#grid').clientWidth;if(Math.a
 let io;function observe(els){ if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
   io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach((e,i)=>{e.style.transitionDelay=(i%3)*80+'ms';io.observe(e)})}
 function renderServices(){
-  $('#svcList').innerHTML=S.c.services.map((s,i)=>`<div class="svc-item ${s.tag===S.tab?'on':''}" data-tag="${s.tag}" tabindex="0" role="button"><h3 data-path="services.${i}.title">${esc(s.title)}</h3><p data-path="services.${i}.text">${esc(s.text)}</p></div>`).join('');
+  $('#svcList').innerHTML=S.c.services.map((s,i)=>`<div class="svc-item ${s.tag===S.tab?'on':''}" data-tag="${s.tag}" tabindex="0" role="button"><h3 data-path="services.${i}.title" data-tc="1">${esc(tc(s.title))}</h3><p data-path="services.${i}.text">${esc(s.text)}</p></div>`).join('');
   renderPkgs();
 }
 function renderPkgs(anim){
   const list=S.c.pricingByCategory[S.tab]||[];const el=$('#pkgs');
-  el.innerHTML=list.map((p,i)=>`<article class="pkg ${p.featured?'feat':''}" data-i="${i}">${p.featured?'<span class="tag">Most popular</span>':''}<div class="pkg-top"><h4>${esc(p.name)}</h4><div class="price"><small>from</small>${money(p.price)}</div></div><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><button class="btn ghost pick" data-act="pick">Book this</button><div class="edit-tools"><button data-act="pkg-edit">Edit</button><button data-act="pkg-del">Remove</button></div></article>`).join('')||'<p class="note">Pricing for this service is coming soon. Send us a request and we will quote you.</p>';
+  el.innerHTML=list.map((p,i)=>`<article class="pkg ${p.featured?'feat':''}" data-i="${i}">${p.featured?'<span class="tag">Most Popular</span>':''}<div class="pkg-top"><h4>${esc(tc(p.name))}</h4><div class="price"><small>From</small>${money(p.price)}</div></div><ul>${p.features.map(f=>`<li>${esc(tc(f))}</li>`).join('')}</ul><button class="btn ghost pick" data-act="pick">Book This</button><div class="edit-tools"><button data-act="pkg-edit">Edit</button><button data-act="pkg-del">Remove</button></div></article>`).join('')||'<p class="note">Pricing for this service is coming soon. Send us a request and we will quote you.</p>';
   if(anim){el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')}
 }
 function renderAbout(){
@@ -593,7 +594,7 @@ function curPkg(){const v=$('#f-pkg').value;return v===''?null:pkgList()[+v]||nu
 function updDep(){const p=curPkg();$('#depAmt').textContent=p?money(Math.round(p.price/2)):'Choose a package';
   $('#depNote').textContent=p?`50% of ${money(p.price)}. The balance is settled before the day.`:'Half of your package price, worked out for you.'}
 function fillPkgs(){const sel=$('#f-pkg'),cur=sel.value,l=pkgList(),has=SERVICE_LIST.indexOf($('#f-service').value)>-1&&SERVICE_LIST.indexOf($('#f-service').value)<7;
-  sel.innerHTML=`<option value="">${has?'Choose a package':($('#f-service').value?'Not sure yet? Chat with Kofi below':'Choose a service first')}</option>`+l.map((p,j)=>`<option value="${j}">${esc(p.name)}, ${money(p.price)}</option>`).join('');
+  sel.innerHTML=`<option value="">${has?'Choose a package':($('#f-service').value?'Not sure yet? Chat with Kofi below':'Choose a service first')}</option>`+l.map((p,j)=>`<option value="${j}">${esc(tc(p.name))}, ${money(p.price)}</option>`).join('');
   if(cur!==''&&l[+cur])sel.value=cur;updDep()}
 function renderForm(){
   const sel=$('#f-service'),cur=sel.value;
@@ -638,7 +639,7 @@ document.addEventListener('keydown',e=>{
   if($('#lb').classList.contains('open')){if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')stepLb(1);if(e.key==='ArrowLeft')stepLb(-1)}
   if(e.key==='Escape')closeModal();
 });
-document.addEventListener('focusout',e=>{const el=e.target;if(S.admin&&el.dataset&&el.dataset.path){const v=el.innerText.trim();if(v!==String(get(el.dataset.path))){set(el.dataset.path,v);save()}}});
+document.addEventListener('focusout',e=>{const el=e.target;if(S.admin&&el.dataset&&el.dataset.path){let v=el.innerText.trim();if(el.dataset.tc)v=tc(v);if(v!==String(get(el.dataset.path))){set(el.dataset.path,v);save()}}});
 
 /* lightbox */
 function openLb(i){S.lbi=i;showLb();$('#lb').classList.add('open');document.body.style.overflow='hidden'}
@@ -665,7 +666,7 @@ function pkgModal(i){
   const p=i>-1?S.c.pricingByCategory[S.tab][i]:{name:'',price:'',featured:false,features:[]};
   openModal(`<h3>${i>-1?'Edit package':'New package'}</h3><div class="field"><label>Name</label><input id="m-name" value="${esc(p.name)}"></div><div class="field"><label>Price (GH₵)</label><input id="m-price" type="number" value="${esc(p.price)}"></div><div class="field"><label>Features, one per line</label><textarea id="m-feat" rows="5" style="border:1px solid var(--light-gray);padding:8px">${esc(p.features.join('\n'))}</textarea></div><label style="font-size:14px"><input type="checkbox" id="m-feat2" ${p.featured?'checked':''}> Mark as most popular</label><div class="actions"><button class="btn" id="m-save">Save</button><button class="btn ghost" id="m-x" style="color:var(--carbon)">Cancel</button></div>`);
   $('#m-x').onclick=closeModal;
-  $('#m-save').onclick=()=>{const o={id:p.id||uid(),name:$('#m-name').value.trim()||'Package',price:+$('#m-price').value||0,featured:$('#m-feat2').checked,features:$('#m-feat').value.split('\n').map(s=>s.trim()).filter(Boolean)};
+  $('#m-save').onclick=()=>{const o={id:p.id||uid(),name:tc($('#m-name').value.trim()||'Package'),price:+$('#m-price').value||0,featured:$('#m-feat2').checked,features:$('#m-feat').value.split('\n').map(s=>tc(s.trim())).filter(Boolean)};
     const l=S.c.pricingByCategory[S.tab]=S.c.pricingByCategory[S.tab]||[];if(i>-1)l[i]=o;else l.push(o);closeModal();commit()};
 }
 function settingsModal(){const s=S.c.settings,c=S.c.contact;
@@ -784,7 +785,7 @@ function dReq(){
   const people=[[D.ownerEmail,'Owner'],...D.team.map(t=>[t.id,t.name||t.id])].filter(p=>p[0]);
   return '<h2>Requests</h2>'+(D.rows.length?D.rows.map(b=>`<div class="drow s-${esc(b.status)}" data-id="${b.id}"><div class="top"><strong style="font-weight:500">${esc(b.name)}</strong><span class="tag st st-${esc(b.status)}">${b.status==='approved'||b.status==='paid'?'✓ ':''}${badge[b.status]||esc(b.status)}</span></div><div class="meta">${esc(b.service)}${b.package?' · '+esc(b.package)+' ('+money(b.price)+')':''}<br>${esc(b.date||'No date')} · ${esc(b.location||'No location')}<br>${esc(b.phone)} · ${esc(b.email)}${b.message?'<br>“'+esc(b.message.slice(0,160))+'”':''}${b.approvedBy?'<br>Approved by '+esc(teamName(b.approvedBy)):''}${b.status==='denied'?'<br>Denied'+(b.denyReason?': '+esc(b.denyReason):'')+(b.deniedBy?' by '+esc(teamName(b.deniedBy)):''):''}${b.date&&b.status!=='paid'&&(cl[b.date]>1||(b.status==='new'&&cl[b.date]>=1))?'<br><span class="warn">Another booking is already on this date</span>':''}</div>
   <div class="bar"><span class="meta">Handled by</span><select data-rq="assign" ${can('approve')?'':'disabled'}><option value="">Nobody yet</option>${people.map(p=>`<option value="${esc(p[0])}" ${b.handledBy===p[0]?'selected':''}>${esc(p[1])}</option>`).join('')}</select></div>
-  <div class="bar">${b.status==='denied'?(can('approve')?'<button class="admin-btn" data-rq="purge">Delete permanently</button>':''):b.status==='paid'?`<span class="meta">Paid GH₵ ${Number(b.deposit).toLocaleString()} · ${esc(b.payRef)}</span>`:can('approve')?`<span class="meta">Deposit GH₵</span><input class="dep-in" type="number" value="${esc(b.deposit)}" style="width:100px">${b.status==='new'?'<button class="admin-btn go" data-rq="approve">Approve</button>':'<button class="admin-btn" data-rq="update">Update amount</button><button class="admin-btn" data-rq="copy">Copy pay link</button><button class="admin-btn" data-rq="mail">Email pay link</button><button class="admin-btn" data-rq="wa">Send on WhatsApp</button>'}`:''}${can('approve')&&b.status!=='paid'&&b.status!=='denied'?'<button class="admin-btn no" data-rq="deny">Deny</button>':''}</div></div>`).join(''):'<p class="note">No requests yet.</p>')}
+  <div class="bar">${b.status==='denied'?(can('approve')?'<button class="admin-btn" data-rq="purge">Delete</button>':''):b.status==='paid'?`<span class="meta">Paid GH₵ ${Number(b.deposit).toLocaleString()} · ${esc(b.payRef)}</span>`:can('approve')?`<span class="meta">Deposit GH₵</span><input class="dep-in" type="number" value="${esc(b.deposit)}" style="width:100px">${b.status==='new'?'<button class="admin-btn go" data-rq="approve">Approve</button>':'<button class="admin-btn" data-rq="update">Update amount</button><button class="admin-btn" data-rq="copy">Copy pay link</button><button class="admin-btn" data-rq="mail">Email pay link</button><button class="admin-btn" data-rq="wa">Send on WhatsApp</button>'}`:''}${can('approve')&&b.status!=='paid'&&b.status!=='denied'?'<button class="admin-btn no" data-rq="deny">Deny</button>':''}${can('approve')&&b.status!=='denied'?'<button class="admin-btn" data-rq="purge">Delete</button>':''}</div></div>`).join(''):'<p class="note">No requests yet.</p>')}
 function dTeam(){
   return `<h2>Team</h2><p class="note" style="margin-bottom:18px">You decide what each person can do. They create a login with the same email from "Team login" on the website, and the dashboard opens for them automatically.</p>
   ${D.team.map(t=>`<div class="drow" data-email="${esc(t.id)}"><div class="top"><strong style="font-weight:500">${esc(t.name||t.id)}</strong><span class="meta">${esc(t.id)}</span></div><div class="perms">${PERM_LABELS.map(([k,l])=>`<label><input type="checkbox" data-perm="${k}" ${t.perms&&t.perms[k]?'checked':''}> ${l}</label>`).join('')}</div><div class="bar"><button class="admin-btn" data-tm="del">Remove from team</button></div></div>`).join('')||'<p class="note">No team members yet.</p>'}
@@ -817,7 +818,7 @@ function bindDash(el){
       else if(act==='copy'){await navigator.clipboard.writeText(payLink(id));toast('Pay link copied')}
       else if(act==='wa'){open(waLink(b.phone,`Hello ${b.name.split(' ')[0]}, your Gray Capture request is approved. Pay your deposit of GH₵ ${Number(row.querySelector('.dep-in').value).toLocaleString()} here, no need to fill the form again: ${payLink(id)}`),'_blank')}
       else if(act==='deny'){denyModal(b)}
-      else if(act==='purge'&&confirm('Delete this request for good?')){await db.collection('bookings').doc(id).delete();logAct('Deleted the request from '+b.name);renderDash('requests',true)}
+      else if(act==='purge'&&confirm(b.status==='paid'?'This booking has a paid deposit. Deleting removes it from this list only. The payment stays in your Paystack dashboard. Delete it?':'Delete this booking for good?')){await db.collection('bookings').doc(id).delete();logAct('Deleted the request from '+b.name);renderDash('requests',true)}
     }catch(err){toast('Could not do that: '+(err.code||err.message))}};
   el.onchange=async e=>{const t=e.target;
     try{
