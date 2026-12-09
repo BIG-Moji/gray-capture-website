@@ -91,6 +91,17 @@ section{padding-block:clamp(72px,11vw,150px)}
 .perms{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px}
 .perms label{display:flex;gap:6px;align-items:center;cursor:pointer}
 .banner{border:1px solid var(--olive);padding:12px 16px;font-size:14px;margin-bottom:20px;color:var(--light-gray)}
+.tag.st{padding:3px 10px;border:1px solid var(--line);letter-spacing:.1em}
+.tag.st-approved{color:#9fe3b8;border-color:#3f8f63;background:rgba(63,143,99,.2);font-weight:700}
+.tag.st-paid{color:#fff;background:#2f7d52;border-color:#2f7d52;font-weight:700}
+.tag.st-new{color:var(--ivory);border-color:var(--soft-gray)}
+.tag.st-denied{color:#e5a396;border-color:#7a4a43;background:rgba(122,74,67,.18)}
+.drow.s-approved,.drow.s-paid{border-left:3px solid #4fb27a}
+.drow.s-denied{border-left:3px solid #9a5b50;opacity:.85}
+.dash .admin-btn.go{background:#2f7d52;border-color:#2f7d52;color:#fff;font-weight:500}
+.dash .admin-btn.go:hover{background:#3a9163}
+.dash .admin-btn.no{color:#e5a396;border-color:#7a4a43}
+.dash .admin-btn.no:hover{border-color:#e5a396}
 @media (max-width:700px){.stats{grid-template-columns:1fr}}
 /* faq */
 .faq{margin-top:40px;border-top:1px solid var(--line);max-width:820px}
@@ -276,7 +287,7 @@ footer{padding:70px 0 34px}
 .modal.open{display:flex}
 .card{background:var(--ivory);color:var(--carbon);width:min(480px,100%);max-height:90vh;overflow:auto;padding:32px;display:grid;gap:16px}
 .card h3{font-size:30px}
-.card .field input,.card .field select{color:var(--carbon);border-color:var(--light-gray)}
+.card .field input,.card .field select,.card .field textarea{color:var(--carbon);border-color:var(--light-gray);background:transparent}
 .card .field label,.card p.s{color:var(--mid-gray);font-size:13px}
 .toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-20px);background:var(--ivory);color:var(--carbon);padding:12px 20px;font-size:14px;z-index:99;opacity:0;pointer-events:none;transition:.4s var(--ease);box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -497,7 +508,7 @@ function get(p){return p.split('.').reduce((o,k)=>o?.[k],S.c)}
 function set(p,v){const ks=p.split('.');let o=S.c;ks.slice(0,-1).forEach(k=>o=o[k]);o[ks.at(-1)]=v}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
 function save(){ if(!DOC) return Promise.resolve(); return DOC.set(S.c).then(()=>toast('Saved')).catch(e=>toast('Could not save: '+(e.code||e.message))) }
-function commit(){save();renderAll()}
+let lastLog=0;function commit(){save();renderAll();if(S.admin&&Date.now()-lastLog>6e5){lastLog=Date.now();logAct('Updated the website')}}
 const opt=(u,w)=>u&&u.includes('res.cloudinary.com')?u.replace('/upload/','/upload/f_auto,q_auto,w_'+w+'/'):u;
 
 /* upload */
@@ -724,23 +735,38 @@ async function resolveRole(u){
   }catch(e){console.warn('role',e);ROLE.owner=true;ROLE.legacy=true}
   return ROLE}
 const todayISO=()=>new Date().toISOString().slice(0,10);
+function logAct(text){ if(!db||!ROLE.email)return; try{db.collection('activity').add({at:firebase.firestore.FieldValue.serverTimestamp(),by:ROLE.email,text}).catch(()=>{})}catch(e){} }
+const mail=(tpl,p)=>emailjs.send(EMAILJS.serviceId,tpl,p);
+const mailBase=b=>({name:b.name,email:b.email,phone:b.phone,service:b.service+(b.package?' · '+b.package:''),date:b.date||'Not set',location:b.location||'Not set'});
+function setBadge(){const n=D.rows.filter(r=>r.status==='new').length;document.title=(n?`(${n}) `:'')+'Gray Capture | Photo and Video, Accra'}
+function listenBookings(){ if(D.unsub||!can('viewRequests'))return; let first=true;
+  D.unsub=db.collection('bookings').orderBy('createdAt','desc').limit(100).onSnapshot(sn=>{
+    D.rows=sn.docs.map(x=>({id:x.id,...x.data()}));setBadge();
+    if(!first)sn.docChanges().forEach(c=>{if(c.type==='added'&&c.doc.data().status==='new'&&!c.doc.metadata.hasPendingWrites){const n=c.doc.data().name;toast('New request from '+n);
+      try{if('Notification' in window&&Notification.permission==='granted')new Notification('New booking request',{body:n+' · '+(c.doc.data().service||'')})}catch(e){}}});
+    first=false;
+    const el=$('#dash');if(!el.hidden&&['overview','requests'].includes(D.tab)&&!el.contains(document.activeElement&&['INPUT','SELECT'].includes(document.activeElement.tagName)?document.activeElement:null))renderDash(D.tab,false)},e=>console.warn('listen',e))}
+function stopListen(){if(D.unsub){D.unsub();D.unsub=null}}
 async function loadDash(){
   if(can('viewRequests')){try{const sn=await db.collection('bookings').orderBy('createdAt','desc').limit(100).get();D.rows=sn.docs.map(x=>({id:x.id,...x.data()}))}catch(e){D.rows=[];D.err=e.code||e.message}}
-  try{const sn=await db.collection('team').get();D.team=sn.docs.map(x=>({id:x.id,...x.data()}))}catch(e){D.team=[]}}
+  try{const sn=await db.collection('team').get();D.team=sn.docs.map(x=>({id:x.id,...x.data()}))}catch(e){D.team=[]}
+  if(ROLE.owner){try{const sn=await db.collection('activity').orderBy('at','desc').limit(60).get();D.act=sn.docs.map(x=>x.data())}catch(e){D.act=[]}}
+  setBadge();listenBookings()}
 function openDash(tab){const el=$('#dash');el.hidden=false;document.body.style.overflow='hidden';renderDash(tab||D.tab||'overview',true)}
-function closeDash(){$('#dash').hidden=true;document.body.style.overflow=''}
+function closeDash(){stopListen();$('#dash').hidden=true;document.body.style.overflow=''}
 async function renderDash(tab,reload){
   D.tab=tab;const el=$('#dash');
   if(reload){el.innerHTML='<div class="dmain" style="padding-top:80px"><p class="note">Loading…</p></div>';await loadDash()}
   const any=ROLE.owner||Object.values(ROLE.perms).some(Boolean);
-  const tabs=[['overview','Overview',any],['requests','Requests',can('viewRequests')],['team','Team',ROLE.owner]].filter(t=>t[2]);
+  const tabs=[['overview','Overview',any],['requests','Requests',can('viewRequests')],['team','Team',ROLE.owner],['activity','Activity',ROLE.owner]].filter(t=>t[2]);
   const head=`<div class="dh"><a class="brand" href="#top" onclick="return false"><img class="logo-img" alt="Gray Capture" src="${$('#hdr .logo-img').src}"></a><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="who">${esc(ROLE.name)}${ROLE.owner?' · Owner':''}</span>${can('editSite')?'<button class="admin-btn" id="d-site">Edit the website</button>':'<button class="admin-btn" id="d-site">View the website</button>'}<button class="admin-btn" id="d-out">Log out</button></div></div>`;
   let body='';
   if(!any){body='<div class="dmain"><h2>Welcome</h2><p class="lede">Your login works, but no access has been given to you yet. Ask the owner to set your permissions, then log in again.</p></div>'}
   else{
-    body=`<div class="dtabs">${tabs.map(t=>`<button data-dt="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}</button>`).join('')}</div><div class="dmain">${ROLE.legacy?'<div class="banner">Team permissions are not switched on yet. Publish the new Firestore rules to turn them on.</div>':''}`+(tab==='requests'?dReq():tab==='team'?dTeam():dOver())+'</div>'}
+    body=`<div class="dtabs">${tabs.map(t=>`<button data-dt="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}${t[0]==='requests'&&D.rows.filter(r=>r.status==='new').length?' ('+D.rows.filter(r=>r.status==='new').length+')':''}</button>`).join('')}${'Notification' in window&&Notification.permission==='default'?'<button class="admin-btn" id="d-alert" style="margin-left:auto">Turn on alerts</button>':''}</div><div class="dmain">${ROLE.legacy?'<div class="banner">Team permissions are not switched on yet. Publish the new Firestore rules to turn them on.</div>':''}`+(tab==='requests'?dReq():tab==='team'?dTeam():tab==='activity'?dAct():dOver())+'</div>'}
   el.innerHTML=head+body;
   $('#d-out').onclick=()=>auth.signOut();
+  const al=$('#d-alert');if(al)al.onclick=()=>Notification.requestPermission().then(()=>renderDash(D.tab,false));
   $('#d-site').onclick=()=>{closeDash();scrollTo(0,0)};
   $$('[data-dt]',el).forEach(b=>b.onclick=()=>renderDash(b.dataset.dt));
   bindDash(el);
@@ -754,34 +780,50 @@ function dOver(){const R=D.rows;const n=s=>R.filter(r=>r.status===s).length;
 const teamName=e=>e===D.ownerEmail?'Owner':(D.team.find(t=>t.id===e)?.name||e);
 function dReq(){
   if(D.err)return `<h2>Requests</h2><p class="note">Could not load requests (${esc(D.err)}). Check that the new Firestore rules are published.</p>`;
-  const cl=clashes();const badge={new:'New',approved:'Approved',paid:'Deposit paid'};
+  const cl=clashes();const badge={new:'New',approved:'Approved',paid:'Deposit paid',denied:'Denied'};
   const people=[[D.ownerEmail,'Owner'],...D.team.map(t=>[t.id,t.name||t.id])].filter(p=>p[0]);
-  return '<h2>Requests</h2>'+(D.rows.length?D.rows.map(b=>`<div class="drow" data-id="${b.id}"><div class="top"><strong style="font-weight:500">${esc(b.name)}</strong><span class="tag">${badge[b.status]||esc(b.status)}</span></div><div class="meta">${esc(b.service)}${b.package?' · '+esc(b.package)+' ('+money(b.price)+')':''}<br>${esc(b.date||'No date')} · ${esc(b.location||'No location')}<br>${esc(b.phone)} · ${esc(b.email)}${b.message?'<br>“'+esc(b.message.slice(0,160))+'”':''}${b.approvedBy?'<br>Approved by '+esc(teamName(b.approvedBy)):''}${b.date&&b.status!=='paid'&&(cl[b.date]>1||(b.status==='new'&&cl[b.date]>=1))?'<br><span class="warn">Another booking is already on this date</span>':''}</div>
+  return '<h2>Requests</h2>'+(D.rows.length?D.rows.map(b=>`<div class="drow s-${esc(b.status)}" data-id="${b.id}"><div class="top"><strong style="font-weight:500">${esc(b.name)}</strong><span class="tag st st-${esc(b.status)}">${b.status==='approved'||b.status==='paid'?'✓ ':''}${badge[b.status]||esc(b.status)}</span></div><div class="meta">${esc(b.service)}${b.package?' · '+esc(b.package)+' ('+money(b.price)+')':''}<br>${esc(b.date||'No date')} · ${esc(b.location||'No location')}<br>${esc(b.phone)} · ${esc(b.email)}${b.message?'<br>“'+esc(b.message.slice(0,160))+'”':''}${b.approvedBy?'<br>Approved by '+esc(teamName(b.approvedBy)):''}${b.status==='denied'?'<br>Denied'+(b.denyReason?': '+esc(b.denyReason):'')+(b.deniedBy?' by '+esc(teamName(b.deniedBy)):''):''}${b.date&&b.status!=='paid'&&(cl[b.date]>1||(b.status==='new'&&cl[b.date]>=1))?'<br><span class="warn">Another booking is already on this date</span>':''}</div>
   <div class="bar"><span class="meta">Handled by</span><select data-rq="assign" ${can('approve')?'':'disabled'}><option value="">Nobody yet</option>${people.map(p=>`<option value="${esc(p[0])}" ${b.handledBy===p[0]?'selected':''}>${esc(p[1])}</option>`).join('')}</select></div>
-  <div class="bar">${b.status==='paid'?`<span class="meta">Paid GH₵ ${Number(b.deposit).toLocaleString()} · ${esc(b.payRef)}</span>`:can('approve')?`<span class="meta">Deposit GH₵</span><input class="dep-in" type="number" value="${esc(b.deposit)}" style="width:100px">${b.status==='new'?'<button class="admin-btn" data-rq="approve">Approve</button>':'<button class="admin-btn" data-rq="update">Update amount</button><button class="admin-btn" data-rq="copy">Copy pay link</button><button class="admin-btn" data-rq="wa">Send on WhatsApp</button>'}`:''}${can('approve')?'<button class="admin-btn" data-rq="del">Remove</button>':''}</div></div>`).join(''):'<p class="note">No requests yet.</p>')}
+  <div class="bar">${b.status==='denied'?(can('approve')?'<button class="admin-btn" data-rq="purge">Delete permanently</button>':''):b.status==='paid'?`<span class="meta">Paid GH₵ ${Number(b.deposit).toLocaleString()} · ${esc(b.payRef)}</span>`:can('approve')?`<span class="meta">Deposit GH₵</span><input class="dep-in" type="number" value="${esc(b.deposit)}" style="width:100px">${b.status==='new'?'<button class="admin-btn go" data-rq="approve">Approve</button>':'<button class="admin-btn" data-rq="update">Update amount</button><button class="admin-btn" data-rq="copy">Copy pay link</button><button class="admin-btn" data-rq="mail">Email pay link</button><button class="admin-btn" data-rq="wa">Send on WhatsApp</button>'}`:''}${can('approve')&&b.status!=='paid'&&b.status!=='denied'?'<button class="admin-btn no" data-rq="deny">Deny</button>':''}</div></div>`).join(''):'<p class="note">No requests yet.</p>')}
 function dTeam(){
   return `<h2>Team</h2><p class="note" style="margin-bottom:18px">You decide what each person can do. They create a login with the same email from "Team login" on the website, and the dashboard opens for them automatically.</p>
   ${D.team.map(t=>`<div class="drow" data-email="${esc(t.id)}"><div class="top"><strong style="font-weight:500">${esc(t.name||t.id)}</strong><span class="meta">${esc(t.id)}</span></div><div class="perms">${PERM_LABELS.map(([k,l])=>`<label><input type="checkbox" data-perm="${k}" ${t.perms&&t.perms[k]?'checked':''}> ${l}</label>`).join('')}</div><div class="bar"><button class="admin-btn" data-tm="del">Remove from team</button></div></div>`).join('')||'<p class="note">No team members yet.</p>'}
   <div class="drow" id="addm"><strong style="font-weight:500">Add a team member</strong><div class="bar"><input id="tm-name" placeholder="Name"><input id="tm-email" type="email" placeholder="Their email" style="min-width:220px"></div><div class="perms">${PERM_LABELS.map(([k,l])=>`<label><input type="checkbox" data-np="${k}" ${k==='viewRequests'?'checked':''}> ${l}</label>`).join('')}</div><div class="bar"><button class="btn" id="tm-add" style="padding:10px 20px">Add member</button></div></div>`}
+function dAct(){return '<h2>Activity</h2>'+((D.act||[]).length?D.act.map(a=>`<div class="drow"><div class="top"><span>${esc(a.text)}</span><span class="meta">${a.at&&a.at.toDate?a.at.toDate().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'just now'}</span></div><div class="meta">${esc(teamName(a.by))}</div></div>`).join(''):'<p class="note">Nothing yet. Approvals, assignments, team changes and website edits will appear here.</p>')}
+const DENY_REASONS=[['Date not available','Unfortunately we are not available on your chosen date.'],['Fully booked','We are fully booked for that period.'],['Outside our area','That location is outside the area we can cover for now.'],['Service not offered','That service is not something we offer at the moment.'],['Need more details','We need a few more details before we can confirm your request. Please reply with them.'],['Other','']];
+function denyModal(b){
+  const first=b.name.split(' ')[0];
+  const build=()=>{const i=+$('#dn-r').value,note=$('#dn-n').value.trim();return `Hello ${first}, thank you for your interest in Gray Capture. ${DENY_REASONS[i][1]}${note?' '+note:''} We are sorry we cannot take this booking as it stands, and we would be glad to help with another date or service.`.replace(/\s+/g,' ').trim()};
+  openModal(`<h3>Deny this request</h3><p class="s">${esc(b.name)} · ${esc(b.service)}${b.date?' · '+esc(b.date):''}</p><div class="field"><label>Reason</label><select id="dn-r">${DENY_REASONS.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('')}</select></div><div class="field"><label>Add a note (optional)</label><input id="dn-n" placeholder="For example, we could do the following Saturday"></div><div class="field"><label>Message to ${esc(first)}</label><textarea id="dn-m" rows="5" style="border:1px solid var(--light-gray);padding:8px"></textarea></div><div class="actions"><button class="btn" id="dn-e" style="padding:11px 18px">Deny and email</button><button class="btn" id="dn-w" style="padding:11px 18px">Deny and WhatsApp</button><button class="btn ghost" id="dn-o" style="padding:11px 18px;color:var(--carbon)">Deny without sending</button></div><p class="s"><button id="dn-x" style="text-decoration:underline">Cancel</button></p>`);
+  const sync=()=>{$('#dn-m').value=build()};sync();$('#dn-r').onchange=sync;$('#dn-n').oninput=sync;$('#dn-x').onclick=closeModal;
+  const finish=async how=>{try{await db.collection('bookings').doc(b.id).update({status:'denied',denyReason:DENY_REASONS[+$('#dn-r').value][0],deniedBy:ROLE.email,deniedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      logAct('Denied '+b.name+' ('+DENY_REASONS[+$('#dn-r').value][0]+(how?', sent by '+how:'')+')');closeModal();toast('Request denied');renderDash('requests',true)}catch(err){toast('Could not deny: '+(err.code||err.message))}};
+  $('#dn-o').onclick=()=>finish('');
+  $('#dn-w').onclick=()=>{open(waLink(b.phone,$('#dn-m').value),'_blank');finish('WhatsApp')};
+  $('#dn-e').onclick=async()=>{try{await mail(EMAILJS.bookerTemplateId,{...mailBase(b),message:$('#dn-m').value,to_email:b.email});finish('email')}catch(e){toast('The email could not be sent. Try WhatsApp.')}};
+}
 function bindDash(el){
   el.onclick=async e=>{
     const bt=e.target.closest('[data-rq],[data-tm],#tm-add');if(!bt)return;
     try{
       if(bt.id==='tm-add'){const name=$('#tm-name').value.trim(),email=$('#tm-email').value.trim().toLowerCase();if(!name||!/^\S+@\S+\.\S+$/.test(email)){toast('Enter a name and a valid email');return}
-        const perms={};$$('[data-np]').forEach(c=>perms[c.dataset.np]=c.checked);await db.collection('team').doc(email).set({name,email,perms,addedAt:firebase.firestore.FieldValue.serverTimestamp()});toast(name+' added. Ask them to create a login with this email.');renderDash('team',true);return}
-      if(bt.dataset.tm==='del'){const em=bt.closest('.drow').dataset.email;if(confirm('Remove this person from the team?')){await db.collection('team').doc(em).delete();renderDash('team',true)}return}
+        const perms={};$$('[data-np]').forEach(c=>perms[c.dataset.np]=c.checked);await db.collection('team').doc(email).set({name,email,perms,addedAt:firebase.firestore.FieldValue.serverTimestamp()});logAct('Added '+name+' to the team');toast(name+' added. Ask them to create a login with this email.');renderDash('team',true);return}
+      if(bt.dataset.tm==='del'){const em=bt.closest('.drow').dataset.email;if(confirm('Remove this person from the team?')){await db.collection('team').doc(em).delete();logAct('Removed '+teamName(em)+' from the team');renderDash('team',true)}return}
       const row=bt.closest('.drow'),id=row.dataset.id,b=D.rows.find(x=>x.id===id),act=bt.dataset.rq;
       const amt=()=>Math.round(+row.querySelector('.dep-in')?.value||0);
       if(act==='approve'||act==='update'){if(amt()<1){toast('Enter a deposit amount');return}
-        await db.collection('bookings').doc(id).update(act==='approve'?{status:'approved',deposit:amt(),approvedBy:ROLE.email,approvedAt:firebase.firestore.FieldValue.serverTimestamp()}:{deposit:amt()});toast(act==='approve'?'Approved. Send the pay link next.':'Amount updated');renderDash('requests',true)}
+        await db.collection('bookings').doc(id).update(act==='approve'?{status:'approved',deposit:amt(),approvedBy:ROLE.email,approvedAt:firebase.firestore.FieldValue.serverTimestamp()}:{deposit:amt()});logAct((act==='approve'?'Approved ':'Changed deposit for ')+b.name+' (GH₵ '+amt()+')');toast(act==='approve'?'Approved. Send the pay link next.':'Amount updated');renderDash('requests',true)}
+      else if(act==='mail'){const dep=Number(row.querySelector('.dep-in').value);await mail(EMAILJS.bookerTemplateId,{...mailBase(b),message:`Your request is approved. Pay your deposit of GH₵ ${dep.toLocaleString()} here, no need to fill the form again: ${payLink(id)}`,to_email:b.email});logAct('Emailed the pay link to '+b.name);toast('Pay link emailed to '+b.email)}
       else if(act==='copy'){await navigator.clipboard.writeText(payLink(id));toast('Pay link copied')}
       else if(act==='wa'){open(waLink(b.phone,`Hello ${b.name.split(' ')[0]}, your Gray Capture request is approved. Pay your deposit of GH₵ ${Number(row.querySelector('.dep-in').value).toLocaleString()} here, no need to fill the form again: ${payLink(id)}`),'_blank')}
-      else if(act==='del'&&confirm('Remove this request?')){await db.collection('bookings').doc(id).delete();renderDash('requests',true)}
+      else if(act==='deny'){denyModal(b)}
+      else if(act==='purge'&&confirm('Delete this request for good?')){await db.collection('bookings').doc(id).delete();logAct('Deleted the request from '+b.name);renderDash('requests',true)}
     }catch(err){toast('Could not do that: '+(err.code||err.message))}};
   el.onchange=async e=>{const t=e.target;
     try{
-      if(t.dataset.rq==='assign'){const id=t.closest('.drow').dataset.id;await db.collection('bookings').doc(id).update({handledBy:t.value});const r=D.rows.find(x=>x.id===id);r.handledBy=t.value;toast('Assigned')}
-      if(t.dataset.perm){const row=t.closest('.drow'),perms={};$$('[data-perm]',row).forEach(c=>perms[c.dataset.perm]=c.checked);await db.collection('team').doc(row.dataset.email).update({perms});const m=D.team.find(x=>x.id===row.dataset.email);if(m)m.perms=perms;toast('Saved')}
+      if(t.dataset.rq==='assign'){const id=t.closest('.drow').dataset.id;await db.collection('bookings').doc(id).update({handledBy:t.value});const r=D.rows.find(x=>x.id===id);r.handledBy=t.value;logAct('Assigned '+r.name+' to '+(t.value?teamName(t.value):'nobody'));toast('Assigned');
+        if(t.value&&t.value!==ROLE.email){try{await mail(EMAILJS.ownerTemplateId,{...mailBase(r),message:`${ROLE.name} assigned this request to you in the Gray Capture dashboard. Open the site and log in to see it.`,to_email:t.value})}catch(e){}}}
+      if(t.dataset.perm){const row=t.closest('.drow'),perms={};$$('[data-perm]',row).forEach(c=>perms[c.dataset.perm]=c.checked);await db.collection('team').doc(row.dataset.email).update({perms});const m=D.team.find(x=>x.id===row.dataset.email);if(m)m.perms=perms;logAct('Changed permissions for '+(m?m.name:row.dataset.email));toast('Saved')}
     }catch(err){toast('Could not save: '+(err.code||err.message))}}}
 /* the page a visitor lands on from their pay link */
 async function payPage(id){
@@ -794,6 +836,7 @@ async function payPage(id){
   const sum=`<p class="s">${esc(b.service)}${b.package?' · '+esc(b.package):''}<br>${esc(b.date||'Date to be confirmed')}${b.location?' · '+esc(b.location):''}</p>`;
   const hi='<h3>Hello '+esc(b.name.split(' ')[0])+'</h3>';
   if(b.status==='paid'){show(hi+sum+'<p>Your deposit is received. Thank you. We will be in touch to finalise the details.</p><div class="actions">'+talk+'</div>');return}
+  if(b.status==='denied'){show(hi+sum+'<p>We are sorry, we could not take this booking. We would be glad to help with another date or service.</p><div class="actions">'+talk+'</div>');return}
   if(b.status!=='approved'){show(hi+sum+'<p>We are still reviewing your request. We will message you here as soon as it is approved.</p><div class="actions">'+talk+'</div>');return}
   show(hi+sum+`<p>Your request is approved. Your deposit to hold the date is:</p><div class="price" style="font-size:40px">GH₵ ${Number(b.deposit).toLocaleString()}</div><p class="s" id="pp-s"></p><div class="actions"><button class="btn" id="pp-pay">Pay deposit</button>${talk}</div>`);
   $('#pp-pay').onclick=()=>{ if(typeof PaystackPop==='undefined'){$('#pp-s').textContent='Payments could not load. Check your connection.';return}
