@@ -6,6 +6,12 @@
 <title>Gray Capture | Photo and Video, Accra</title>
 <meta name="description" content="Gray Capture is a team of photographers and videographers in Accra, Ghana. Weddings, portraits, events, corporate work, graduations and film.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTAgLTExMCAyMjAgMjIwIj48cmVjdCB4PSItMTEwIiB5PSItMTEwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjIyMCIgZmlsbD0iIzBCMEIwQiIgcng9IjM2Ii8+PHBhdGggZmlsbD0iI0Y1RjNFRSIgZD0iTS05OS43NTUgLTcgQTEwMCAxMDAgMCAwIDEgLTcgLTk5Ljc1NSBWLTQyLjQyNiBBNDMgNDMgMCAwIDAgLTQyLjQyNiAtN1pNLTk5Ljc1NSA3IEgtNDIuNDI2IEE0MyA0MyAwIDAgMCAtNyA0Mi40MjYgVjk5Ljc1NSBBMTAwIDEwMCAwIDAgMSAtOTkuNzU1IDdaTTcgLTk5Ljc1NSBBMTAwIDEwMCAwIDAgMSA4MC45MDIgLTU4Ljc3OSBMMzQuNzg4IC0yNS4yNzUgQTQzIDQzIDAgMCAwIDcgLTQyLjQyNloiLz48cGF0aCBmaWxsPSIjRjVGM0VFIiBkPSJNNyA3IEg5OS43NTUgQTEwMCAxMDAgMCAwIDEgNyA5OS43NTVaIi8+PC9zdmc+">
+<link rel="canonical" href="https://big-moji.github.io/gray-capture-website/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gray Capture">
+<meta property="og:title" content="Gray Capture | Photo and Video, Accra"><meta property="og:description" content="A small team of photographers and videographers in Accra. Weddings, portraits, events, corporate, graduations and film.">
+<meta property="og:url" content="https://big-moji.github.io/gray-capture-website/"><meta property="og:image" content="https://big-moji.github.io/gray-capture-website/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://big-moji.github.io/gray-capture-website/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Gray Capture","description":"Photography and videography team in Accra, Ghana","url":"https://big-moji.github.io/gray-capture-website/","image":"https://big-moji.github.io/gray-capture-website/og.png","telephone":"+233543589868","email":"graycapture1@gmail.com","areaServed":"Ghana","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"},"sameAs":["https://instagram.com/_1kofi"]}</script>
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +68,17 @@ section{padding-block:clamp(72px,11vw,150px)}
 .btn{will-change:transform}
 .reveal-h{clip-path:inset(0 0 100% 0);transform:translateY(20px);transition:clip-path 1s var(--ease),transform 1s var(--ease)}
 .reveal-h.in{clip-path:inset(0 0 -10% 0);transform:none}
+/* faq */
+.faq{margin-top:40px;border-top:1px solid var(--line);max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.2}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{position:relative;width:14px;height:14px;flex:none}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--olive-ink);transition:transform .4s var(--ease)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq summary:hover{color:var(--olive-ink)}
+.faq details p{color:var(--muted);padding:0 0 24px;max-width:38em;animation:fadein .5s var(--ease)}
 /* header */
 header.site{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:background .4s,padding .4s,transform .4s var(--ease)}
 header.site.solid{background:color-mix(in srgb,var(--carbon) 92%,transparent);backdrop-filter:blur(10px);padding-block:12px}
@@ -110,8 +127,9 @@ nav.main a:hover,nav.main a.on{color:var(--ivory)}
 .filters button{color:var(--muted);padding:6px 0;background:linear-gradient(var(--olive),var(--olive)) 0 100%/0 1px no-repeat;transition:color .3s,background-size .4s var(--ease)}
 .filters button:hover{color:var(--ink)}
 .filters button.on{color:var(--ink);background-size:100% 1px}
-.grid{columns:3 260px;column-gap:14px}
-.tile{position:relative;break-inside:avoid;margin-bottom:14px;overflow:hidden;cursor:zoom-in;background:var(--charcoal);opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+/* justified rows */
+.grid{width:100%}.jrow{display:flex}
+.tile{position:relative;flex:none;overflow:hidden;cursor:zoom-in;background:var(--charcoal);opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .tile.in{opacity:1;transform:none}
 .tile img,.tile .ph{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
 .tile:hover img{transform:scale(1.04)}
@@ -223,7 +241,7 @@ footer{padding:70px 0 34px}
 .admin .tile{cursor:default}
 .ed-only{display:none}
 .admin .ed-only{display:revert}
-.addtile{display:none;break-inside:avoid;margin-bottom:14px;aspect-ratio:4/3;border:1px dashed var(--soft-gray);align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--muted);font-size:14px}
+.addtile{display:none;flex:none;border:1px dashed var(--soft-gray);align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--muted);font-size:14px}
 .admin .addtile{display:flex}
 .addtile select{background:transparent;color:var(--ink);border:1px solid var(--line);padding:6px}
 .ed-mini{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -244,7 +262,6 @@ footer{padding:70px 0 34px}
   .svc,.about,.book{grid-template-columns:1fr}
   .steps,.trio{grid-template-columns:1fr}
   .row{grid-template-columns:1fr}
-  .grid{columns:2 150px;column-gap:10px}.tile{margin-bottom:10px}
 }
 @media (prefers-reduced-motion:reduce){
   .mq-track{animation:none}.reveal-h{clip-path:none;transform:none}.cursor{display:none!important}
@@ -330,7 +347,15 @@ footer{padding:70px 0 34px}
   </div>
 </section>
 
-<section id="book" class="surface light">
+<section id="faq" class="surface light" style="padding-bottom:0">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:14px">Questions</p>
+    <h2 class="reveal-h">Before you book.</h2>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section id="book" class="surface light" style="padding-top:clamp(56px,8vw,100px)">
   <div class="wrap book">
     <div class="book-side">
       <p class="eyebrow" style="margin-bottom:14px">Book</p>
@@ -392,7 +417,7 @@ const firebaseConfig={apiKey:"AIzaSyCJMGT7FLFspXAMSccuRgmVZ3LXEnANs8Q",authDomai
 const CLOUD={cloudName:"jmrevayp",uploadPreset:"wquoecuy"};
 const EMAILJS={publicKey:"1extDfB9Jxj4hldvo",serviceId:"graycapture1@gmail.com",ownerTemplateId:"template_icynlwf",bookerTemplateId:"template_q0wyolw"};
 const OWNER_EMAIL="graycapture1@gmail.com";
-const PAYSTACK_KEY="pk_live_abc931f681690b40cb82a0ab803fde4c3ef46a8a";
+const PAYSTACK_KEY="pk_test_2c52e36b2fac9087287e08a7d8ca56883b36d5a5";
 let db=null,auth=null,DOC=null;
 try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();auth=firebase.auth();DOC=db.collection('site').doc('content');}catch(e){console.warn(e)}
 try{emailjs.init({publicKey:EMAILJS.publicKey})}catch(e){}
@@ -419,7 +444,7 @@ const DEFAULT={
   {tag:"video",title:"Video",text:"Commercials, highlight films and stories for brands and causes."}],
  experience:[{title:"Tell us",text:"Send your date, place and what you have in mind."},{title:"Confirm",text:"We agree the details and you pay a small deposit to hold the date."},{title:"Receive",text:"Your edited gallery arrives, ready to share and print."}],
  about:{paragraphs:["We are a team, not a single pair of hands. Photographers, videographers and editors who work together so nothing is missed.","Our name comes from the colour between white and black, the place where every colour begins. We work the same way: quietly, with attention, and with respect for your story."],img:""},
- contact:{email:"graycapture1@gmail.com",phone:"054 358 9868",instagram:"@graycapture"},
+ contact:{email:"graycapture1@gmail.com",phone:"054 358 9868",instagram:"@_1kofi"},
  pricingByCategory:{
   weddings:[P("Intimate",3600,["4 hours of ceremony coverage","1 photographer","100+ edited images"]),P("Signature",4800,["8 hours of coverage","2 photographers","180+ edited images","A2 framed print"],true),P("Heirloom",6600,["Full day, up to 10 hours","3 photographers","250+ edited images","Engagement shoot","2 A2 framed prints"])],
   couples:[P("Mini",700,["1 hour, 1 location","40+ edited images"]),P("Story",1200,["2 hours, 2 locations","80+ edited images","Online gallery"],true),P("Film and photo",2000,["Half day","100+ edited images","Short highlight film"])],
@@ -428,6 +453,12 @@ const DEFAULT={
   corporate:[P("Headshots",250,["Per person","2 edited images each"]),P("Team day",1800,["Half day on site","Team and individual portraits","Office and brand detail"],true),P("Brand story",3500,["Full day","Photo and short film","Licensed for marketing use"])],
   graduations:[P("Basic",400,["7 soft copies","5 retouched"]),P("Premium",650,["12 soft copies","7 retouched"],true),P("Platinum",800,["12 soft copies","7 retouched","16x20 framed print"])],
   video:[P("Highlight",2500,["1 to 2 minute film","Licensed music","1 revision"]),P("Feature",4500,["4 to 6 minute film","Interviews and voice over","2 revisions"],true),P("Commercial",6000,["Concept and script","Full crew","Colour grade and sound"])]},
+ faq:[
+  {q:"How does the deposit work?",a:"A deposit of 50% of your package price holds your date. The balance is settled before the day. You can pay by Mobile Money, card or bank through Paystack."},
+  {q:"When will I receive my photos and films?",a:"We agree a delivery time with you when you book, depending on the service. You receive an online gallery that is ready to share and print."},
+  {q:"Do you travel outside Accra?",a:"Yes. Tell us the location in your booking and we will confirm any travel details with you."},
+  {q:"What if my plans change?",a:"Tell us as early as you can. We will talk through moving your date with you, and your deposit stays with your booking."},
+  {q:"Not sure which package suits you?",a:"Chat with Kofi using the buttons in the booking form. We will help you choose."}],
  portfolio:[
   {id:"d1",category:"weddings",caption:"Photo coming soon",ratio:1.5,img:""},{id:"d2",category:"portraits",caption:"Photo coming soon",ratio:.8,img:""},
   {id:"d3",category:"couples",caption:"Photo coming soon",ratio:1,img:""},{id:"d4",category:"events",caption:"Photo coming soon",ratio:1.5,img:""},
@@ -464,17 +495,37 @@ function renderHero(){
   if(S.admin){h.textContent=t}else{h.innerHTML=t.split(/\s+/).map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ')}
   $('#heroSub').textContent=S.c.hero.sub;
 }
+function tileHTML(p,w,h){return `<figure class="tile" data-id="${p.id}" style="width:${w}px;height:${h}px" ${p.img?'tabindex="0"':''}>${p.img?`<img loading="lazy" src="${esc(opt(p.img,900))}" alt="${esc(p.caption)}">`:'<div class="ph"></div>'}<figcaption class="cap">${esc(p.caption||'')}</figcaption><div class="edit-tools"><button data-act="t-rep">${p.img?'Replace':'Add photo'}</button><button data-act="t-cap">Caption</button><button data-act="t-del">Remove</button></div></figure>`}
+function addHTML(w,h){return `<div class="addtile" style="width:${w}px;height:${h}px"><span>Add a photo</span><select id="newCat">${CATS.slice(1).map(([k,l])=>`<option value="${k}" ${k===(S.filter==='all'?'weddings':S.filter)?'selected':''}>${l}</option>`).join('')}</select><button class="admin-btn" data-act="t-add">+ Add photo</button></div>`}
+/* Justified rows: every row is filled edge to edge, and each photo gets width in proportion to its own shape. */
+function layoutRows(items,W){
+  const gap=W<700?8:12,target=W<700?170:W<1100?260:310,clamp=r=>Math.min(Math.max(r||1.2,.55),2.6);
+  const rows=[];let row=[],sum=0;
+  items.forEach(it=>{const r=clamp(it.ratio);row.push({it,r});sum+=r;
+    if(sum*target+gap*(row.length-1)>=W){rows.push({row,sum,full:true});row=[];sum=0}});
+  if(row.length)rows.push({row,sum,full:false});
+  return rows.map(({row,sum,full})=>{
+    let h=full?(W-gap*(row.length-1))/sum:Math.min(target,(W-gap*(row.length-1))/sum);
+    h=Math.round(h);
+    const cells=row.map(({it,r})=>it.__add?addHTML(Math.floor(r*h),h):tileHTML(it,Math.floor(r*h),h)).join('');
+    return `<div class="jrow" style="gap:${gap}px;margin-bottom:${gap}px">${cells}</div>`}).join('');
+}
 function renderWork(){
   $('#filters').innerHTML=CATS.map(([k,l])=>`<button role="tab" class="${S.filter===k?'on':''}" data-f="${k}">${l}</button>`).join('');
   const items=S.c.portfolio.filter(p=>S.filter==='all'||p.category===S.filter);
   S.lb=items.filter(p=>p.img);
   const g=$('#grid');
-  g.innerHTML=items.map(p=>`<figure class="tile" data-id="${p.id}" style="aspect-ratio:${p.ratio||1.2}" ${p.img?'tabindex="0"':''}>${p.img?`<img loading="lazy" src="${esc(opt(p.img,900))}" alt="${esc(p.caption)}">`:'<div class="ph"></div>'}<figcaption class="cap">${esc(p.caption||'')}</figcaption><div class="edit-tools"><button data-act="t-rep">${p.img?'Replace':'Add photo'}</button><button data-act="t-cap">Caption</button><button data-act="t-del">Remove</button></div></figure>`).join('')+
-   `<div class="addtile"><span>Add a photo</span><select id="newCat">${CATS.slice(1).map(([k,l])=>`<option value="${k}" ${k===(S.filter==='all'?'weddings':S.filter)?'selected':''}>${l}</option>`).join('')}</select><button class="admin-btn" data-act="t-add">+ Add photo</button></div>`;
+  const list=S.admin?items.concat([{__add:1,ratio:1.4}]):items;
+  g.innerHTML=layoutRows(list,Math.floor(g.clientWidth||g.parentElement.clientWidth));
   const real=S.c.portfolio.filter(p=>p.img).length;
   $('#count').textContent=real?'':'Our latest work is being added.';
   observe($$('.tile',g));
 }
+/* learn each photo's true shape from the file itself, then re-lay the grid */
+document.addEventListener('load',e=>{const im=e.target;if(!im.matches||!im.matches('#grid .tile img')||!im.naturalWidth)return;
+  const p=S.c.portfolio.find(x=>x.id===im.closest('.tile').dataset.id);if(!p)return;const r=+(im.naturalWidth/im.naturalHeight).toFixed(3);
+  if(Math.abs((p.ratio||0)-r)>.04&&!p.__fixed){p.ratio=r;p.__fixed=1;clearTimeout(renderWork.t);renderWork.t=setTimeout(renderWork,120)}},true);
+let rw=0;addEventListener('resize',()=>{const w=$('#grid').clientWidth;if(Math.abs(w-rw)>2){rw=w;clearTimeout(renderWork.r);renderWork.r=setTimeout(renderWork,150)}});
 let io;function observe(els){ if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
   io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach((e,i)=>{e.style.transitionDelay=(i%3)*80+'ms';io.observe(e)})}
 function renderServices(){
@@ -492,12 +543,13 @@ function renderAbout(){
   $('#trio').innerHTML=S.c.manifesto.items.map((m,i)=>`<div><h3 data-path="manifesto.items.${i}.title">${esc(m.title)}</h3><p data-path="manifesto.items.${i}.text">${esc(m.text)}</p></div>`).join('');
   $('#steps').innerHTML=S.c.experience.map((m,i)=>`<div class="step"><div class="n">${i+1}</div><h3 data-path="experience.${i}.title">${esc(m.title)}</h3><p data-path="experience.${i}.text">${esc(m.text)}</p></div>`).join('');
 }
+function renderFaq(){$('#faqList').innerHTML=S.c.faq.map((f,i)=>`<details ${S.admin?'open':''}><summary><span data-path="faq.${i}.q">${esc(f.q)}</span><i aria-hidden="true"></i></summary><p data-path="faq.${i}.a">${esc(f.a)}</p></details>`).join('')}
 function renderContact(){
-  const c=S.c.contact,tel=c.phone.replace(/\s/g,'');
-  $('#contactLines').innerHTML=`<a class="ulink" href="mailto:${esc(c.email)}">${esc(c.email)}</a><a class="ulink" href="tel:${esc(tel)}">${esc(c.phone)}</a><span>${esc(c.instagram)}</span>`;
+  const c=S.c.contact,tel=c.phone.replace(/\s/g,''),ig='https://instagram.com/'+c.instagram.replace(/^@/,'');
+  $('#contactLines').innerHTML=`<a class="ulink" href="mailto:${esc(c.email)}">${esc(c.email)}</a><a class="ulink" href="tel:${esc(tel)}">${esc(c.phone)}</a><a class="ulink" target="_blank" rel="noopener" href="${ig}">${esc(c.instagram)}</a>`;
   const wa='233'+tel.replace(/^\+?233/,'').replace(/^0/,'');
   $('#talk').innerHTML=`<a class="btn ghost" style="padding:9px 16px" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('Hi Kofi, I would like to talk about a booking with Gray Capture.')}">Chat with Kofi</a><a class="btn ghost" style="padding:9px 16px" href="tel:${esc(tel)}">Call Kofi</a>`;
-  $('#footLinks').innerHTML=`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a><a href="tel:${esc(tel)}">${esc(c.phone)}</a><span class="small">${esc(c.instagram)}</span>`;
+  $('#footLinks').innerHTML=`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a><a href="tel:${esc(tel)}">${esc(c.phone)}</a><a target="_blank" rel="noopener" href="${ig}">Instagram ${esc(c.instagram)}</a><a target="_blank" rel="noopener" href="https://wa.me/${wa}">WhatsApp</a>`;
 }
 const TABS=['weddings','couples','portraits','events','corporate','graduations','video'];
 function pkgList(){const k=TABS[SERVICE_LIST.indexOf($('#f-service').value)];return k?(S.c.pricingByCategory[k]||[]):[]}
@@ -516,14 +568,15 @@ function applyAdmin(){
   $$('[data-path]').forEach(e=>e.contentEditable=S.admin?'plaintext-only':'false');
   $('#adminLink').textContent=S.admin?'Team mode on':'Team login';
 }
-function renderAll(){renderHero();renderWork();renderServices();renderAbout();renderContact();renderForm();applyAdmin()}
+function renderAll(){renderHero();renderWork();renderServices();renderAbout();renderContact();renderFaq();renderForm();applyAdmin()}
 
 /* load */
-function load(){renderAll();if(!DOC)return;DOC.get().then(d=>{if(d.exists){S.c=merge(DEFAULT,d.data());S.c.portfolio=d.data().portfolio||DEFAULT.portfolio;renderAll()}}).catch(e=>console.warn('load',e))}
+function load(){renderAll();if(!DOC)return;DOC.get().then(d=>{if(d.exists){S.c=merge(DEFAULT,d.data());if(S.c.contact.instagram==='@graycapture')S.c.contact.instagram='@_1kofi';S.c.portfolio=d.data().portfolio||DEFAULT.portfolio;renderAll()}}).catch(e=>console.warn('load',e))}
 
 /* interactions */
 document.addEventListener('click',async e=>{
   const t=e.target;
+  if(S.admin&&t.closest('summary')){e.preventDefault()}
   const f=t.closest('[data-f]');if(f){S.filter=f.dataset.f;renderWork();return}
   const sv=t.closest('.svc-item');if(sv&&!(S.admin&&t.closest('[data-path]')&&S.tab===sv.dataset.tag)){S.tab=sv.dataset.tag;$$('.svc-item').forEach(x=>x.classList.toggle('on',x===sv));renderPkgs(true)}
     const a=t.closest('[data-act]');
@@ -605,7 +658,7 @@ async function deliver(d,paidNote){
     emailjs.send(EMAILJS.serviceId,EMAILJS.ownerTemplateId,{...base,to_email:OWNER_EMAIL}),
     emailjs.send(EMAILJS.serviceId,EMAILJS.bookerTemplateId,{...base,to_email:data.email})]);
   const url=S.c.settings.sheetsWebhookUrl;
-  if(url){try{fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...base,timestamp:new Date().toISOString()})})}catch(e){}}
+  if(url){try{fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...base,status:(paidNote||'').startsWith('Deposit paid')?'Deposit paid':'New',timestamp:new Date().toISOString()})})}catch(e){}}
   return r.every(x=>x.status==='fulfilled');
 }
 function done(ok){ if(ok){setStatus('Thank you. Your request is in and a confirmation is on its way to your inbox.','ok');$('#bookForm').reset();fillPkgs()}
