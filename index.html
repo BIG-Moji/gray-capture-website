@@ -777,7 +777,7 @@ function dOver(){const R=D.rows;const n=s=>R.filter(r=>r.status===s).length;
   const up=R.filter(r=>r.date&&r.date>=todayISO()&&['approved','paid'].includes(r.status)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8);
   const cl=clashes();
   return `<h2>Overview</h2>${can('viewRequests')?`<div class="stats"><div class="stat"><b>${n('new')}</b><span>New requests</span></div><div class="stat"><b>${n('approved')}</b><span>Waiting for deposit</span></div><div class="stat"><b>${n('paid')}</b><span>Deposits paid</span></div></div>
-  <h2 style="font-size:28px">Coming up</h2>${up.length?up.map(r=>`<div class="drow"><div class="top"><strong style="font-weight:500">${esc(r.date)} · ${esc(r.name)}</strong><span class="tag">${r.status==='paid'?'Deposit paid':'Approved'}</span></div><div class="meta">${esc(r.service)}${r.package?' · '+esc(r.package):''} · ${esc(r.location||'No location')}${r.handledBy?' · Handled by '+esc(teamName(r.handledBy)):''}${cl[r.date]>1?'<br><span class="warn">More than one booking on this date</span>':''}</div></div>`).join(''):'<p class="note">No approved dates yet.</p>'}`:'<p class="lede">Use the buttons above to edit the website.</p>'}`}
+  <h2 style="font-size:28px">Coming up</h2>${up.length?up.map(r=>`<div class="drow s-${esc(r.status)}" data-id="${r.id}"><div class="top"><strong style="font-weight:500">${esc(r.date)} · ${esc(r.name)}</strong><span class="tag st st-${esc(r.status)}">✓ ${r.status==='paid'?'Deposit paid':'Approved'}</span></div><div class="meta">${esc(r.service)}${r.package?' · '+esc(r.package):''} · ${esc(r.location||'No location')}${r.handledBy?' · Handled by '+esc(teamName(r.handledBy)):''}${cl[r.date]>1?'<br><span class="warn">More than one booking on this date</span>':''}</div>${can('approve')?'<div class="bar"><button class="admin-btn" data-rq="purge">Delete</button></div>':''}</div>`).join(''):'<p class="note">No approved dates yet.</p>'}`:'<p class="lede">Use the buttons above to edit the website.</p>'}`}
 const teamName=e=>e===D.ownerEmail?'Owner':(D.team.find(t=>t.id===e)?.name||e);
 function dReq(){
   if(D.err)return `<h2>Requests</h2><p class="note">Could not load requests (${esc(D.err)}). Check that the new Firestore rules are published.</p>`;
@@ -818,7 +818,7 @@ function bindDash(el){
       else if(act==='copy'){await navigator.clipboard.writeText(payLink(id));toast('Pay link copied')}
       else if(act==='wa'){open(waLink(b.phone,`Hello ${b.name.split(' ')[0]}, your Gray Capture request is approved. Pay your deposit of GH₵ ${Number(row.querySelector('.dep-in').value).toLocaleString()} here, no need to fill the form again: ${payLink(id)}`),'_blank')}
       else if(act==='deny'){denyModal(b)}
-      else if(act==='purge'&&confirm(b.status==='paid'?'This booking has a paid deposit. Deleting removes it from this list only. The payment stays in your Paystack dashboard. Delete it?':'Delete this booking for good?')){await db.collection('bookings').doc(id).delete();logAct('Deleted the request from '+b.name);renderDash('requests',true)}
+      else if(act==='purge'&&confirm(b.status==='paid'?'This booking has a paid deposit. Deleting removes it from this list only. The payment stays in your Paystack dashboard. Delete it?':'Delete this booking for good?')){await db.collection('bookings').doc(id).delete();logAct('Deleted the request from '+b.name);renderDash(D.tab,true)}
     }catch(err){toast('Could not do that: '+(err.code||err.message))}};
   el.onchange=async e=>{const t=e.target;
     try{
