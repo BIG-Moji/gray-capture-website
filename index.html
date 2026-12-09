@@ -68,6 +68,30 @@ section{padding-block:clamp(72px,11vw,150px)}
 .btn{will-change:transform}
 .reveal-h{clip-path:inset(0 0 100% 0);transform:translateY(20px);transition:clip-path 1s var(--ease),transform 1s var(--ease)}
 .reveal-h.in{clip-path:inset(0 0 -10% 0);transform:none}
+/* dashboard */
+.dash{position:fixed;inset:0;z-index:85;overflow:auto;padding:0 var(--pad) 60px}
+.dash[hidden]{display:none}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.dh .who{font-size:13px;color:var(--muted)}
+.dtabs{display:flex;gap:6px 26px;margin:26px 0;flex-wrap:wrap}
+.dtabs button{font-size:14px;color:var(--muted);padding:6px 0;background:linear-gradient(var(--olive-ink),var(--olive-ink)) 0 100%/0 1px no-repeat;transition:.4s var(--ease)}
+.dtabs button.on{color:var(--ink);background-size:100% 1px}
+.dmain{max-width:980px}
+.dmain h2{font-size:clamp(30px,4vw,44px);margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px}
+.stat{border:1px solid var(--line);padding:20px}.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}.stat span{font-size:13px;color:var(--muted)}
+.drow{border:1px solid var(--line);padding:16px;display:grid;gap:10px;margin-bottom:12px}
+.drow .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.drow .meta{font-size:13px;color:var(--muted)}
+.drow .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dash input,.dash select{background:transparent;border:1px solid var(--line);color:var(--ink);padding:8px 10px;font:inherit;font-size:14px}
+.dash select option{color:#0b0b0b}
+.dash .admin-btn{border-color:var(--line);color:var(--ink)}
+.dash .warn{color:#d9a35f;font-size:12px}
+.perms{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px}
+.perms label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.banner{border:1px solid var(--olive);padding:12px 16px;font-size:14px;margin-bottom:20px;color:var(--light-gray)}
+@media (max-width:700px){.stats{grid-template-columns:1fr}}
 /* faq */
 .faq{margin-top:40px;border-top:1px solid var(--line);max-width:820px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -402,9 +426,10 @@ footer{padding:70px 0 34px}
   </div>
 </footer>
 
+<div class="dash on-dark surface" id="dash" hidden></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><img id="lbImg" alt=""><button class="nx" aria-label="Next">›</button><div class="info" id="lbInfo"></div></div>
 <div class="modal" id="modal"><div class="card" id="card"></div></div>
-<div class="adminbar" id="adminbar"><span class="live">Editing live</span><button data-act="settings">Settings</button><button data-act="logout">Log out</button></div>
+<div class="adminbar" id="adminbar"><span class="live">Editing live</span><button data-act="dash">Dashboard</button><button data-act="settings">Settings</button><button data-act="logout">Log out</button></div>
 <div class="toast" id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -566,7 +591,7 @@ $('#f-service').addEventListener('change',()=>{$('#f-pkg').value='';fillPkgs()})
 function applyAdmin(){
   document.body.classList.toggle('admin',S.admin);
   $$('[data-path]').forEach(e=>e.contentEditable=S.admin?'plaintext-only':'false');
-  $('#adminLink').textContent=S.admin?'Team mode on':'Team login';
+  $('#adminLink').textContent=(auth&&auth.currentUser)?'Team dashboard':'Team login';
 }
 function renderAll(){renderHero();renderWork();renderServices();renderAbout();renderContact();renderFaq();renderForm();applyAdmin()}
 
@@ -592,6 +617,7 @@ document.addEventListener('click',async e=>{
     else if(act==='pkg-add'){pkgModal(-1)}
     else if(act==='pkg-del'){const i=+a.closest('.pkg').dataset.i;if(confirm('Remove this package?')){S.c.pricingByCategory[S.tab].splice(i,1);commit()}}
     else if(act==='settings'){settingsModal()}
+    else if(act==='dash'){openDash('overview')}
     else if(act==='logout'){auth&&auth.signOut()}
     return}
   const tile=t.closest('.tile');if(tile&&!S.admin){const i=S.lb.findIndex(p=>p.id===tile.dataset.id);if(i>-1)openLb(i)}
@@ -621,7 +647,7 @@ $$('#mm a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.r
 if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['work','services','about','book'].forEach(id=>so.observe(document.getElementById(id)))}
 
 /* modal helpers */
-function openModal(html){$('#card').innerHTML=html;$('#modal').classList.add('open')}
+function openModal(html){$('#card').style.width='';$('#card').innerHTML=html;$('#modal').classList.add('open')}
 function closeModal(){$('#modal').classList.remove('open')}
 $('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')closeModal()});
 function pkgModal(i){
@@ -637,13 +663,18 @@ function settingsModal(){const s=S.c.settings,c=S.c.contact;
   $('#m-save').onclick=()=>{c.email=$('#s-e').value.trim();c.phone=$('#s-p').value.trim();c.instagram=$('#s-i').value.trim();s.sheetsWebhookUrl=$('#s-w').value.trim();closeModal();commit()}}
 
 /* auth */
-$('#adminLink').onclick=()=>{ if(S.admin) return;
-  openModal(`<h3>Team login</h3><div class="field"><label>Email</label><input id="a-e" type="email" autocomplete="username"></div><div class="field"><label>Password</label><input id="a-p" type="password" autocomplete="current-password"></div><p class="s" id="a-s"></p><div class="actions"><button class="btn" id="a-go">Log in</button><button class="btn ghost" id="m-x" style="color:var(--carbon)">Cancel</button></div>`);
+$('#adminLink').onclick=()=>{ if(auth&&auth.currentUser){openDash();return}
+  openModal(`<h3>Team login</h3><div class="field"><label>Email</label><input id="a-e" type="email" autocomplete="username"></div><div class="field"><label>Password</label><input id="a-p" type="password" autocomplete="current-password"></div><p class="s" id="a-s"></p><div class="actions"><button class="btn" id="a-go">Log in</button><button class="btn ghost" id="m-x" style="color:var(--carbon)">Cancel</button></div><p class="s" style="display:flex;gap:16px;flex-wrap:wrap"><button id="a-new" style="text-decoration:underline">First time? Create your login</button><button id="a-reset" style="text-decoration:underline">Forgot password</button></p>`);
+  const msg=e=>({'auth/email-already-in-use':'That email already has a login. Use Log in.','auth/weak-password':'Use a password of at least 6 characters.','auth/invalid-email':'That email does not look right.','auth/user-not-found':'No login for that email yet.'}[e.code]||'Something went wrong. Try again.');
+  $('#a-new').onclick=()=>{if(!auth)return;auth.createUserWithEmailAndPassword($('#a-e').value.trim(),$('#a-p').value).then(closeModal).catch(e=>$('#a-s').textContent=msg(e))};
+  $('#a-reset').onclick=()=>{if(!auth)return;const em=$('#a-e').value.trim();if(!em){$('#a-s').textContent='Type your email first.';return}auth.sendPasswordResetEmail(em).then(()=>$('#a-s').textContent='Password reset email sent.').catch(e=>$('#a-s').textContent=msg(e))};
   $('#m-x').onclick=closeModal;
   const go=()=>{if(!auth){$('#a-s').textContent='Login is unavailable right now.';return}
     auth.signInWithEmailAndPassword($('#a-e').value.trim(),$('#a-p').value).then(closeModal).catch(()=>$('#a-s').textContent='Wrong email or password.')};
   $('#a-go').onclick=go;$('#a-p').addEventListener('keydown',e=>{if(e.key==='Enter')go()});$('#a-e').focus()};
-if(auth)auth.onAuthStateChanged(u=>{S.admin=!!u;renderAll();if(u)toast('Team mode on. Tap any dashed text to edit.')});
+if(auth)auth.onAuthStateChanged(async u=>{
+  if(!u){S.admin=false;closeDash();renderAll();return}
+  await resolveRole(u);S.admin=can('editSite');renderAll();openDash('overview')});
 
 /* booking */
 function formData(){const v=id=>$(id).value.trim();return {name:v('#f-name'),email:v('#f-email'),phone:v('#f-phone'),service:v('#f-service'),date:v('#f-date'),location:v('#f-loc'),message:v('#f-msg'),_p:curPkg()}}
@@ -661,11 +692,11 @@ async function deliver(d,paidNote){
   if(url){try{fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...base,status:(paidNote||'').startsWith('Deposit paid')?'Deposit paid':'New',timestamp:new Date().toISOString()})})}catch(e){}}
   return r.every(x=>x.status==='fulfilled');
 }
-function done(ok){ if(ok){setStatus('Thank you. Your request is in and a confirmation is on its way to your inbox.','ok');$('#bookForm').reset();fillPkgs()}
+function done(ok,req){ if(ok){setStatus(req?'Thank you. Your request is in. Once we approve it, we will send you a link to pay your deposit, so you will not need to fill this in again.':'Thank you. Your deposit is received and a confirmation is on its way to your inbox.','ok');$('#bookForm').reset();fillPkgs()}
   else setStatus('Your request was received but we could not send the emails. Please call or email us directly.','err');
   $$('#bookForm .btn').forEach(b=>b.disabled=false)}
 $('#bookForm').addEventListener('submit',async e=>{e.preventDefault();const d=formData();if(!valid(d))return;
-  $$('#bookForm .btn').forEach(b=>b.disabled=true);setStatus('Sending…');done(await deliver(d,'Request only. No deposit paid.'))});
+  $$('#bookForm .btn').forEach(b=>b.disabled=true);setStatus('Sending…');const ok=await deliver(d,'Request only. No deposit paid.');if(ok)await saveBooking(d,'new');done(ok,true)});
 $('#payBtn').addEventListener('click',()=>{const d=formData();if(!valid(d,true))return;
   const amt=Math.round(d._p.price*50);
   if(!amt||amt<100){setStatus('This package has no price yet. Please chat with Kofi.','err');return}
@@ -673,9 +704,108 @@ $('#payBtn').addEventListener('click',()=>{const d=formData();if(!valid(d,true))
   $$('#bookForm .btn').forEach(b=>b.disabled=true);
   const h=PaystackPop.setup({key:PAYSTACK_KEY,email:d.email,amount:amt,currency:'GHS',channels:['card','mobile_money','bank','ussd'],
     metadata:{custom_fields:[{display_name:'Name',variable_name:'name',value:d.name},{display_name:'Service',variable_name:'service',value:d.service}]},
-    callback:function(resp){setStatus('Payment received. Sending your confirmation…');deliver(d,`Deposit paid: GHS ${(amt/100).toLocaleString()}. Reference: ${resp.reference}`).then(done)},
+    callback:function(resp){setStatus('Payment received. Sending your confirmation…');deliver(d,`Deposit paid: GHS ${(amt/100).toLocaleString()}. Reference: ${resp.reference}`).then(ok=>{saveBooking(d,'paid',resp.reference);done(ok)})},
     onClose:function(){$$('#bookForm .btn').forEach(b=>b.disabled=false);setStatus('Payment window closed. No money was taken.')}});
   h.openIframe()});
+/* booking records: let an approved visitor pay later from a link, without refilling the form */
+async function saveBooking(d,status,ref){ if(!db)return null;
+  try{const p=d._p;const r=await db.collection('bookings').add({name:d.name,email:d.email,phone:d.phone,service:d.service,package:p?p.name:'',price:p?p.price:0,deposit:p?Math.round(p.price/2):0,date:d.date||'',location:d.location||'',message:d.message||'',status,payRef:ref||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});return r.id}catch(e){console.warn('booking save',e);return null}}
+const payLink=id=>location.origin+location.pathname+'?pay='+id;
+function waLink(phone,text){const n='233'+String(phone).replace(/\D/g,'').replace(/^233/,'').replace(/^0/,'');return 'https://wa.me/'+n+'?text='+encodeURIComponent(text)}
+/* team dashboard */
+let ROLE={owner:false,perms:{},email:'',name:'',legacy:false},D={rows:[],team:[],ownerEmail:''};
+const can=p=>ROLE.owner||!!ROLE.perms[p];
+const PERM_LABELS=[['viewRequests','See requests'],['approve','Approve requests and send pay links'],['editSite','Edit the website']];
+async function resolveRole(u){
+  const email=(u.email||'').toLowerCase();ROLE={owner:false,perms:{},email,name:email,legacy:false};
+  try{const oc=db.collection('config').doc('owner');const o=await oc.get();
+    if(!o.exists){await oc.set({email});ROLE.owner=true;D.ownerEmail=email}else{D.ownerEmail=o.data().email;ROLE.owner=D.ownerEmail===email}
+    if(!ROLE.owner){const t=await db.collection('team').doc(email).get();if(t.exists){ROLE.perms=t.data().perms||{};ROLE.name=t.data().name||email}}
+  }catch(e){console.warn('role',e);ROLE.owner=true;ROLE.legacy=true}
+  return ROLE}
+const todayISO=()=>new Date().toISOString().slice(0,10);
+async function loadDash(){
+  if(can('viewRequests')){try{const sn=await db.collection('bookings').orderBy('createdAt','desc').limit(100).get();D.rows=sn.docs.map(x=>({id:x.id,...x.data()}))}catch(e){D.rows=[];D.err=e.code||e.message}}
+  try{const sn=await db.collection('team').get();D.team=sn.docs.map(x=>({id:x.id,...x.data()}))}catch(e){D.team=[]}}
+function openDash(tab){const el=$('#dash');el.hidden=false;document.body.style.overflow='hidden';renderDash(tab||D.tab||'overview',true)}
+function closeDash(){$('#dash').hidden=true;document.body.style.overflow=''}
+async function renderDash(tab,reload){
+  D.tab=tab;const el=$('#dash');
+  if(reload){el.innerHTML='<div class="dmain" style="padding-top:80px"><p class="note">Loading…</p></div>';await loadDash()}
+  const any=ROLE.owner||Object.values(ROLE.perms).some(Boolean);
+  const tabs=[['overview','Overview',any],['requests','Requests',can('viewRequests')],['team','Team',ROLE.owner]].filter(t=>t[2]);
+  const head=`<div class="dh"><a class="brand" href="#top" onclick="return false"><img class="logo-img" alt="Gray Capture" src="${$('#hdr .logo-img').src}"></a><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="who">${esc(ROLE.name)}${ROLE.owner?' · Owner':''}</span>${can('editSite')?'<button class="admin-btn" id="d-site">Edit the website</button>':'<button class="admin-btn" id="d-site">View the website</button>'}<button class="admin-btn" id="d-out">Log out</button></div></div>`;
+  let body='';
+  if(!any){body='<div class="dmain"><h2>Welcome</h2><p class="lede">Your login works, but no access has been given to you yet. Ask the owner to set your permissions, then log in again.</p></div>'}
+  else{
+    body=`<div class="dtabs">${tabs.map(t=>`<button data-dt="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}</button>`).join('')}</div><div class="dmain">${ROLE.legacy?'<div class="banner">Team permissions are not switched on yet. Publish the new Firestore rules to turn them on.</div>':''}`+(tab==='requests'?dReq():tab==='team'?dTeam():dOver())+'</div>'}
+  el.innerHTML=head+body;
+  $('#d-out').onclick=()=>auth.signOut();
+  $('#d-site').onclick=()=>{closeDash();scrollTo(0,0)};
+  $$('[data-dt]',el).forEach(b=>b.onclick=()=>renderDash(b.dataset.dt));
+  bindDash(el);
+}
+function clashes(){const m={};D.rows.filter(r=>r.date&&['approved','paid'].includes(r.status)).forEach(r=>m[r.date]=(m[r.date]||0)+1);return m}
+function dOver(){const R=D.rows;const n=s=>R.filter(r=>r.status===s).length;
+  const up=R.filter(r=>r.date&&r.date>=todayISO()&&['approved','paid'].includes(r.status)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8);
+  const cl=clashes();
+  return `<h2>Overview</h2>${can('viewRequests')?`<div class="stats"><div class="stat"><b>${n('new')}</b><span>New requests</span></div><div class="stat"><b>${n('approved')}</b><span>Waiting for deposit</span></div><div class="stat"><b>${n('paid')}</b><span>Deposits paid</span></div></div>
+  <h2 style="font-size:28px">Coming up</h2>${up.length?up.map(r=>`<div class="drow"><div class="top"><strong style="font-weight:500">${esc(r.date)} · ${esc(r.name)}</strong><span class="tag">${r.status==='paid'?'Deposit paid':'Approved'}</span></div><div class="meta">${esc(r.service)}${r.package?' · '+esc(r.package):''} · ${esc(r.location||'No location')}${r.handledBy?' · Handled by '+esc(teamName(r.handledBy)):''}${cl[r.date]>1?'<br><span class="warn">More than one booking on this date</span>':''}</div></div>`).join(''):'<p class="note">No approved dates yet.</p>'}`:'<p class="lede">Use the buttons above to edit the website.</p>'}`}
+const teamName=e=>e===D.ownerEmail?'Owner':(D.team.find(t=>t.id===e)?.name||e);
+function dReq(){
+  if(D.err)return `<h2>Requests</h2><p class="note">Could not load requests (${esc(D.err)}). Check that the new Firestore rules are published.</p>`;
+  const cl=clashes();const badge={new:'New',approved:'Approved',paid:'Deposit paid'};
+  const people=[[D.ownerEmail,'Owner'],...D.team.map(t=>[t.id,t.name||t.id])].filter(p=>p[0]);
+  return '<h2>Requests</h2>'+(D.rows.length?D.rows.map(b=>`<div class="drow" data-id="${b.id}"><div class="top"><strong style="font-weight:500">${esc(b.name)}</strong><span class="tag">${badge[b.status]||esc(b.status)}</span></div><div class="meta">${esc(b.service)}${b.package?' · '+esc(b.package)+' ('+money(b.price)+')':''}<br>${esc(b.date||'No date')} · ${esc(b.location||'No location')}<br>${esc(b.phone)} · ${esc(b.email)}${b.message?'<br>“'+esc(b.message.slice(0,160))+'”':''}${b.approvedBy?'<br>Approved by '+esc(teamName(b.approvedBy)):''}${b.date&&b.status!=='paid'&&(cl[b.date]>1||(b.status==='new'&&cl[b.date]>=1))?'<br><span class="warn">Another booking is already on this date</span>':''}</div>
+  <div class="bar"><span class="meta">Handled by</span><select data-rq="assign" ${can('approve')?'':'disabled'}><option value="">Nobody yet</option>${people.map(p=>`<option value="${esc(p[0])}" ${b.handledBy===p[0]?'selected':''}>${esc(p[1])}</option>`).join('')}</select></div>
+  <div class="bar">${b.status==='paid'?`<span class="meta">Paid GH₵ ${Number(b.deposit).toLocaleString()} · ${esc(b.payRef)}</span>`:can('approve')?`<span class="meta">Deposit GH₵</span><input class="dep-in" type="number" value="${esc(b.deposit)}" style="width:100px">${b.status==='new'?'<button class="admin-btn" data-rq="approve">Approve</button>':'<button class="admin-btn" data-rq="update">Update amount</button><button class="admin-btn" data-rq="copy">Copy pay link</button><button class="admin-btn" data-rq="wa">Send on WhatsApp</button>'}`:''}${can('approve')?'<button class="admin-btn" data-rq="del">Remove</button>':''}</div></div>`).join(''):'<p class="note">No requests yet.</p>')}
+function dTeam(){
+  return `<h2>Team</h2><p class="note" style="margin-bottom:18px">You decide what each person can do. They create a login with the same email from "Team login" on the website, and the dashboard opens for them automatically.</p>
+  ${D.team.map(t=>`<div class="drow" data-email="${esc(t.id)}"><div class="top"><strong style="font-weight:500">${esc(t.name||t.id)}</strong><span class="meta">${esc(t.id)}</span></div><div class="perms">${PERM_LABELS.map(([k,l])=>`<label><input type="checkbox" data-perm="${k}" ${t.perms&&t.perms[k]?'checked':''}> ${l}</label>`).join('')}</div><div class="bar"><button class="admin-btn" data-tm="del">Remove from team</button></div></div>`).join('')||'<p class="note">No team members yet.</p>'}
+  <div class="drow" id="addm"><strong style="font-weight:500">Add a team member</strong><div class="bar"><input id="tm-name" placeholder="Name"><input id="tm-email" type="email" placeholder="Their email" style="min-width:220px"></div><div class="perms">${PERM_LABELS.map(([k,l])=>`<label><input type="checkbox" data-np="${k}" ${k==='viewRequests'?'checked':''}> ${l}</label>`).join('')}</div><div class="bar"><button class="btn" id="tm-add" style="padding:10px 20px">Add member</button></div></div>`}
+function bindDash(el){
+  el.onclick=async e=>{
+    const bt=e.target.closest('[data-rq],[data-tm],#tm-add');if(!bt)return;
+    try{
+      if(bt.id==='tm-add'){const name=$('#tm-name').value.trim(),email=$('#tm-email').value.trim().toLowerCase();if(!name||!/^\S+@\S+\.\S+$/.test(email)){toast('Enter a name and a valid email');return}
+        const perms={};$$('[data-np]').forEach(c=>perms[c.dataset.np]=c.checked);await db.collection('team').doc(email).set({name,email,perms,addedAt:firebase.firestore.FieldValue.serverTimestamp()});toast(name+' added. Ask them to create a login with this email.');renderDash('team',true);return}
+      if(bt.dataset.tm==='del'){const em=bt.closest('.drow').dataset.email;if(confirm('Remove this person from the team?')){await db.collection('team').doc(em).delete();renderDash('team',true)}return}
+      const row=bt.closest('.drow'),id=row.dataset.id,b=D.rows.find(x=>x.id===id),act=bt.dataset.rq;
+      const amt=()=>Math.round(+row.querySelector('.dep-in')?.value||0);
+      if(act==='approve'||act==='update'){if(amt()<1){toast('Enter a deposit amount');return}
+        await db.collection('bookings').doc(id).update(act==='approve'?{status:'approved',deposit:amt(),approvedBy:ROLE.email,approvedAt:firebase.firestore.FieldValue.serverTimestamp()}:{deposit:amt()});toast(act==='approve'?'Approved. Send the pay link next.':'Amount updated');renderDash('requests',true)}
+      else if(act==='copy'){await navigator.clipboard.writeText(payLink(id));toast('Pay link copied')}
+      else if(act==='wa'){open(waLink(b.phone,`Hello ${b.name.split(' ')[0]}, your Gray Capture request is approved. Pay your deposit of GH₵ ${Number(row.querySelector('.dep-in').value).toLocaleString()} here, no need to fill the form again: ${payLink(id)}`),'_blank')}
+      else if(act==='del'&&confirm('Remove this request?')){await db.collection('bookings').doc(id).delete();renderDash('requests',true)}
+    }catch(err){toast('Could not do that: '+(err.code||err.message))}};
+  el.onchange=async e=>{const t=e.target;
+    try{
+      if(t.dataset.rq==='assign'){const id=t.closest('.drow').dataset.id;await db.collection('bookings').doc(id).update({handledBy:t.value});const r=D.rows.find(x=>x.id===id);r.handledBy=t.value;toast('Assigned')}
+      if(t.dataset.perm){const row=t.closest('.drow'),perms={};$$('[data-perm]',row).forEach(c=>perms[c.dataset.perm]=c.checked);await db.collection('team').doc(row.dataset.email).update({perms});const m=D.team.find(x=>x.id===row.dataset.email);if(m)m.perms=perms;toast('Saved')}
+    }catch(err){toast('Could not save: '+(err.code||err.message))}}}
+/* the page a visitor lands on from their pay link */
+async function payPage(id){
+  const show=h=>{openModal(h);$('#card').innerHTML+='<div class="actions"><a class="btn ghost" style="color:var(--carbon)" href="'+location.pathname+'">Go to the website</a></div>'};
+  show('<h3>Your booking</h3><p class="s">Loading…</p>');
+  let b;try{const r=await db.collection('bookings').doc(id).get();b=r.exists?r.data():null}catch(e){b=null}
+  const wa=waLink(S.c.contact.phone,'Hi Kofi, I have a question about my Gray Capture booking.');
+  const talk=`<a class="btn ghost" style="color:var(--carbon)" target="_blank" rel="noopener" href="${wa}">Chat with Kofi</a>`;
+  if(!b){show('<h3>We could not find this booking</h3><p class="s">Please check the link you were sent, or chat with Kofi.</p><div class="actions">'+talk+'</div>');return}
+  const sum=`<p class="s">${esc(b.service)}${b.package?' · '+esc(b.package):''}<br>${esc(b.date||'Date to be confirmed')}${b.location?' · '+esc(b.location):''}</p>`;
+  const hi='<h3>Hello '+esc(b.name.split(' ')[0])+'</h3>';
+  if(b.status==='paid'){show(hi+sum+'<p>Your deposit is received. Thank you. We will be in touch to finalise the details.</p><div class="actions">'+talk+'</div>');return}
+  if(b.status!=='approved'){show(hi+sum+'<p>We are still reviewing your request. We will message you here as soon as it is approved.</p><div class="actions">'+talk+'</div>');return}
+  show(hi+sum+`<p>Your request is approved. Your deposit to hold the date is:</p><div class="price" style="font-size:40px">GH₵ ${Number(b.deposit).toLocaleString()}</div><p class="s" id="pp-s"></p><div class="actions"><button class="btn" id="pp-pay">Pay deposit</button>${talk}</div>`);
+  $('#pp-pay').onclick=()=>{ if(typeof PaystackPop==='undefined'){$('#pp-s').textContent='Payments could not load. Check your connection.';return}
+    PaystackPop.setup({key:PAYSTACK_KEY,email:b.email,amount:Math.round(b.deposit*100),currency:'GHS',channels:['card','mobile_money','bank','ussd'],
+      metadata:{custom_fields:[{display_name:'Name',variable_name:'name',value:b.name},{display_name:'Service',variable_name:'service',value:b.service}]},
+      callback:function(resp){$('#pp-s').textContent='Payment received. Sending your confirmation…';
+        db.collection('bookings').doc(id).update({status:'paid',payRef:resp.reference,paidAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});
+        deliver({name:b.name,email:b.email,phone:b.phone,service:b.service,date:b.date,location:b.location,message:b.message,_p:b.package?{name:b.package,price:b.price}:null},`Deposit paid: GHS ${Number(b.deposit).toLocaleString()}. Reference: ${resp.reference}`).then(()=>{show(hi+sum+'<p>Your deposit is received. Thank you. A confirmation is on its way to your inbox.</p><div class="actions">'+talk+'</div>')})},
+      onClose:function(){$('#pp-s').textContent='Payment window closed. No money was taken.'}}).openIframe()}}
+const payId=new URLSearchParams(location.search).get('pay');
+if(payId&&db)setTimeout(()=>payPage(payId),400);
+
 /* play */
 (function(){
  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
