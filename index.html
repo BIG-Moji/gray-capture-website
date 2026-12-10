@@ -608,7 +608,8 @@ function applyAdmin(){
 function renderAll(){renderHero();renderWork();renderServices();renderAbout();renderContact();renderFaq();renderForm();applyAdmin()}
 
 /* load */
-function load(){renderAll();if(!DOC)return;DOC.get().then(d=>{if(d.exists){S.c=merge(DEFAULT,d.data());if((d.data().pricingVersion||0)<DEFAULT.pricingVersion){S.c.pricingByCategory=JSON.parse(JSON.stringify(DEFAULT.pricingByCategory));S.c.pricingVersion=DEFAULT.pricingVersion}if(S.c.contact.instagram==='@graycapture')S.c.contact.instagram='@_1kofi';S.c.portfolio=d.data().portfolio||DEFAULT.portfolio;renderAll()}}).catch(e=>console.warn('load',e))}
+function fixLegacy(){S.c.services.forEach((v,i)=>{if(!TABS.includes(v.tag)&&TABS[i])v.tag=TABS[i]})}
+function load(){renderAll();if(!DOC)return;DOC.get().then(d=>{if(d.exists){S.c=merge(DEFAULT,d.data());if((d.data().pricingVersion||0)<DEFAULT.pricingVersion){S.c.pricingByCategory=JSON.parse(JSON.stringify(DEFAULT.pricingByCategory));S.c.pricingVersion=DEFAULT.pricingVersion}if(S.c.contact.instagram==='@graycapture')S.c.contact.instagram='@_1kofi';S.c.portfolio=d.data().portfolio||DEFAULT.portfolio;fixLegacy();renderAll()}}).catch(e=>console.warn('load',e))}
 
 /* interactions */
 document.addEventListener('click',async e=>{
