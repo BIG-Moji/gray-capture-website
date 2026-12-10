@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gray Capture | Accra, Ghana</title>
 <meta name="description" content="Gray Capture is a team of photographers and videographers in Accra, Ghana. Weddings, portraits, events, corporate work, graduations and film.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTAgLTExMCAyMjAgMjIwIj48cmVjdCB4PSItMTEwIiB5PSItMTEwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjIyMCIgZmlsbD0iIzBCMEIwQiIgcng9IjM2Ii8+PHBhdGggZmlsbD0iI0Y1RjNFRSIgZD0iTS05OS43NTUgLTcgQTEwMCAxMDAgMCAwIDEgLTcgLTk5Ljc1NSBWLTQyLjQyNiBBNDMgNDMgMCAwIDAgLTQyLjQyNiAtN1pNLTk5Ljc1NSA3IEgtNDIuNDI2IEE0MyA0MyAwIDAgMCAtNyA0Mi40MjYgVjk5Ljc1NSBBMTAwIDEwMCAwIDAgMSAtOTkuNzU1IDdaTTcgLTk5Ljc1NSBBMTAwIDEwMCAwIDAgMSA4MC45MDIgLTU4Ljc3OSBMMzQuNzg4IC0yNS4yNzUgQTQzIDQzIDAgMCAwIDcgLTQyLjQyNloiLz48cGF0aCBmaWxsPSIjRjVGM0VFIiBkPSJNNyA3IEg5OS43NTUgQTEwMCAxMDAgMCAwIDEgNyA5OS43NTVaIi8+PC9zdmc+">
@@ -303,6 +303,49 @@ footer{padding:70px 0 34px}
   .steps,.trio{grid-template-columns:1fr}
   .row{grid-template-columns:1fr}
 }
+
+/* ---- Phone and touch ---- */
+.quickbar{display:none}
+@media (hover:none){
+  .tile .cap{opacity:1;transform:none;padding-top:36px}
+}
+@media (max-width:700px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .menu-btn i{height:2px;left:9px;right:9px}
+  .mobile-menu a{padding:6px 0}
+  /* work filters: one swipeable row of big chips */
+  .filters{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--line);background-image:none;color:var(--ink)}
+  .filters button.on{background:var(--olive);border-color:var(--olive);color:var(--ivory)}
+  /* services: swipeable service chips, packages right under them */
+  .svc{grid-template-columns:1fr;gap:18px;margin-top:32px}
+  .svc-list{display:flex;gap:8px;overflow-x:auto;border-top:0;margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+  .svc-list::-webkit-scrollbar{display:none}
+  .svc-list::after{content:"";flex:0 0 28px}
+  .svc-item{width:auto;flex:none;min-height:46px;display:flex;align-items:center;padding:0 20px;border:1px solid var(--line);scroll-snap-align:start}
+  .svc-item h3{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--ink);letter-spacing:.02em}
+  .svc-item p,.svc-item::before{display:none}
+  .svc-item.on{padding-left:20px;background:var(--olive);border-color:var(--olive)}
+  .svc-item.on h3{color:var(--ivory)}
+  .pkg{padding:22px 18px}
+  .pkg-top{flex-wrap:wrap;row-gap:4px}
+  .pkg .pick{width:100%;justify-content:center;min-height:50px;background:var(--olive);color:var(--ivory);border-color:var(--olive)}
+  .pkg ul{font-size:15px;gap:6px}
+  /* booking */
+  #bookForm .btn,#bookForm button.btn{width:100%;justify-content:center;min-height:52px}
+  #talk{display:flex;gap:8px}
+  #talk a{flex:1;justify-content:center;min-height:48px}
+  .ulink{display:inline-block;padding:10px 0}
+  .foot-links a{display:block;padding:10px 0}
+  .legal button{padding:14px 0}
+  .field input,.field select,.field textarea{padding:14px 0}
+  /* always-on quick actions */
+  .quickbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,11,.94);backdrop-filter:blur(8px);transition:transform .4s var(--ease)}
+  .quickbar .btn{justify-content:center;min-height:48px;padding:0 12px}
+  .quickbar .btn.ghost{color:var(--ivory);border-color:rgba(245,243,238,.4)}
+  .quickbar.away,body.admin .quickbar,body.menu-open .quickbar{transform:translateY(120%)}
+}
 @media (prefers-reduced-motion:reduce){
   .mq-track{animation:none}.reveal-h{clip-path:none;transform:none}.cursor{display:none!important}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
@@ -320,6 +363,7 @@ footer{padding:70px 0 34px}
   </nav>
   <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </header>
+<div class="quickbar" id="quickbar"><a class="btn ghost" id="qb-wa" target="_blank" rel="noopener" href="#book">WhatsApp</a><a class="btn" href="#book">Book a session</a></div>
 <div class="mobile-menu on-dark surface" id="mm"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">Team</a><a href="#book">Book</a></div>
 
 <main>
@@ -595,7 +639,7 @@ function renderFaq(){$('#faqList').innerHTML=S.c.faq.map((f,i)=>`<details ${S.ad
 function renderContact(){
   const c=S.c.contact,tel=c.phone.replace(/\s/g,''),wtel=(c.whatsapp||c.phone).replace(/\s/g,''),ig='https://instagram.com/'+c.instagram.replace(/^@/,'');
   $('#contactLines').innerHTML=`<a class="ulink" href="mailto:${esc(c.email)}">${esc(c.email)}</a><a class="ulink" href="tel:${esc(tel)}">${esc(c.phone)}</a><a class="ulink" target="_blank" rel="noopener" href="${ig}">${esc(c.instagram)}</a>`;
-  const wa='233'+wtel.replace(/^\+?233/,'').replace(/^0/,'');
+  const wa='233'+wtel.replace(/^\+?233/,'').replace(/^0/,'');{const q=$('#qb-wa');if(q)q.href='https://wa.me/'+wa+'?text='+encodeURIComponent('Hi Gray Capture, I would like to talk about a booking.')}
   $('#talk').innerHTML=`<a class="btn ghost" style="padding:9px 16px" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('Hi Gray Capture, I would like to talk about a booking.')}">Chat on WhatsApp</a><a class="btn ghost" style="padding:9px 16px" href="tel:${esc(tel)}">Call us</a>`;
   $('#footLinks').innerHTML=`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a><a href="tel:${esc(tel)}">${esc(c.phone)}</a><a target="_blank" rel="noopener" href="${ig}">Instagram ${esc(c.instagram)}</a><a target="_blank" rel="noopener" href="https://wa.me/${wa}">WhatsApp</a>`;
 }
@@ -627,7 +671,7 @@ document.addEventListener('click',async e=>{
   const t=e.target;
   if(S.admin&&t.closest('summary')){e.preventDefault()}
   const f=t.closest('[data-f]');if(f){S.filter=f.dataset.f;renderWork();return}
-  const sv=t.closest('.svc-item');if(sv&&!(S.admin&&t.closest('[data-path]')&&S.tab===sv.dataset.tag)){S.tab=sv.dataset.tag;$$('.svc-item').forEach(x=>x.classList.toggle('on',x===sv));renderPkgs(true)}
+  const sv=t.closest('.svc-item');if(sv&&!(S.admin&&t.closest('[data-path]')&&S.tab===sv.dataset.tag)){S.tab=sv.dataset.tag;try{sv.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(_){}$$('.svc-item').forEach(x=>x.classList.toggle('on',x===sv));renderPkgs(true)}
     const a=t.closest('[data-act]');
   if(a){const act=a.dataset.act;
     if(act==='pick'){const i=+a.closest('.pkg').dataset.i;const map={weddings:0,couples:1,portraits:2,events:3,corporate:4,graduations:5,video:6};$('#f-service').value=SERVICE_LIST[map[S.tab]];fillPkgs();$('#f-pkg').value=String(i);updDep();document.getElementById('book').scrollIntoView();setTimeout(()=>$('#f-name').focus({preventScroll:true}),600)}
@@ -668,6 +712,7 @@ const hdr=$('#hdr');let ly=0;
 addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('solid',y>60);hdr.classList.toggle('hide',y>ly&&y>400&&!document.body.classList.contains('menu-open'));ly=y},{passive:true});
 $('#menuBtn').onclick=()=>{const o=document.body.classList.toggle('menu-open');$('#menuBtn').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
 $$('#mm a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');document.body.style.overflow=''}));
+(function(){const q=$('#quickbar'),bk=$('#book');if(!q||!bk||!('IntersectionObserver' in window))return;new IntersectionObserver(es=>es.forEach(e=>q.classList.toggle('away',e.isIntersecting)),{threshold:.1}).observe(bk)})();
 if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['work','services','about','book'].forEach(id=>so.observe(document.getElementById(id)))}
 
 /* modal helpers */
