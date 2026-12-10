@@ -474,7 +474,7 @@ const tc=s=>String(s??'').replace(/(^|[\s\-\/(&])([a-z])/g,(m,a,b)=>a+b.toUpperC
 const P=(name,price,features,featured,blurb)=>({id:uid(),name,price,featured:!!featured,features,blurb:blurb||''});
 const RANDOM_POPULAR=true; /* for now: Most Popular lands randomly on the 2nd or last package. Set false to use each package's own flag. */
 const popPick={};
-const TAB_NOTES={video:'Every film includes licensed music, delivery by online link and the number of revisions listed. Travel outside Accra, extra shoot days and extra revisions are quoted separately.'};
+const TAB_NOTES={weddings:'Additional frames can be arranged on request at an extra cost. If you need help booking a makeup artist or other vendors, we are happy to recommend excellent professionals.',video:'Every film includes licensed music, delivery by online link and the number of revisions listed. Travel outside Accra, extra shoot days and extra revisions are quoted separately.'};
 const DEFAULT={
  settings:{depositAmount:300,currency:"GHS",sheetsWebhookUrl:""},
  hero:{headline:"We keep the moments that matter.",sub:"A small team of photographers and videographers in Accra, making honest, timeless images.",img:""},
@@ -490,9 +490,9 @@ const DEFAULT={
  experience:[{title:"Tell us",text:"Send your date, place and what you have in mind."},{title:"Confirm",text:"We agree the details and you pay a small deposit to hold the date."},{title:"Receive",text:"Your edited gallery arrives, ready to share and print."}],
  about:{paragraphs:["We are a team, not a single pair of hands. Photographers, videographers and editors who work together so nothing is missed.","Our name comes from the colour between white and black, the place where every colour begins. We work the same way: quietly, with attention, and with respect for your story."],img:""},
  contact:{email:"graycapture1@gmail.com",phone:"054 358 9868",whatsapp:"024 421 9472",instagram:"@_1gray"},
- pricingVersion:3,
+ pricingVersion:4,
  pricingByCategory:{
-  weddings:[P("Say Yes",4500,["Up to 5 hours, ceremony or reception","2 photographers","150+ edited images","Online gallery"]),P("Forever Starts Here",7500,["Up to 9 hours, prep to reception","2 photographers","250+ edited images","10 retouched favourites","A3 framed print","Online gallery"],true),P("Big Day, Full Story",11000,["Up to 12 hours, the whole day","3 photographers and a videographer","400+ edited images","20 retouched favourites","Highlight film","A4 photobook"])],
+  weddings:[P("Intimate",3600,["4 hours coverage (ceremony)","1 photographer","100+ edited high-resolution images","Online gallery","Custom wedding website","1 short trailer video"]),P("Signature",4800,["8 hours coverage","2 photographers","180+ edited high-resolution images","Online gallery + USB","1 A2 framed print","48hr highlight preview","Custom wedding website","Short cinematic trailer video"],true),P("Heirloom",6600,["Full day coverage (up to 10 hours)","3 photographers","250+ edited high-resolution images","Online gallery + USB","Engagement shoot","48hr highlight preview","Custom wedding website","2 A2 frames","Premium cinematic trailer video"])],
   couples:[P("Spark",900,["1 hour, 1 location","40+ edited images","Online gallery"]),P("Butterflies",1500,["2 hours, 2 locations","2 outfit changes","80+ edited images","Online gallery"],true),P("Love Story",2400,["Half day, up to 3 locations","100+ edited images","Short highlight film"])],
   portraits:[P("Snap",350,["30 minutes, 1 outfit","10 edited images"]),P("Main Character",650,["1 hour, 2 outfits","20 edited images","Studio or outdoor"],true),P("Family Frame",950,["90 minutes","30 edited images","Group and individual frames"])],
   events:[P("Pop-Up",1500,["Up to 3 hours","1 photographer","100+ edited images"]),P("Life of the Party",2800,["Up to 6 hours","2 photographers","200+ edited images","Online gallery"],true),P("Roll Camera",4500,["Up to 8 hours","Photographer and videographer","200+ edited images","Highlight film"])],
