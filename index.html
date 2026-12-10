@@ -11,7 +11,7 @@
 <meta property="og:title" content="Gray Capture | Accra, Ghana"><meta property="og:description" content="A small team of photographers and videographers in Accra. Weddings, portraits, events, corporate, graduations and film.">
 <meta property="og:url" content="https://big-moji.github.io/gray-capture-website/"><meta property="og:image" content="https://big-moji.github.io/gray-capture-website/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://big-moji.github.io/gray-capture-website/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Gray Capture","description":"Photography and videography team in Accra, Ghana","url":"https://big-moji.github.io/gray-capture-website/","image":"https://big-moji.github.io/gray-capture-website/og.png","telephone":"+233543589868","email":"graycapture1@gmail.com","areaServed":"Ghana","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"},"sameAs":["https://instagram.com/_1kofi"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Gray Capture","description":"Photography and videography team in Accra, Ghana","url":"https://big-moji.github.io/gray-capture-website/","image":"https://big-moji.github.io/gray-capture-website/og.png","telephone":"+233543589868","email":"graycapture1@gmail.com","areaServed":"Ghana","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"},"sameAs":["https://www.instagram.com/_1gray/"]}</script>
 <meta name="theme-color" content="#0b0b0b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -489,7 +489,7 @@ const DEFAULT={
   {tag:"video",title:"Video",text:"Commercials, highlight films and stories for brands and causes."}],
  experience:[{title:"Tell us",text:"Send your date, place and what you have in mind."},{title:"Confirm",text:"We agree the details and you pay a small deposit to hold the date."},{title:"Receive",text:"Your edited gallery arrives, ready to share and print."}],
  about:{paragraphs:["We are a team, not a single pair of hands. Photographers, videographers and editors who work together so nothing is missed.","Our name comes from the colour between white and black, the place where every colour begins. We work the same way: quietly, with attention, and with respect for your story."],img:""},
- contact:{email:"graycapture1@gmail.com",phone:"054 358 9868",instagram:"@_1kofi"},
+ contact:{email:"graycapture1@gmail.com",phone:"054 358 9868",whatsapp:"024 421 9472",instagram:"@_1gray"},
  pricingVersion:3,
  pricingByCategory:{
   weddings:[P("Say Yes",4500,["Up to 5 hours, ceremony or reception","2 photographers","150+ edited images","Online gallery"]),P("Forever Starts Here",7500,["Up to 9 hours, prep to reception","2 photographers","250+ edited images","10 retouched favourites","A3 framed print","Online gallery"],true),P("Big Day, Full Story",11000,["Up to 12 hours, the whole day","3 photographers and a videographer","400+ edited images","20 retouched favourites","Highlight film","A4 photobook"])],
@@ -504,7 +504,7 @@ const DEFAULT={
   {q:"When will I receive my photos and films?",a:"We agree a delivery time with you when you book, depending on the service. You receive an online gallery that is ready to share and print."},
   {q:"Do you travel outside Accra?",a:"Yes. Tell us the location in your booking and we will confirm any travel details with you."},
   {q:"What if my plans change?",a:"Tell us as early as you can. We will talk through moving your date with you, and your deposit stays with your booking."},
-  {q:"Not sure which package suits you?",a:"Chat with Kofi using the buttons in the booking form. We will help you choose."}],
+  {q:"Not sure which package suits you?",a:"Chat with us on WhatsApp using the button in the booking form. We will help you choose."}],
  portfolio:[
   {id:"d1",category:"weddings",caption:"Photo coming soon",ratio:1.5,img:""},{id:"d2",category:"portraits",caption:"Photo coming soon",ratio:.8,img:""},
   {id:"d3",category:"couples",caption:"Photo coming soon",ratio:1,img:""},{id:"d4",category:"events",caption:"Photo coming soon",ratio:1.5,img:""},
@@ -593,10 +593,10 @@ function renderAbout(){
 }
 function renderFaq(){$('#faqList').innerHTML=S.c.faq.map((f,i)=>`<details ${S.admin?'open':''}><summary><span data-path="faq.${i}.q">${esc(f.q)}</span><i aria-hidden="true"></i></summary><p data-path="faq.${i}.a">${esc(f.a)}</p></details>`).join('')}
 function renderContact(){
-  const c=S.c.contact,tel=c.phone.replace(/\s/g,''),ig='https://instagram.com/'+c.instagram.replace(/^@/,'');
+  const c=S.c.contact,tel=c.phone.replace(/\s/g,''),wtel=(c.whatsapp||c.phone).replace(/\s/g,''),ig='https://instagram.com/'+c.instagram.replace(/^@/,'');
   $('#contactLines').innerHTML=`<a class="ulink" href="mailto:${esc(c.email)}">${esc(c.email)}</a><a class="ulink" href="tel:${esc(tel)}">${esc(c.phone)}</a><a class="ulink" target="_blank" rel="noopener" href="${ig}">${esc(c.instagram)}</a>`;
-  const wa='233'+tel.replace(/^\+?233/,'').replace(/^0/,'');
-  $('#talk').innerHTML=`<a class="btn ghost" style="padding:9px 16px" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('Hi Kofi, I would like to talk about a booking with Gray Capture.')}">Chat with Kofi</a><a class="btn ghost" style="padding:9px 16px" href="tel:${esc(tel)}">Call Kofi</a>`;
+  const wa='233'+wtel.replace(/^\+?233/,'').replace(/^0/,'');
+  $('#talk').innerHTML=`<a class="btn ghost" style="padding:9px 16px" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('Hi Gray Capture, I would like to talk about a booking.')}">Chat on WhatsApp</a><a class="btn ghost" style="padding:9px 16px" href="tel:${esc(tel)}">Call us</a>`;
   $('#footLinks').innerHTML=`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a><a href="tel:${esc(tel)}">${esc(c.phone)}</a><a target="_blank" rel="noopener" href="${ig}">Instagram ${esc(c.instagram)}</a><a target="_blank" rel="noopener" href="https://wa.me/${wa}">WhatsApp</a>`;
 }
 const TABS=['weddings','couples','portraits','events','corporate','graduations','video'];
@@ -605,7 +605,7 @@ function curPkg(){const v=$('#f-pkg').value;return v===''?null:pkgList()[+v]||nu
 function updDep(){const p=curPkg();$('#depAmt').textContent=p?money(Math.round(p.price/2)):'Choose a package';
   $('#depNote').textContent=p?`50% of ${money(p.price)}. The balance is settled before the day.`:'Half of your package price, worked out for you.'}
 function fillPkgs(){const sel=$('#f-pkg'),cur=sel.value,l=pkgList(),has=SERVICE_LIST.indexOf($('#f-service').value)>-1&&SERVICE_LIST.indexOf($('#f-service').value)<7;
-  sel.innerHTML=`<option value="">${has?'Choose a package':($('#f-service').value?'Not sure yet? Chat with Kofi below':'Choose a service first')}</option>`+l.map((p,j)=>`<option value="${j}">${esc(tc(p.name))}, ${money(p.price)}</option>`).join('');
+  sel.innerHTML=`<option value="">${has?'Choose a package':($('#f-service').value?'Not sure yet? Chat with us below':'Choose a service first')}</option>`+l.map((p,j)=>`<option value="${j}">${esc(tc(p.name))}, ${money(p.price)}</option>`).join('');
   if(cur!==''&&l[+cur])sel.value=cur;updDep()}
 function renderForm(){
   const sel=$('#f-service'),cur=sel.value;
@@ -620,7 +620,7 @@ function renderAll(){renderHero();renderWork();renderServices();renderAbout();re
 
 /* load */
 function fixLegacy(){S.c.services.forEach((v,i)=>{if(!TABS.includes(v.tag)&&TABS[i])v.tag=TABS[i]})}
-function load(){renderAll();if(!DOC)return;DOC.get().then(d=>{if(d.exists){S.c=merge(DEFAULT,d.data());if((d.data().pricingVersion||0)<DEFAULT.pricingVersion){S.c.pricingByCategory=JSON.parse(JSON.stringify(DEFAULT.pricingByCategory));S.c.pricingVersion=DEFAULT.pricingVersion}if(S.c.contact.instagram==='@graycapture')S.c.contact.instagram='@_1kofi';S.c.portfolio=d.data().portfolio||DEFAULT.portfolio;fixLegacy();renderAll()}}).catch(e=>console.warn('load',e))}
+function load(){renderAll();if(!DOC)return;DOC.get().then(d=>{if(d.exists){S.c=merge(DEFAULT,d.data());if((d.data().pricingVersion||0)<DEFAULT.pricingVersion){S.c.pricingByCategory=JSON.parse(JSON.stringify(DEFAULT.pricingByCategory));S.c.pricingVersion=DEFAULT.pricingVersion}if(S.c.contact.instagram==='@graycapture')S.c.contact.instagram='@_1kofi';S.c.portfolio=d.data().portfolio||DEFAULT.portfolio;if(!(d.data().contact||{}).whatsapp)Object.assign(S.c.contact,DEFAULT.contact);fixLegacy();renderAll()}}).catch(e=>console.warn('load',e))}
 
 /* interactions */
 document.addEventListener('click',async e=>{
@@ -682,9 +682,9 @@ function pkgModal(i){
     const l=S.c.pricingByCategory[S.tab]=S.c.pricingByCategory[S.tab]||[];if(i>-1)l[i]=o;else l.push(o);closeModal();commit()};
 }
 function settingsModal(){const s=S.c.settings,c=S.c.contact;
-  openModal(`<h3>Settings</h3><div class="field"><label>Email</label><input id="s-e" value="${esc(c.email)}"></div><div class="field"><label>Phone</label><input id="s-p" value="${esc(c.phone)}"></div><div class="field"><label>Instagram</label><input id="s-i" value="${esc(c.instagram)}"></div><div class="field"><label>Google Sheets web app URL</label><input id="s-w" value="${esc(s.sheetsWebhookUrl)}" placeholder="https://script.google.com/macros/s/…/exec"></div><div class="actions"><button class="btn" id="m-save">Save</button><button class="btn ghost" id="m-x" style="color:var(--carbon)">Cancel</button></div>`);
+  openModal(`<h3>Settings</h3><div class="field"><label>Email</label><input id="s-e" value="${esc(c.email)}"></div><div class="field"><label>Phone</label><input id="s-p" value="${esc(c.phone)}"></div><div class="field"><label>WhatsApp number</label><input id="s-wa" value="${esc(c.whatsapp||'')}"></div><div class="field"><label>Instagram</label><input id="s-i" value="${esc(c.instagram)}"></div><div class="field"><label>Google Sheets web app URL</label><input id="s-w" value="${esc(s.sheetsWebhookUrl)}" placeholder="https://script.google.com/macros/s/…/exec"></div><div class="actions"><button class="btn" id="m-save">Save</button><button class="btn ghost" id="m-x" style="color:var(--carbon)">Cancel</button></div>`);
   $('#m-x').onclick=closeModal;
-  $('#m-save').onclick=()=>{c.email=$('#s-e').value.trim();c.phone=$('#s-p').value.trim();c.instagram=$('#s-i').value.trim();s.sheetsWebhookUrl=$('#s-w').value.trim();closeModal();commit()}}
+  $('#m-save').onclick=()=>{c.email=$('#s-e').value.trim();c.phone=$('#s-p').value.trim();c.whatsapp=$('#s-wa').value.trim();c.instagram=$('#s-i').value.trim();s.sheetsWebhookUrl=$('#s-w').value.trim();closeModal();commit()}}
 
 /* auth */
 $('#adminLink').onclick=()=>{ if(auth&&auth.currentUser){openDash();return}
@@ -704,7 +704,7 @@ if(auth)auth.onAuthStateChanged(async u=>{
 function formData(){const v=id=>$(id).value.trim();return {name:v('#f-name'),email:v('#f-email'),phone:v('#f-phone'),service:v('#f-service'),date:v('#f-date'),location:v('#f-loc'),message:v('#f-msg'),_p:curPkg()}}
 function setStatus(m,k){const s=$('#status');s.textContent=m;s.className='status '+(k||'')}
 function valid(d,needPkg){if(!d.name||!d.email||!d.phone||!d.service){setStatus('Please fill in your name, email, phone and service.','err');return false}
-  if(needPkg&&!d._p){setStatus('Choose a package so we can work out your 50% deposit, or chat with Kofi.','err');return false}
+  if(needPkg&&!d._p){setStatus('Choose a package so we can work out your 50% deposit, or chat with us on WhatsApp.','err');return false}
   if(!/^\S+@\S+\.\S+$/.test(d.email)){setStatus('That email address does not look right.','err');return false}return true}
 async function deliver(d,paidNote){
   const pk=d._p?`Package: ${d._p.name} (${money(d._p.price)})\n\n`:'';const data={...d,message:(pk+d.message+(paidNote?`\n\n${paidNote}`:'')).trim()};
@@ -723,7 +723,7 @@ $('#bookForm').addEventListener('submit',async e=>{e.preventDefault();const d=fo
   $$('#bookForm .btn').forEach(b=>b.disabled=true);setStatus('Sending…');const ok=await deliver(d,'Request only. No deposit paid.');if(ok)await saveBooking(d,'new');done(ok,true)});
 $('#payBtn').addEventListener('click',()=>{const d=formData();if(!valid(d,true))return;
   const amt=Math.round(d._p.price*50);
-  if(!amt||amt<100){setStatus('This package has no price yet. Please chat with Kofi.','err');return}
+  if(!amt||amt<100){setStatus('This package has no price yet. Please chat with us on WhatsApp.','err');return}
   if(typeof PaystackPop==='undefined'){setStatus('Payments could not load. Check your connection or send a request only.','err');return}
   $$('#bookForm .btn').forEach(b=>b.disabled=true);
   const h=PaystackPop.setup({key:PAYSTACK_KEY,email:d.email,amount:amt,currency:'GHS',channels:['card','mobile_money','bank','ussd'],
@@ -843,9 +843,9 @@ async function payPage(id){
   const show=h=>{openModal(h);$('#card').innerHTML+='<div class="actions"><a class="btn ghost" style="color:var(--carbon)" href="'+location.pathname+'">Go to the website</a></div>'};
   show('<h3>Your booking</h3><p class="s">Loading…</p>');
   let b;try{const r=await db.collection('bookings').doc(id).get();b=r.exists?r.data():null}catch(e){b=null}
-  const wa=waLink(S.c.contact.phone,'Hi Kofi, I have a question about my Gray Capture booking.');
-  const talk=`<a class="btn ghost" style="color:var(--carbon)" target="_blank" rel="noopener" href="${wa}">Chat with Kofi</a>`;
-  if(!b){show('<h3>We could not find this booking</h3><p class="s">Please check the link you were sent, or chat with Kofi.</p><div class="actions">'+talk+'</div>');return}
+  const wa=waLink(S.c.contact.whatsapp||S.c.contact.phone,'Hi Gray Capture, I have a question about my booking.');
+  const talk=`<a class="btn ghost" style="color:var(--carbon)" target="_blank" rel="noopener" href="${wa}">Chat on WhatsApp</a>`;
+  if(!b){show('<h3>We could not find this booking</h3><p class="s">Please check the link you were sent, or chat with us on WhatsApp.</p><div class="actions">'+talk+'</div>');return}
   const sum=`<p class="s">${esc(b.service)}${b.package?' · '+esc(b.package):''}<br>${esc(b.date||'Date to be confirmed')}${b.location?' · '+esc(b.location):''}</p>`;
   const hi='<h3>Hello '+esc(b.name.split(' ')[0])+'</h3>';
   if(b.status==='paid'){show(hi+sum+'<p>Your deposit is received. Thank you. We will be in touch to finalise the details.</p><div class="actions">'+talk+'</div>');return}
