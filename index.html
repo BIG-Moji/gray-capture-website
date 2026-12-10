@@ -13,6 +13,10 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://big-moji.github.io/gray-capture-website/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Gray Capture","description":"Photography and videography team in Accra, Ghana","url":"https://big-moji.github.io/gray-capture-website/","image":"https://big-moji.github.io/gray-capture-website/og.png","telephone":"+233543589868","email":"graycapture1@gmail.com","areaServed":"Ghana","address":{"@type":"PostalAddress","addressLocality":"Accra","addressCountry":"GH"},"sameAs":["https://instagram.com/_1kofi"]}</script>
 <meta name="theme-color" content="#0b0b0b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gray Capture"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -207,6 +211,7 @@ nav.main a:hover,nav.main a.on{color:var(--ivory)}
 .pkg ul{list-style:none;display:grid;gap:4px;font-size:14px;color:var(--muted)}
 .pkg li::before{content:"";display:inline-block;width:10px;height:1px;background:var(--olive-ink);margin-right:10px;vertical-align:middle}
 .pkg .pick{justify-self:start;font-size:13px;letter-spacing:.06em}
+.pkg .blurb{font-size:14px;color:var(--ink);margin:-4px 0 0}
 .pkgs.swap{animation:fadein .5s var(--ease)}
 .note{font-size:13px;color:var(--muted);margin-top:16px}
 
@@ -354,6 +359,7 @@ footer{padding:70px 0 34px}
       <div class="svc-list" id="svcList"></div>
       <div>
         <div class="pkgs" id="pkgs"></div>
+        <p class="note" id="pkgNote" style="display:none;color:var(--ink)"></p>
         <p class="note">Prices are in Ghana cedis. Tap a package to start your booking.</p>
         <div class="ed-mini"><button data-act="pkg-add">+ Add package</button></div>
       </div>
@@ -465,7 +471,10 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const SERVICE_KEYS=[['weddings','Weddings'],['couples','Pre-wedding'],['portraits','Portraits'],['events','Events'],['corporate','Corporate'],['graduations','Graduations'],['video','Video']];
 const SERVICE_LIST=['Wedding Photography & Video','Pre-Wedding & Engagement','Portraits','Events & Special Occasions','Corporate & Professional','Graduations','Commercial & Promotional Video','Not Sure Yet'];
 const tc=s=>String(s??'').replace(/(^|[\s\-\/(&])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
-const P=(name,price,features,featured)=>({id:uid(),name,price,featured:!!featured,features});
+const P=(name,price,features,featured,blurb)=>({id:uid(),name,price,featured:!!featured,features,blurb:blurb||''});
+const RANDOM_POPULAR=true; /* for now: Most Popular lands randomly on the 2nd or last package. Set false to use each package's own flag. */
+const popPick={};
+const TAB_NOTES={video:'Every film includes licensed music, delivery by online link and the number of revisions listed. Travel outside Accra, extra shoot days and extra revisions are quoted separately.'};
 const DEFAULT={
  settings:{depositAmount:300,currency:"GHS",sheetsWebhookUrl:""},
  hero:{headline:"We keep the moments that matter.",sub:"A small team of photographers and videographers in Accra, making honest, timeless images.",img:""},
@@ -481,7 +490,7 @@ const DEFAULT={
  experience:[{title:"Tell us",text:"Send your date, place and what you have in mind."},{title:"Confirm",text:"We agree the details and you pay a small deposit to hold the date."},{title:"Receive",text:"Your edited gallery arrives, ready to share and print."}],
  about:{paragraphs:["We are a team, not a single pair of hands. Photographers, videographers and editors who work together so nothing is missed.","Our name comes from the colour between white and black, the place where every colour begins. We work the same way: quietly, with attention, and with respect for your story."],img:""},
  contact:{email:"graycapture1@gmail.com",phone:"054 358 9868",instagram:"@_1kofi"},
- pricingVersion:2,
+ pricingVersion:3,
  pricingByCategory:{
   weddings:[P("Say Yes",4500,["Up to 5 hours, ceremony or reception","2 photographers","150+ edited images","Online gallery"]),P("Forever Starts Here",7500,["Up to 9 hours, prep to reception","2 photographers","250+ edited images","10 retouched favourites","A3 framed print","Online gallery"],true),P("Big Day, Full Story",11000,["Up to 12 hours, the whole day","3 photographers and a videographer","400+ edited images","20 retouched favourites","Highlight film","A4 photobook"])],
   couples:[P("Spark",900,["1 hour, 1 location","40+ edited images","Online gallery"]),P("Butterflies",1500,["2 hours, 2 locations","2 outfit changes","80+ edited images","Online gallery"],true),P("Love Story",2400,["Half day, up to 3 locations","100+ edited images","Short highlight film"])],
@@ -489,7 +498,7 @@ const DEFAULT={
   events:[P("Pop-Up",1500,["Up to 3 hours","1 photographer","100+ edited images"]),P("Life of the Party",2800,["Up to 6 hours","2 photographers","200+ edited images","Online gallery"],true),P("Roll Camera",4500,["Up to 8 hours","Photographer and videographer","200+ edited images","Highlight film"])],
   corporate:[P("Sharp",250,["Per person, minimum 3 people","2 edited images each","Same-week delivery"]),P("Team Spirit",2000,["Half day on site","Team and individual portraits","Office and brand detail"],true),P("Brand Story",4000,["Full day","Photo and short film","Licensed for marketing use"])],
   graduations:[P("Solo Act",450,["1 graduate, 45 minutes","1 outfit","8 soft copies","5 retouched"]),P("Squad Goals",1000,["Group of 4, 1 hour","Group and individual frames","14 soft copies","8 retouched"],true),P("The Executive",1400,["1 graduate, 2 hours","2 outfits, 2 locations","20 soft copies","12 retouched","16x20 framed print","Priority delivery"])],
-  video:[P("Quick Cut",2500,["1 to 2 minute film","Licensed music","1 revision"]),P("Short Story",4500,["4 to 6 minute film","Interviews and voice over","2 revisions"],true),P("Showtime",6500,["Concept and script","Full crew","Colour grade and sound","2 revisions"])]},
+  video:[P("Quick Cut",2500,["30 to 90 second film","1 videographer, up to 3 hours of filming","Licensed music","1 revision","Ready in 5 working days"],false,"Best for social ads, product teasers and event recaps."),P("Short Story",4500,["2 to 4 minute film","Videographer and editor, up to 6 hours of filming","Interviews and voice over","3 social media cut-downs","2 revisions","Ready in 10 working days"],true,"Best for brand stories, nonprofit campaigns and testimonials."),P("Showtime",6500,["Concept, script and storyboard","Full crew, up to 1 full day of filming","4K film, colour grade and sound design","3 social media cut-downs","3 revisions","Ready in 15 working days"],false,"Best for commercials, launches and full campaigns.")]},
  faq:[
   {q:"How does the deposit work?",a:"A deposit of 50% of your package price holds your date. The balance is settled before the day. You can pay by Mobile Money, card or bank through Paystack."},
   {q:"When will I receive my photos and films?",a:"We agree a delivery time with you when you book, depending on the service. You receive an online gallery that is ready to share and print."},
@@ -569,9 +578,11 @@ function renderServices(){
   $('#svcList').innerHTML=S.c.services.map((s,i)=>`<div class="svc-item ${s.tag===S.tab?'on':''}" data-tag="${s.tag}" tabindex="0" role="button"><h3 data-path="services.${i}.title" data-tc="1">${esc(tc(s.title))}</h3><p data-path="services.${i}.text">${esc(s.text)}</p></div>`).join('');
   renderPkgs();
 }
+function popIdx(list){const k=S.tab;if(!RANDOM_POPULAR)return list.findIndex(p=>p.featured);if(list.length<2)return -1;if(popPick[k]==null||popPick[k]>=list.length)popPick[k]=Math.random()<.5?1:list.length-1;return popPick[k]}
 function renderPkgs(anim){
-  const list=S.c.pricingByCategory[S.tab]||[];const el=$('#pkgs');
-  el.innerHTML=list.map((p,i)=>`<article class="pkg ${p.featured?'feat':''}" data-i="${i}">${p.featured?'<span class="tag">Most Popular</span>':''}<div class="pkg-top"><h4>${esc(tc(p.name))}</h4><div class="price"><small>From</small>${money(p.price)}</div></div><ul>${p.features.map(f=>`<li>${esc(tc(f))}</li>`).join('')}</ul><button class="btn ghost pick" data-act="pick">Book This</button><div class="edit-tools"><button data-act="pkg-edit">Edit</button><button data-act="pkg-del">Remove</button></div></article>`).join('')||'<p class="note">Pricing for this service is coming soon. Send us a request and we will quote you.</p>';
+  const list=S.c.pricingByCategory[S.tab]||[];const el=$('#pkgs');const pi=popIdx(list);
+  el.innerHTML=list.map((p,i)=>`<article class="pkg ${i===pi?'feat':''}" data-i="${i}">${i===pi?'<span class="tag">Most Popular</span>':''}<div class="pkg-top"><h4>${esc(tc(p.name))}</h4><div class="price"><small>From</small>${money(p.price)}</div></div>${p.blurb?`<p class="blurb">${esc(p.blurb)}</p>`:''}<ul>${p.features.map(f=>`<li>${esc(tc(f))}</li>`).join('')}</ul><button class="btn ghost pick" data-act="pick">Book This</button><div class="edit-tools"><button data-act="pkg-edit">Edit</button><button data-act="pkg-del">Remove</button></div></article>`).join('')||'<p class="note">Pricing for this service is coming soon. Send us a request and we will quote you.</p>';
+  const tn=$('#pkgNote');if(tn){tn.textContent=TAB_NOTES[S.tab]||'';tn.style.display=TAB_NOTES[S.tab]?'block':'none'}
   if(anim){el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')}
 }
 function renderAbout(){
@@ -667,7 +678,7 @@ function pkgModal(i){
   const p=i>-1?S.c.pricingByCategory[S.tab][i]:{name:'',price:'',featured:false,features:[]};
   openModal(`<h3>${i>-1?'Edit package':'New package'}</h3><div class="field"><label>Name</label><input id="m-name" value="${esc(p.name)}"></div><div class="field"><label>Price (GH₵)</label><input id="m-price" type="number" value="${esc(p.price)}"></div><div class="field"><label>Features, one per line</label><textarea id="m-feat" rows="5" style="border:1px solid var(--light-gray);padding:8px">${esc(p.features.join('\n'))}</textarea></div><label style="font-size:14px"><input type="checkbox" id="m-feat2" ${p.featured?'checked':''}> Mark as most popular</label><div class="actions"><button class="btn" id="m-save">Save</button><button class="btn ghost" id="m-x" style="color:var(--carbon)">Cancel</button></div>`);
   $('#m-x').onclick=closeModal;
-  $('#m-save').onclick=()=>{const o={id:p.id||uid(),name:tc($('#m-name').value.trim()||'Package'),price:+$('#m-price').value||0,featured:$('#m-feat2').checked,features:$('#m-feat').value.split('\n').map(s=>tc(s.trim())).filter(Boolean)};
+  $('#m-save').onclick=()=>{const o={blurb:p.blurb,id:p.id||uid(),name:tc($('#m-name').value.trim()||'Package'),price:+$('#m-price').value||0,featured:$('#m-feat2').checked,features:$('#m-feat').value.split('\n').map(s=>tc(s.trim())).filter(Boolean)};
     const l=S.c.pricingByCategory[S.tab]=S.c.pricingByCategory[S.tab]||[];if(i>-1)l[i]=o;else l.push(o);closeModal();commit()};
 }
 function settingsModal(){const s=S.c.settings,c=S.c.contact;
