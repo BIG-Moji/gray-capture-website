@@ -253,6 +253,7 @@ h3.q{font-family:var(--serif,inherit);font-weight:400;font-size:clamp(24px,3.2vw
 .qsum{border-top:1px solid var(--line);margin:0 0 20px}.qsum div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.qsum span{color:var(--muted)}.qsum b{font-weight:400;text-align:right;overflow-wrap:anywhere}
 .qthanks{padding:30px 0}
 .field{display:grid;gap:6px}
+.field.pw{position:relative}.field.pw input{padding-right:64px}.pw-eye{position:absolute;right:0;bottom:6px;min-height:40px;padding:0 6px;font:inherit;font-size:13px;letter-spacing:.06em;color:#686762;text-decoration:underline;background:transparent}.pw-eye:hover,.pw-eye:focus{color:#0b0b0b;background:transparent}
 .field label{font-size:12px;letter-spacing:.08em;color:var(--muted)}
 .field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;padding:10px 0;border-radius:0;transition:border-color .3s}
 .field select option{color:#0b0b0b}
@@ -745,7 +746,13 @@ $$('#mm a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.r
 if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['work','services','about','book'].forEach(id=>so.observe(document.getElementById(id)))}
 
 /* modal helpers */
-function openModal(html){$('#card').style.width='';$('#card').innerHTML=html;$('#modal').classList.add('open')}
+function openModal(html){$('#card').style.width='';$('#card').innerHTML=html;$('#modal').classList.add('open');pwToggles()}
+/* show / hide password */
+function pwToggles(){$$('#card input[type=password]').forEach(i=>{const f=i.closest('.field');if(!f||f.querySelector('.pw-eye'))return;f.classList.add('pw');
+  const b=document.createElement('button');b.type='button';b.className='pw-eye';b.textContent='Show';b.setAttribute('aria-label','Show password');b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{const show=i.type==='password';$$('#card input.pwf').forEach(x=>{x.type=show?'text':'password'});i.type=show?'text':'password';
+    $$('#card .pw-eye').forEach(x=>{x.textContent=show?'Hide':'Show';x.setAttribute('aria-label',show?'Hide password':'Show password');x.setAttribute('aria-pressed',show?'true':'false')});i.focus()};
+  i.classList.add('pwf');f.appendChild(b)})}
 function closeModal(){$('#modal').classList.remove('open')}
 $('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')closeModal()});
 function pkgModal(i){
