@@ -233,11 +233,25 @@ nav.main a:hover,nav.main a.on{color:var(--ivory)}
 .step p{font-size:14px;color:var(--muted)}
 
 /* booking */
+
 .book{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,7vw,110px)}
 .book-side p{margin:20px 0 28px}
 .contact-lines{display:grid;gap:6px;font-size:15px}
 form{display:grid;gap:22px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+.qprog{height:3px;background:var(--line);margin-bottom:26px;border-radius:2px;overflow:hidden}.qprog i{display:block;height:100%;width:0;background:var(--accent,#7fa88a);transition:width .4s}
+.qstep{display:none}.qstep.on{display:block;animation:qin .35s}@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h3.q{font-family:var(--serif,inherit);font-weight:400;font-size:clamp(24px,3.2vw,34px);line-height:1.2;margin:0 0 10px}
+.why{color:var(--muted);font-size:14px;margin:0 0 22px;line-height:1.5}
+.pills{display:flex;flex-wrap:wrap;gap:10px}.pills button{border:1px solid var(--line);padding:13px 18px;min-height:48px;font:inherit;font-size:15px;color:var(--ink);text-align:left;transition:.2s}
+.pills button:hover,.pills button.on,.pkgpick button:hover,.pkgpick button.on{border-color:var(--ink);background:rgba(127,127,127,.12)}
+.pkgpick{display:grid;gap:10px}.pkgpick button{display:flex;justify-content:space-between;gap:14px;align-items:baseline;border:1px solid var(--line);padding:15px 18px;min-height:52px;font:inherit;color:var(--ink);text-align:left}
+.pkgpick small{color:var(--muted);display:block;margin-top:3px;font-size:12.5px}.pkgpick b{font-weight:500;white-space:nowrap}
+.qnav{display:flex;gap:12px;align-items:center;margin-top:24px}.qback{font-size:14px;color:var(--muted);text-decoration:underline;padding:10px 4px;min-height:44px}
+.qerr{color:#e58a7a;font-size:14px;min-height:20px;margin:12px 0 0}
+.qsum{border-top:1px solid var(--line);margin:0 0 20px}.qsum div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.qsum span{color:var(--muted)}.qsum b{font-weight:400;text-align:right;overflow-wrap:anywhere}
+.qthanks{padding:30px 0}
 .field{display:grid;gap:6px}
 .field label{font-size:12px;letter-spacing:.08em;color:var(--muted)}
 .field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;padding:10px 0;border-radius:0;transition:border-color .3s}
@@ -316,21 +330,16 @@ footer{padding:70px 0 34px}
   /* work filters: one swipeable row of big chips */
   .filters{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .filters::-webkit-scrollbar{display:none}
-  .filters button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--line);background-image:none;color:var(--ink)}
-  .filters button.on{background:var(--olive);border-color:var(--olive);color:var(--ivory)}
-  /* services: swipeable service chips, packages right under them */
-  .svc{grid-template-columns:1fr;gap:18px;margin-top:32px}
-  .svc-list{display:flex;gap:8px;overflow-x:auto;border-top:0;margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
-  .svc-list::-webkit-scrollbar{display:none}
-  .svc-list::after{content:"";flex:0 0 28px}
-  .svc-item{width:auto;flex:none;min-height:46px;display:flex;align-items:center;padding:0 20px;border:1px solid var(--line);scroll-snap-align:start}
-  .svc-item h3{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--ink);letter-spacing:.02em}
-  .svc-item p,.svc-item::before{display:none}
-  .svc-item.on{padding-left:20px;background:var(--olive);border-color:var(--olive)}
-  .svc-item.on h3{color:var(--ivory)}
+  .filters button{flex:none;min-height:44px;padding:0 4px;margin-right:12px}
+  /* services: same list as desktop, a little tighter */
+  .svc{grid-template-columns:1fr;gap:26px;margin-top:32px}
+  .svc-item{padding:16px 0;min-height:56px}
+  .svc-item h3{font-size:clamp(26px,8vw,32px)}
+  .svc-item.on h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;text-decoration-color:var(--olive-ink)}
+  .svc-back{display:inline-block;padding:12px 0;margin-bottom:6px}
   .pkg{padding:22px 18px}
   .pkg-top{flex-wrap:wrap;row-gap:4px}
-  .pkg .pick{width:100%;justify-content:center;min-height:50px;background:var(--olive);color:var(--ivory);border-color:var(--olive)}
+  .pkg .pick{width:100%;justify-content:center;min-height:50px}
   .pkg ul{font-size:15px;gap:6px}
   /* booking */
   #bookForm .btn,#bookForm button.btn{width:100%;justify-content:center;min-height:52px}
@@ -346,6 +355,11 @@ footer{padding:70px 0 34px}
   .quickbar .btn.ghost{color:var(--ivory);border-color:rgba(245,243,238,.4)}
   .quickbar.away,body.admin .quickbar,body.menu-open .quickbar{transform:translateY(120%)}
 }
+.svc-back{display:none;font-size:13px;letter-spacing:.06em;text-decoration:none;color:var(--muted)}
+@media (max-width:900px){.svc-back{display:inline-block}#pkgs,#svcList,.svc-back{scroll-margin-top:84px}}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#686762;margin-right:7px}.dot.on{background:#4caf7a;box-shadow:0 0 0 3px rgba(76,175,122,.25)}
+[data-copy]{white-space:pre-line}
+.admin #pkgNote:empty::before{content:'Add a short note for this service (optional)';color:var(--muted)}
 @media (prefers-reduced-motion:reduce){
   .mq-track{animation:none}.reveal-h{clip-path:none;transform:none}.cursor{display:none!important}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
@@ -357,7 +371,7 @@ footer{padding:70px 0 34px}
 <body class="surface on-dark" id="top">
 <div class="progress" id="prog"></div><div class="cursor" id="cur">VIEW</div>
 <header class="site on-dark" id="hdr">
-  <a class="brand" href="#top" aria-label="Gray Capture, home"><img class="logo-img" alt="Gray Capture" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5ODcuMiAyMDAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMC4wMDAgMTAwLjAwMCkgc2NhbGUoMS4wMDAwMCkiPjxwYXRoIGZpbGw9IiNGNUYzRUUiIGQ9Ik0tOTkuOTQ3IC0zLjI1IEExMDAgMTAwIDAgMCAxIC0zLjI1IC05OS45NDcgVi00Mi44NzcgQTQzIDQzIDAgMCAwIC00Mi44NzcgLTMuMjVaTS05OS45NDcgMy4yNSBILTQyLjg3NyBBNDMgNDMgMCAwIDAgLTMuMjUgNDIuODc3IFY5OS45NDcgQTEwMCAxMDAgMCAwIDEgLTk5Ljk0NyAzLjI1Wk0zLjI1IC05OS45NDcgQTEwMCAxMDAgMCAwIDEgODAuOTAyIC01OC43NzkgTDM0Ljc4OCAtMjUuMjc1IEE0MyA0MyAwIDAgMCAzLjI1IC00Mi44NzdaIi8+PHBhdGggZmlsbD0iI0Y1RjNFRSIgZD0iTTMuMjUgMy4yNSBIOTkuOTQ3IEExMDAgMTAwIDAgMCAxIDMuMjUgOTkuOTQ3WiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjIuMzQxIDEyOS44MDgpIHNjYWxlKDAuMDg1MTYpIj48ZyBmaWxsPSIjRjVGM0VFIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMzguMDAgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik00MTEgMjY2SDYyNlE2MTcgMjMxIDU5OS4wIDIwMC4wUTU4MSAxNjkgNTU0LjAgMTQ1LjBRNTI3IDEyMSA0OTAuMCAxMDguMFE0NTMgOTUgNDA2IDk1UTMzNyA5NSAyODIuMCAxMjcuMFEyMjcgMTU5IDE5NS4wIDIxNi41UTE2MyAyNzQgMTYzIDM1MFExNjMgNDI3IDE5NS41IDQ4My41UTIyOCA1NDAgMjgzLjUgNTcxLjVRMzM5IDYwMyA0MDYgNjAzUTQ3OSA2MDMgNTMwLjUgNTczLjBRNTgyIDU0MyA2MTEgNDkzTDcwNyA1NTdRNjc2IDYwNiA2MzIuMCA2NDAuNVE1ODggNjc1IDUzMS41IDY5NC4wUTQ3NSA3MTMgNDA2IDcxM1EzMjcgNzEzIDI2MC4wIDY4Ni41UTE5MyA2NjAgMTQzLjAgNjExLjVROTMgNTYzIDY1LjUgNDk2LjVRMzggNDMwIDM4IDM1MFEzOCAyNzAgNjUuMCAyMDMuMFE5MiAxMzYgMTQxLjUgODcuMFExOTEgMzggMjU4LjAgMTEuNVEzMjUgLTE1IDQwNCAtMTVRNDg4IC0xNSA1NTMuMCAxNS41UTYxOCA0NiA2NjIuMCA5OS4wUTcwNiAxNTIgNzI4LjAgMjIwLjVRNzUwIDI4OSA3NDggMzY2SDQxMVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjIuMTcgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik03OCA3MDBWMEgxOTZWMjY1SDI2OUw0NDUgMEg1ODhMMzkwIDI3OFE0MTAgMjg0IDQyNyAyOTJRNDgzIDMxOSA1MTQuNSAzNjguMFE1NDYgNDE3IDU0Ni4wIDQ4My4wUTU0NiA1NDkgNTE0LjUgNTk3LjVRNDgzIDY0NiA0MjcuMCA2NzMuMFEzNzEgNzAwIDI5NCA3MDBaTTE5NiAzNjNWNTk4SDI4OVEzMzAgNTk4IDM2MC4wIDU4NC4wUTM5MCA1NzAgNDA3LjAgNTQ0LjBRNDI0IDUxOCA0MjQgNDgwUTQyNCA0NDMgNDA3LjAgNDE2LjVRMzkwIDM5MCAzNjAuMCAzNzYuNVEzMzAgMzYzIDI4OSAzNjNaIi8+PHBhdGggZD0iTTE2ODAuMTY2NjY2NjY2NjY2NSAwIEwxOTgxLjE2NjY2NjY2NjY2NjUgLTcwMC4wIEwyMjgyLjE2NjY2NjY2NjY2NjUgMCBIMjE1MS41NDI5MzIyMjMwMzY2IEwxOTgxLjE2NjY2NjY2NjY2NjUgLTM5Ni4yMiBMMTgxMC43OTA0MDExMTAyOTY3IDBaIE0xNzUyLjAxIDAgVi0xMjAuMDAgSDIwNjUuNDUgVjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQzMS4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTQ2MyA3MDAgMzAwIDQwMSAxMzggNzAwSDNMMjQxIDI5NFYwSDM2MVYyOTVMNTk4IDcwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTgxLjE3IDApIHNjYWxlKDEuMDAwMDAgLTEuMDAwMDApIiBkPSJNMTY2IDM1MFExNjYgNDI1IDE5OS41IDQ4MC41UTIzMyA1MzYgMjg3LjAgNTY2LjVRMzQxIDU5NyA0MDUgNTk3UTQ1NSA1OTcgNDk1LjUgNTg0LjBRNTM2IDU3MSA1NjguMCA1NDguNVE2MDAgNTI2IDYyNCA0OThWNjM4UTU4MSA2NzUgNTI5LjUgNjk0LjBRNDc4IDcxMyA0MDEgNzEzUTMyNCA3MTMgMjU3LjUgNjg2LjVRMTkxIDY2MCAxNDIuMCA2MTEuNVE5MyA1NjMgNjUuNSA0OTYuNVEzOCA0MzAgMzggMzUwUTM4IDI3MSA2NS41IDIwNC41UTkzIDEzOCAxNDIuMCA4OS4wUTE5MSA0MCAyNTcuNSAxNC4wUTMyNCAtMTIgNDAxIC0xMlE0NzggLTEyIDUyOS41IDcuMFE1ODEgMjYgNjI0IDYyVjIwM1E2MDAgMTc0IDU2OC4wIDE1MS41UTUzNiAxMjkgNDk1LjUgMTE2LjBRNDU1IDEwMyA0MDUgMTAzUTM0MSAxMDMgMjg3LjAgMTM0LjBRMjMzIDE2NSAxOTkuNSAyMjAuNVExNjYgMjc2IDE2NiAzNTBaIi8+PHBhdGggZD0iTTQ0MzUuMTY2NjY2NjY2NjY2IDAgTDQ3MzYuMTY2NjY2NjY2NjY2IC03MDAuMCBMNTAzNy4xNjY2NjY2NjY2NjYgMCBINDkwNi41NDI5MzIyMjMwMzYgTDQ3MzYuMTY2NjY2NjY2NjY2IC0zOTYuMjIgTDQ1NjUuNzkwNDAxMTEwMjk2IDBaIE00NTA3LjAxIDAgVi0xMjAuMDAgSDQ4MjAuNDUgVjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTExMS4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTc4IDcwMFYwSDE5NlYyNjVIMjg5UTM2NiAyNjUgNDIyLjAgMjkxLjVRNDc4IDMxOCA1MDkuNSAzNjcuMFE1NDEgNDE2IDU0MS4wIDQ4My4wUTU0MSA1NTAgNTA5LjUgNTk4LjVRNDc4IDY0NyA0MjIuMCA2NzMuNVEzNjYgNzAwIDI4OSA3MDBaTTE5NiAzNjlWNTk2SDI4OVEzNTAgNTk2IDM4Ny4wIDU2Ny41UTQyNCA1MzkgNDI0LjAgNDgzLjBRNDI0IDQyNyAzODcuMCAzOTguMFEzNTAgMzY5IDI4OSAzNjlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTg3NC4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTggNTkxSDE5M1YwSDMxMVY1OTFINDk2VjcwMEg4WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY1MjcuMTcgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik03MyA3MDBWMjMwUTczIDE3MiA5MS41IDEyNi41UTExMCA4MSAxNDQuMCA0OS4wUTE3OCAxNyAyMjUuMCAwLjBRMjcyIC0xNyAzMjggLTE3UTM4NCAtMTcgNDMxLjAgMC4wUTQ3OCAxNyA1MTIuNSA0OS4wUTU0NyA4MSA1NjUuNSAxMjYuNVE1ODQgMTcyIDU4NCAyMzBWNzAwSDQ2NVYyMzVRNDY1IDE3MSA0MzAuNSAxMzEuMFEzOTYgOTEgMzI4IDkxUTI2MSA5MSAyMjYuMCAxMzEuMFExOTEgMTcxIDE5MSAyMzVWNzAwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcyNjMuMTcgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik03OCA3MDBWMEgxOTZWMjY1SDI2OUw0NDUgMEg1ODhMMzkwIDI3OFE0MTAgMjg0IDQyNyAyOTJRNDgzIDMxOSA1MTQuNSAzNjguMFE1NDYgNDE3IDU0Ni4wIDQ4My4wUTU0NiA1NDkgNTE0LjUgNTk3LjVRNDgzIDY0NiA0MjcuMCA2NzMuMFEzNzEgNzAwIDI5NCA3MDBaTTE5NiAzNjNWNTk4SDI4OVEzMzAgNTk4IDM2MC4wIDU4NC4wUTM5MCA1NzAgNDA3LjAgNTQ0LjBRNDI0IDUxOCA0MjQgNDgwUTQyNCA0NDMgNDA3LjAgNDE2LjVRMzkwIDM5MCAzNjAuMCAzNzYuNVEzMzAgMzYzIDI4OSAzNjNaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAwMy4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTc4IDcwMFYwSDUwNFYxMDRIMTk0VjMyNEg0ODRWNDI2SDE5NFY1OTZINTA0VjcwMFoiLz48L2c+PC9nPjwvc3ZnPg=="></a>
+  <a class="brand" href="./" aria-label="Gray Capture, home"><img class="logo-img" alt="Gray Capture" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5ODcuMiAyMDAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMC4wMDAgMTAwLjAwMCkgc2NhbGUoMS4wMDAwMCkiPjxwYXRoIGZpbGw9IiNGNUYzRUUiIGQ9Ik0tOTkuOTQ3IC0zLjI1IEExMDAgMTAwIDAgMCAxIC0zLjI1IC05OS45NDcgVi00Mi44NzcgQTQzIDQzIDAgMCAwIC00Mi44NzcgLTMuMjVaTS05OS45NDcgMy4yNSBILTQyLjg3NyBBNDMgNDMgMCAwIDAgLTMuMjUgNDIuODc3IFY5OS45NDcgQTEwMCAxMDAgMCAwIDEgLTk5Ljk0NyAzLjI1Wk0zLjI1IC05OS45NDcgQTEwMCAxMDAgMCAwIDEgODAuOTAyIC01OC43NzkgTDM0Ljc4OCAtMjUuMjc1IEE0MyA0MyAwIDAgMCAzLjI1IC00Mi44NzdaIi8+PHBhdGggZmlsbD0iI0Y1RjNFRSIgZD0iTTMuMjUgMy4yNSBIOTkuOTQ3IEExMDAgMTAwIDAgMCAxIDMuMjUgOTkuOTQ3WiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjIuMzQxIDEyOS44MDgpIHNjYWxlKDAuMDg1MTYpIj48ZyBmaWxsPSIjRjVGM0VFIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMzguMDAgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik00MTEgMjY2SDYyNlE2MTcgMjMxIDU5OS4wIDIwMC4wUTU4MSAxNjkgNTU0LjAgMTQ1LjBRNTI3IDEyMSA0OTAuMCAxMDguMFE0NTMgOTUgNDA2IDk1UTMzNyA5NSAyODIuMCAxMjcuMFEyMjcgMTU5IDE5NS4wIDIxNi41UTE2MyAyNzQgMTYzIDM1MFExNjMgNDI3IDE5NS41IDQ4My41UTIyOCA1NDAgMjgzLjUgNTcxLjVRMzM5IDYwMyA0MDYgNjAzUTQ3OSA2MDMgNTMwLjUgNTczLjBRNTgyIDU0MyA2MTEgNDkzTDcwNyA1NTdRNjc2IDYwNiA2MzIuMCA2NDAuNVE1ODggNjc1IDUzMS41IDY5NC4wUTQ3NSA3MTMgNDA2IDcxM1EzMjcgNzEzIDI2MC4wIDY4Ni41UTE5MyA2NjAgMTQzLjAgNjExLjVROTMgNTYzIDY1LjUgNDk2LjVRMzggNDMwIDM4IDM1MFEzOCAyNzAgNjUuMCAyMDMuMFE5MiAxMzYgMTQxLjUgODcuMFExOTEgMzggMjU4LjAgMTEuNVEzMjUgLTE1IDQwNCAtMTVRNDg4IC0xNSA1NTMuMCAxNS41UTYxOCA0NiA2NjIuMCA5OS4wUTcwNiAxNTIgNzI4LjAgMjIwLjVRNzUwIDI4OSA3NDggMzY2SDQxMVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjIuMTcgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik03OCA3MDBWMEgxOTZWMjY1SDI2OUw0NDUgMEg1ODhMMzkwIDI3OFE0MTAgMjg0IDQyNyAyOTJRNDgzIDMxOSA1MTQuNSAzNjguMFE1NDYgNDE3IDU0Ni4wIDQ4My4wUTU0NiA1NDkgNTE0LjUgNTk3LjVRNDgzIDY0NiA0MjcuMCA2NzMuMFEzNzEgNzAwIDI5NCA3MDBaTTE5NiAzNjNWNTk4SDI4OVEzMzAgNTk4IDM2MC4wIDU4NC4wUTM5MCA1NzAgNDA3LjAgNTQ0LjBRNDI0IDUxOCA0MjQgNDgwUTQyNCA0NDMgNDA3LjAgNDE2LjVRMzkwIDM5MCAzNjAuMCAzNzYuNVEzMzAgMzYzIDI4OSAzNjNaIi8+PHBhdGggZD0iTTE2ODAuMTY2NjY2NjY2NjY2NSAwIEwxOTgxLjE2NjY2NjY2NjY2NjUgLTcwMC4wIEwyMjgyLjE2NjY2NjY2NjY2NjUgMCBIMjE1MS41NDI5MzIyMjMwMzY2IEwxOTgxLjE2NjY2NjY2NjY2NjUgLTM5Ni4yMiBMMTgxMC43OTA0MDExMTAyOTY3IDBaIE0xNzUyLjAxIDAgVi0xMjAuMDAgSDIwNjUuNDUgVjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQzMS4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTQ2MyA3MDAgMzAwIDQwMSAxMzggNzAwSDNMMjQxIDI5NFYwSDM2MVYyOTVMNTk4IDcwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTgxLjE3IDApIHNjYWxlKDEuMDAwMDAgLTEuMDAwMDApIiBkPSJNMTY2IDM1MFExNjYgNDI1IDE5OS41IDQ4MC41UTIzMyA1MzYgMjg3LjAgNTY2LjVRMzQxIDU5NyA0MDUgNTk3UTQ1NSA1OTcgNDk1LjUgNTg0LjBRNTM2IDU3MSA1NjguMCA1NDguNVE2MDAgNTI2IDYyNCA0OThWNjM4UTU4MSA2NzUgNTI5LjUgNjk0LjBRNDc4IDcxMyA0MDEgNzEzUTMyNCA3MTMgMjU3LjUgNjg2LjVRMTkxIDY2MCAxNDIuMCA2MTEuNVE5MyA1NjMgNjUuNSA0OTYuNVEzOCA0MzAgMzggMzUwUTM4IDI3MSA2NS41IDIwNC41UTkzIDEzOCAxNDIuMCA4OS4wUTE5MSA0MCAyNTcuNSAxNC4wUTMyNCAtMTIgNDAxIC0xMlE0NzggLTEyIDUyOS41IDcuMFE1ODEgMjYgNjI0IDYyVjIwM1E2MDAgMTc0IDU2OC4wIDE1MS41UTUzNiAxMjkgNDk1LjUgMTE2LjBRNDU1IDEwMyA0MDUgMTAzUTM0MSAxMDMgMjg3LjAgMTM0LjBRMjMzIDE2NSAxOTkuNSAyMjAuNVExNjYgMjc2IDE2NiAzNTBaIi8+PHBhdGggZD0iTTQ0MzUuMTY2NjY2NjY2NjY2IDAgTDQ3MzYuMTY2NjY2NjY2NjY2IC03MDAuMCBMNTAzNy4xNjY2NjY2NjY2NjYgMCBINDkwNi41NDI5MzIyMjMwMzYgTDQ3MzYuMTY2NjY2NjY2NjY2IC0zOTYuMjIgTDQ1NjUuNzkwNDAxMTEwMjk2IDBaIE00NTA3LjAxIDAgVi0xMjAuMDAgSDQ4MjAuNDUgVjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTExMS4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTc4IDcwMFYwSDE5NlYyNjVIMjg5UTM2NiAyNjUgNDIyLjAgMjkxLjVRNDc4IDMxOCA1MDkuNSAzNjcuMFE1NDEgNDE2IDU0MS4wIDQ4My4wUTU0MSA1NTAgNTA5LjUgNTk4LjVRNDc4IDY0NyA0MjIuMCA2NzMuNVEzNjYgNzAwIDI4OSA3MDBaTTE5NiAzNjlWNTk2SDI4OVEzNTAgNTk2IDM4Ny4wIDU2Ny41UTQyNCA1MzkgNDI0LjAgNDgzLjBRNDI0IDQyNyAzODcuMCAzOTguMFEzNTAgMzY5IDI4OSAzNjlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTg3NC4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTggNTkxSDE5M1YwSDMxMVY1OTFINDk2VjcwMEg4WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY1MjcuMTcgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik03MyA3MDBWMjMwUTczIDE3MiA5MS41IDEyNi41UTExMCA4MSAxNDQuMCA0OS4wUTE3OCAxNyAyMjUuMCAwLjBRMjcyIC0xNyAzMjggLTE3UTM4NCAtMTcgNDMxLjAgMC4wUTQ3OCAxNyA1MTIuNSA0OS4wUTU0NyA4MSA1NjUuNSAxMjYuNVE1ODQgMTcyIDU4NCAyMzBWNzAwSDQ2NVYyMzVRNDY1IDE3MSA0MzAuNSAxMzEuMFEzOTYgOTEgMzI4IDkxUTI2MSA5MSAyMjYuMCAxMzEuMFExOTEgMTcxIDE5MSAyMzVWNzAwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcyNjMuMTcgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik03OCA3MDBWMEgxOTZWMjY1SDI2OUw0NDUgMEg1ODhMMzkwIDI3OFE0MTAgMjg0IDQyNyAyOTJRNDgzIDMxOSA1MTQuNSAzNjguMFE1NDYgNDE3IDU0Ni4wIDQ4My4wUTU0NiA1NDkgNTE0LjUgNTk3LjVRNDgzIDY0NiA0MjcuMCA2NzMuMFEzNzEgNzAwIDI5NCA3MDBaTTE5NiAzNjNWNTk4SDI4OVEzMzAgNTk4IDM2MC4wIDU4NC4wUTM5MCA1NzAgNDA3LjAgNTQ0LjBRNDI0IDUxOCA0MjQgNDgwUTQyNCA0NDMgNDA3LjAgNDE2LjVRMzkwIDM5MCAzNjAuMCAzNzYuNVEzMzAgMzYzIDI4OSAzNjNaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAwMy4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTc4IDcwMFYwSDUwNFYxMDRIMTk0VjMyNEg0ODRWNDI2SDE5NFY1OTZINTA0VjcwMFoiLz48L2c+PC9nPjwvc3ZnPg=="></a>
   <nav class="main" aria-label="Main">
     <a href="#work" data-nav="work">Work</a><a href="#services" data-nav="services">Services</a><a href="#about" data-nav="about">Team</a><a href="#book" data-nav="book">Book</a>
   </nav>
@@ -376,7 +390,7 @@ footer{padding:70px 0 34px}
       <p class="hero-sub" id="heroSub" data-path="hero.sub"></p>
       <div style="display:grid;gap:14px;justify-items:start">
         <a class="btn" href="#book">Book a session</a>
-        <span class="hero-meta">2026 / ACCRA, GHANA</span>
+        <span class="hero-meta" data-path="copy.heroMeta" data-copy="heroMeta"></span>
       </div>
     </div>
   </div>
@@ -387,7 +401,7 @@ footer{padding:70px 0 34px}
 <section id="work" class="surface light">
   <div class="wrap">
     <div class="work-head">
-      <div><p class="eyebrow" style="margin-bottom:14px">Selected work</p><h2 class="reveal-h">Moments we kept.</h2></div>
+      <div><p class="eyebrow" style="margin-bottom:14px" data-path="copy.workEyebrow" data-copy="workEyebrow"></p><h2 class="reveal-h" data-path="copy.workTitle" data-copy="workTitle"></h2></div>
       <div class="filters" id="filters" role="tablist" aria-label="Filter work"></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -397,14 +411,15 @@ footer{padding:70px 0 34px}
 
 <section id="services" class="surface light" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow" style="margin-bottom:14px">Services</p>
-    <h2 class="reveal-h">Choose what you need.<br>See what it costs.</h2>
+    <p class="eyebrow" style="margin-bottom:14px" data-path="copy.svcEyebrow" data-copy="svcEyebrow"></p>
+    <h2 class="reveal-h" data-path="copy.svcTitle" data-copy="svcTitle"></h2>
     <div class="svc">
       <div class="svc-list" id="svcList"></div>
       <div>
+        <a class="svc-back" id="svcBack" href="#svcList">↑ All services</a>
         <div class="pkgs" id="pkgs"></div>
-        <p class="note" id="pkgNote" style="display:none;color:var(--ink)"></p>
-        <p class="note">Prices are in Ghana cedis. Tap a package to start your booking.</p>
+        <p class="note" id="pkgNote" data-path="tabNotes.weddings" style="color:var(--ink)"></p>
+        <p class="note" data-path="copy.pkgFoot" data-copy="pkgFoot"></p>
         <div class="ed-mini"><button data-act="pkg-add">+ Add package</button></div>
       </div>
     </div>
@@ -415,8 +430,8 @@ footer{padding:70px 0 34px}
   <div class="wrap about">
     <div class="about-img" id="aboutImg"><div class="edit-tools"><button data-act="about-img">Change image</button></div></div>
     <div>
-      <p class="eyebrow" style="margin-bottom:14px">The team</p>
-      <h2 class="reveal-h">Gray is where it begins.</h2>
+      <p class="eyebrow" style="margin-bottom:14px" data-path="copy.aboutEyebrow" data-copy="aboutEyebrow"></p>
+      <h2 class="reveal-h" data-path="copy.aboutTitle" data-copy="aboutTitle"></h2>
       <div id="aboutText" style="margin-top:28px"></div>
       <div class="trio" id="trio"></div>
     </div>
@@ -425,16 +440,16 @@ footer{padding:70px 0 34px}
 
 <section class="on-dark surface" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow" style="margin-bottom:14px">How it works</p>
-    <h2 class="reveal-h">Three simple steps.</h2>
+    <p class="eyebrow" style="margin-bottom:14px" data-path="copy.howEyebrow" data-copy="howEyebrow"></p>
+    <h2 class="reveal-h" data-path="copy.howTitle" data-copy="howTitle"></h2>
     <div class="steps" id="steps"></div>
   </div>
 </section>
 
 <section id="faq" class="surface light" style="padding-bottom:0">
   <div class="wrap">
-    <p class="eyebrow" style="margin-bottom:14px">Questions</p>
-    <h2 class="reveal-h">Before you book.</h2>
+    <p class="eyebrow" style="margin-bottom:14px" data-path="copy.faqEyebrow" data-copy="faqEyebrow"></p>
+    <h2 class="reveal-h" data-path="copy.faqTitle" data-copy="faqTitle"></h2>
     <div class="faq" id="faqList"></div>
   </div>
 </section>
@@ -442,26 +457,33 @@ footer{padding:70px 0 34px}
 <section id="book" class="surface light" style="padding-top:clamp(56px,8vw,100px)">
   <div class="wrap book">
     <div class="book-side">
-      <p class="eyebrow" style="margin-bottom:14px">Book</p>
-      <h2 class="reveal-h">Let's plan your day.</h2>
-      <p class="lede">Tell us what you have in mind. We reply within a day.</p>
+      <p class="eyebrow" style="margin-bottom:14px" data-path="copy.bookEyebrow" data-copy="bookEyebrow"></p>
+      <h2 class="reveal-h" data-path="copy.bookTitle" data-copy="bookTitle"></h2>
+      <p class="lede" data-path="copy.bookLede" data-copy="bookLede"></p>
       <div class="contact-lines" id="contactLines"></div>
     </div>
     <form id="bookForm" autocomplete="on" novalidate>
-      <div class="row">
-        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      </div>
-      <div class="row">
-        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
-        <div class="field"><label for="f-service">Service</label><select id="f-service" name="service" required></select></div>
-      </div>
-      <div class="row">
-        <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date"></div>
-        <div class="field"><label for="f-loc">Location</label><input id="f-loc" name="location" autocomplete="address-level2"></div>
-      </div>
-      <div class="field"><label for="f-msg">Anything we should know</label><textarea id="f-msg" name="message"></textarea></div>
-      <div class="field"><label for="f-pkg">Package</label><select id="f-pkg" name="package" required><option value="">Choose a service first</option></select></div>
+      <div class="qprog" aria-hidden="true"><i id="qbar"></i></div>
+      <div class="qstep on" data-s="0"><h3 class="q">What would you like us to capture?</h3><p class="why">Pick the one that fits best. You can change it later.</p>
+        <div class="pills" id="svcPick"></div><select id="f-service" name="service" hidden></select></div>
+      <div class="qstep" data-s="1"><h3 class="q" id="q-pkg"></h3><p class="why">Every package is priced up front, so you know exactly what you are getting.</p>
+        <div class="pkgpick" id="pkgPick"></div><select id="f-pkg" name="package" hidden><option value="">Choose a service first</option></select></div>
+      <div class="qstep" data-s="2"><h3 class="q" id="q-date"></h3><p class="why">So we can check our team is free and hold the date for you. Not sure yet? Skip this.</p>
+        <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date"></div></div>
+      <div class="qstep" data-s="3"><h3 class="q">Where will it take place?</h3><p class="why">So we can plan travel and the best light. A town or venue name is enough. Skip if you are not sure.</p>
+        <div class="field"><label for="f-loc">Location</label><input id="f-loc" name="location" autocomplete="address-level2"></div></div>
+      <div class="qstep" data-s="4"><h3 class="q" id="q-phone"></h3><p class="why">We will send your options and answer any questions there. No spam.</p>
+        <div class="field"><label for="f-phone">WhatsApp or phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div></div>
+      <div class="qstep" data-s="5"><h3 class="q">Where should we email your booking confirmation?</h3><p class="why">You will get a written summary of what you picked, for your records.</p>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required></div></div>
+      <div class="qstep" data-s="6"><h3 class="q">And who are we speaking with?</h3><p class="why">So we can greet you properly.</p>
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div></div>
+      <div class="qstep" data-s="7"><h3 class="q">Is there anything we should know?</h3><p class="why">A theme, a must-have shot, the number of guests. Optional.</p>
+        <div class="field"><label for="f-msg">Your note</label><textarea id="f-msg" name="message"></textarea></div></div>
+      <p class="qerr" id="qerr" role="alert"></p>
+      <div class="qnav" id="qnav"><button type="button" class="qback" id="qback">Back</button><button type="button" class="btn" id="qnext">Next</button></div>
+      <div class="qstep" data-s="8"><h3 class="q">Almost done. Here is your booking.</h3>
+      <div class="qsum" id="qsum"></div>
       <div class="dep">
         <div class="dep-row" style="justify-content:space-between"><div><strong style="font-weight:500">Deposit to hold your date</strong><div class="note" id="depNote" style="margin:2px 0 0">Half of your package price, worked out for you.</div></div><div class="price" id="depAmt" style="font-size:30px">Choose a package</div></div>
         <div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="note" style="margin:0">Want to talk it through first?</span><span id="talk" style="display:flex;gap:10px;flex-wrap:wrap"></span></div>
@@ -470,6 +492,7 @@ footer{padding:70px 0 34px}
         <button class="btn" type="button" id="payBtn">Pay 50% deposit and book</button>
         <button class="btn ghost" type="submit" id="reqBtn">Send request only</button>
       </div>
+      <button type="button" class="qback" id="qback2" style="margin-top:10px">Back and edit</button></div>
       <p class="status" id="status" role="status"></p>
     </form>
   </div>
@@ -479,10 +502,10 @@ footer{padding:70px 0 34px}
 <footer class="on-dark surface">
   <div class="wrap">
     <div class="foot">
-      <div><img class="logo-img" alt="Gray Capture" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5ODcuMiAyMDAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMC4wMDAgMTAwLjAwMCkgc2NhbGUoMS4wMDAwMCkiPjxwYXRoIGZpbGw9IiNGNUYzRUUiIGQ9Ik0tOTkuOTQ3IC0zLjI1IEExMDAgMTAwIDAgMCAxIC0zLjI1IC05OS45NDcgVi00Mi44NzcgQTQzIDQzIDAgMCAwIC00Mi44NzcgLTMuMjVaTS05OS45NDcgMy4yNSBILTQyLjg3NyBBNDMgNDMgMCAwIDAgLTMuMjUgNDIuODc3IFY5OS45NDcgQTEwMCAxMDAgMCAwIDEgLTk5Ljk0NyAzLjI1Wk0zLjI1IC05OS45NDcgQTEwMCAxMDAgMCAwIDEgODAuOTAyIC01OC43NzkgTDM0Ljc4OCAtMjUuMjc1IEE0MyA0MyAwIDAgMCAzLjI1IC00Mi44NzdaIi8+PHBhdGggZmlsbD0iI0Y1RjNFRSIgZD0iTTMuMjUgMy4yNSBIOTkuOTQ3IEExMDAgMTAwIDAgMCAxIDMuMjUgOTkuOTQ3WiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjIuMzQxIDEyOS44MDgpIHNjYWxlKDAuMDg1MTYpIj48ZyBmaWxsPSIjRjVGM0VFIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMzguMDAgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik00MTEgMjY2SDYyNlE2MTcgMjMxIDU5OS4wIDIwMC4wUTU4MSAxNjkgNTU0LjAgMTQ1LjBRNTI3IDEyMSA0OTAuMCAxMDguMFE0NTMgOTUgNDA2IDk1UTMzNyA5NSAyODIuMCAxMjcuMFEyMjcgMTU5IDE5NS4wIDIxNi41UTE2MyAyNzQgMTYzIDM1MFExNjMgNDI3IDE5NS41IDQ4My41UTIyOCA1NDAgMjgzLjUgNTcxLjVRMzM5IDYwMyA0MDYgNjAzUTQ3OSA2MDMgNTMwLjUgNTczLjBRNTgyIDU0MyA2MTEgNDkzTDcwNyA1NTdRNjc2IDYwNiA2MzIuMCA2NDAuNVE1ODggNjc1IDUzMS41IDY5NC4wUTQ3NSA3MTMgNDA2IDcxM1EzMjcgNzEzIDI2MC4wIDY4Ni41UTE5MyA2NjAgMTQzLjAgNjExLjVROTMgNTYzIDY1LjUgNDk2LjVRMzggNDMwIDM4IDM1MFEzOCAyNzAgNjUuMCAyMDMuMFE5MiAxMzYgMTQxLjUgODcuMFExOTEgMzggMjU4LjAgMTEuNVEzMjUgLTE1IDQwNCAtMTVRNDg4IC0xNSA1NTMuMCAxNS41UTYxOCA0NiA2NjIuMCA5OS4wUTcwNiAxNTIgNzI4LjAgMjIwLjVRNzUwIDI4OSA3NDggMzY2SDQxMVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjIuMTcgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik03OCA3MDBWMEgxOTZWMjY1SDI2OUw0NDUgMEg1ODhMMzkwIDI3OFE0MTAgMjg0IDQyNyAyOTJRNDgzIDMxOSA1MTQuNSAzNjguMFE1NDYgNDE3IDU0Ni4wIDQ4My4wUTU0NiA1NDkgNTE0LjUgNTk3LjVRNDgzIDY0NiA0MjcuMCA2NzMuMFEzNzEgNzAwIDI5NCA3MDBaTTE5NiAzNjNWNTk4SDI4OVEzMzAgNTk4IDM2MC4wIDU4NC4wUTM5MCA1NzAgNDA3LjAgNTQ0LjBRNDI0IDUxOCA0MjQgNDgwUTQyNCA0NDMgNDA3LjAgNDE2LjVRMzkwIDM5MCAzNjAuMCAzNzYuNVEzMzAgMzYzIDI4OSAzNjNaIi8+PHBhdGggZD0iTTE2ODAuMTY2NjY2NjY2NjY2NSAwIEwxOTgxLjE2NjY2NjY2NjY2NjUgLTcwMC4wIEwyMjgyLjE2NjY2NjY2NjY2NjUgMCBIMjE1MS41NDI5MzIyMjMwMzY2IEwxOTgxLjE2NjY2NjY2NjY2NjUgLTM5Ni4yMiBMMTgxMC43OTA0MDExMTAyOTY3IDBaIE0xNzUyLjAxIDAgVi0xMjAuMDAgSDIwNjUuNDUgVjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQzMS4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTQ2MyA3MDAgMzAwIDQwMSAxMzggNzAwSDNMMjQxIDI5NFYwSDM2MVYyOTVMNTk4IDcwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTgxLjE3IDApIHNjYWxlKDEuMDAwMDAgLTEuMDAwMDApIiBkPSJNMTY2IDM1MFExNjYgNDI1IDE5OS41IDQ4MC41UTIzMyA1MzYgMjg3LjAgNTY2LjVRMzQxIDU5NyA0MDUgNTk3UTQ1NSA1OTcgNDk1LjUgNTg0LjBRNTM2IDU3MSA1NjguMCA1NDguNVE2MDAgNTI2IDYyNCA0OThWNjM4UTU4MSA2NzUgNTI5LjUgNjk0LjBRNDc4IDcxMyA0MDEgNzEzUTMyNCA3MTMgMjU3LjUgNjg2LjVRMTkxIDY2MCAxNDIuMCA2MTEuNVE5MyA1NjMgNjUuNSA0OTYuNVEzOCA0MzAgMzggMzUwUTM4IDI3MSA2NS41IDIwNC41UTkzIDEzOCAxNDIuMCA4OS4wUTE5MSA0MCAyNTcuNSAxNC4wUTMyNCAtMTIgNDAxIC0xMlE0NzggLTEyIDUyOS41IDcuMFE1ODEgMjYgNjI0IDYyVjIwM1E2MDAgMTc0IDU2OC4wIDE1MS41UTUzNiAxMjkgNDk1LjUgMTE2LjBRNDU1IDEwMyA0MDUgMTAzUTM0MSAxMDMgMjg3LjAgMTM0LjBRMjMzIDE2NSAxOTkuNSAyMjAuNVExNjYgMjc2IDE2NiAzNTBaIi8+PHBhdGggZD0iTTQ0MzUuMTY2NjY2NjY2NjY2IDAgTDQ3MzYuMTY2NjY2NjY2NjY2IC03MDAuMCBMNTAzNy4xNjY2NjY2NjY2NjYgMCBINDkwNi41NDI5MzIyMjMwMzYgTDQ3MzYuMTY2NjY2NjY2NjY2IC0zOTYuMjIgTDQ1NjUuNzkwNDAxMTEwMjk2IDBaIE00NTA3LjAxIDAgVi0xMjAuMDAgSDQ4MjAuNDUgVjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTExMS4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTc4IDcwMFYwSDE5NlYyNjVIMjg5UTM2NiAyNjUgNDIyLjAgMjkxLjVRNDc4IDMxOCA1MDkuNSAzNjcuMFE1NDEgNDE2IDU0MS4wIDQ4My4wUTU0MSA1NTAgNTA5LjUgNTk4LjVRNDc4IDY0NyA0MjIuMCA2NzMuNVEzNjYgNzAwIDI4OSA3MDBaTTE5NiAzNjlWNTk2SDI4OVEzNTAgNTk2IDM4Ny4wIDU2Ny41UTQyNCA1MzkgNDI0LjAgNDgzLjBRNDI0IDQyNyAzODcuMCAzOTguMFEzNTAgMzY5IDI4OSAzNjlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTg3NC4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTggNTkxSDE5M1YwSDMxMVY1OTFINDk2VjcwMEg4WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY1MjcuMTcgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik03MyA3MDBWMjMwUTczIDE3MiA5MS41IDEyNi41UTExMCA4MSAxNDQuMCA0OS4wUTE3OCAxNyAyMjUuMCAwLjBRMjcyIC0xNyAzMjggLTE3UTM4NCAtMTcgNDMxLjAgMC4wUTQ3OCAxNyA1MTIuNSA0OS4wUTU0NyA4MSA1NjUuNSAxMjYuNVE1ODQgMTcyIDU4NCAyMzBWNzAwSDQ2NVYyMzVRNDY1IDE3MSA0MzAuNSAxMzEuMFEzOTYgOTEgMzI4IDkxUTI2MSA5MSAyMjYuMCAxMzEuMFExOTEgMTcxIDE5MSAyMzVWNzAwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcyNjMuMTcgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik03OCA3MDBWMEgxOTZWMjY1SDI2OUw0NDUgMEg1ODhMMzkwIDI3OFE0MTAgMjg0IDQyNyAyOTJRNDgzIDMxOSA1MTQuNSAzNjguMFE1NDYgNDE3IDU0Ni4wIDQ4My4wUTU0NiA1NDkgNTE0LjUgNTk3LjVRNDgzIDY0NiA0MjcuMCA2NzMuMFEzNzEgNzAwIDI5NCA3MDBaTTE5NiAzNjNWNTk4SDI4OVEzMzAgNTk4IDM2MC4wIDU4NC4wUTM5MCA1NzAgNDA3LjAgNTQ0LjBRNDI0IDUxOCA0MjQgNDgwUTQyNCA0NDMgNDA3LjAgNDE2LjVRMzkwIDM5MCAzNjAuMCAzNzYuNVEzMzAgMzYzIDI4OSAzNjNaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAwMy4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTc4IDcwMFYwSDUwNFYxMDRIMTk0VjMyNEg0ODRWNDI2SDE5NFY1OTZINTA0VjcwMFoiLz48L2c+PC9nPjwvc3ZnPg=="><p class="small" style="margin-top:14px;max-width:24em">Gray is the colour between white and black, and the beginning of all colours.</p></div>
+      <div><a class="brand" href="./" aria-label="Gray Capture, home"><img class="logo-img" alt="Gray Capture" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5ODcuMiAyMDAiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMC4wMDAgMTAwLjAwMCkgc2NhbGUoMS4wMDAwMCkiPjxwYXRoIGZpbGw9IiNGNUYzRUUiIGQ9Ik0tOTkuOTQ3IC0zLjI1IEExMDAgMTAwIDAgMCAxIC0zLjI1IC05OS45NDcgVi00Mi44NzcgQTQzIDQzIDAgMCAwIC00Mi44NzcgLTMuMjVaTS05OS45NDcgMy4yNSBILTQyLjg3NyBBNDMgNDMgMCAwIDAgLTMuMjUgNDIuODc3IFY5OS45NDcgQTEwMCAxMDAgMCAwIDEgLTk5Ljk0NyAzLjI1Wk0zLjI1IC05OS45NDcgQTEwMCAxMDAgMCAwIDEgODAuOTAyIC01OC43NzkgTDM0Ljc4OCAtMjUuMjc1IEE0MyA0MyAwIDAgMCAzLjI1IC00Mi44NzdaIi8+PHBhdGggZmlsbD0iI0Y1RjNFRSIgZD0iTTMuMjUgMy4yNSBIOTkuOTQ3IEExMDAgMTAwIDAgMCAxIDMuMjUgOTkuOTQ3WiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjIuMzQxIDEyOS44MDgpIHNjYWxlKDAuMDg1MTYpIj48ZyBmaWxsPSIjRjVGM0VFIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMzguMDAgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik00MTEgMjY2SDYyNlE2MTcgMjMxIDU5OS4wIDIwMC4wUTU4MSAxNjkgNTU0LjAgMTQ1LjBRNTI3IDEyMSA0OTAuMCAxMDguMFE0NTMgOTUgNDA2IDk1UTMzNyA5NSAyODIuMCAxMjcuMFEyMjcgMTU5IDE5NS4wIDIxNi41UTE2MyAyNzQgMTYzIDM1MFExNjMgNDI3IDE5NS41IDQ4My41UTIyOCA1NDAgMjgzLjUgNTcxLjVRMzM5IDYwMyA0MDYgNjAzUTQ3OSA2MDMgNTMwLjUgNTczLjBRNTgyIDU0MyA2MTEgNDkzTDcwNyA1NTdRNjc2IDYwNiA2MzIuMCA2NDAuNVE1ODggNjc1IDUzMS41IDY5NC4wUTQ3NSA3MTMgNDA2IDcxM1EzMjcgNzEzIDI2MC4wIDY4Ni41UTE5MyA2NjAgMTQzLjAgNjExLjVROTMgNTYzIDY1LjUgNDk2LjVRMzggNDMwIDM4IDM1MFEzOCAyNzAgNjUuMCAyMDMuMFE5MiAxMzYgMTQxLjUgODcuMFExOTEgMzggMjU4LjAgMTEuNVEzMjUgLTE1IDQwNCAtMTVRNDg4IC0xNSA1NTMuMCAxNS41UTYxOCA0NiA2NjIuMCA5OS4wUTcwNiAxNTIgNzI4LjAgMjIwLjVRNzUwIDI4OSA3NDggMzY2SDQxMVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NjIuMTcgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik03OCA3MDBWMEgxOTZWMjY1SDI2OUw0NDUgMEg1ODhMMzkwIDI3OFE0MTAgMjg0IDQyNyAyOTJRNDgzIDMxOSA1MTQuNSAzNjguMFE1NDYgNDE3IDU0Ni4wIDQ4My4wUTU0NiA1NDkgNTE0LjUgNTk3LjVRNDgzIDY0NiA0MjcuMCA2NzMuMFEzNzEgNzAwIDI5NCA3MDBaTTE5NiAzNjNWNTk4SDI4OVEzMzAgNTk4IDM2MC4wIDU4NC4wUTM5MCA1NzAgNDA3LjAgNTQ0LjBRNDI0IDUxOCA0MjQgNDgwUTQyNCA0NDMgNDA3LjAgNDE2LjVRMzkwIDM5MCAzNjAuMCAzNzYuNVEzMzAgMzYzIDI4OSAzNjNaIi8+PHBhdGggZD0iTTE2ODAuMTY2NjY2NjY2NjY2NSAwIEwxOTgxLjE2NjY2NjY2NjY2NjUgLTcwMC4wIEwyMjgyLjE2NjY2NjY2NjY2NjUgMCBIMjE1MS41NDI5MzIyMjMwMzY2IEwxOTgxLjE2NjY2NjY2NjY2NjUgLTM5Ni4yMiBMMTgxMC43OTA0MDExMTAyOTY3IDBaIE0xNzUyLjAxIDAgVi0xMjAuMDAgSDIwNjUuNDUgVjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQzMS4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTQ2MyA3MDAgMzAwIDQwMSAxMzggNzAwSDNMMjQxIDI5NFYwSDM2MVYyOTVMNTk4IDcwMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTgxLjE3IDApIHNjYWxlKDEuMDAwMDAgLTEuMDAwMDApIiBkPSJNMTY2IDM1MFExNjYgNDI1IDE5OS41IDQ4MC41UTIzMyA1MzYgMjg3LjAgNTY2LjVRMzQxIDU5NyA0MDUgNTk3UTQ1NSA1OTcgNDk1LjUgNTg0LjBRNTM2IDU3MSA1NjguMCA1NDguNVE2MDAgNTI2IDYyNCA0OThWNjM4UTU4MSA2NzUgNTI5LjUgNjk0LjBRNDc4IDcxMyA0MDEgNzEzUTMyNCA3MTMgMjU3LjUgNjg2LjVRMTkxIDY2MCAxNDIuMCA2MTEuNVE5MyA1NjMgNjUuNSA0OTYuNVEzOCA0MzAgMzggMzUwUTM4IDI3MSA2NS41IDIwNC41UTkzIDEzOCAxNDIuMCA4OS4wUTE5MSA0MCAyNTcuNSAxNC4wUTMyNCAtMTIgNDAxIC0xMlE0NzggLTEyIDUyOS41IDcuMFE1ODEgMjYgNjI0IDYyVjIwM1E2MDAgMTc0IDU2OC4wIDE1MS41UTUzNiAxMjkgNDk1LjUgMTE2LjBRNDU1IDEwMyA0MDUgMTAzUTM0MSAxMDMgMjg3LjAgMTM0LjBRMjMzIDE2NSAxOTkuNSAyMjAuNVExNjYgMjc2IDE2NiAzNTBaIi8+PHBhdGggZD0iTTQ0MzUuMTY2NjY2NjY2NjY2IDAgTDQ3MzYuMTY2NjY2NjY2NjY2IC03MDAuMCBMNTAzNy4xNjY2NjY2NjY2NjYgMCBINDkwNi41NDI5MzIyMjMwMzYgTDQ3MzYuMTY2NjY2NjY2NjY2IC0zOTYuMjIgTDQ1NjUuNzkwNDAxMTEwMjk2IDBaIE00NTA3LjAxIDAgVi0xMjAuMDAgSDQ4MjAuNDUgVjBaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTExMS4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTc4IDcwMFYwSDE5NlYyNjVIMjg5UTM2NiAyNjUgNDIyLjAgMjkxLjVRNDc4IDMxOCA1MDkuNSAzNjcuMFE1NDEgNDE2IDU0MS4wIDQ4My4wUTU0MSA1NTAgNTA5LjUgNTk4LjVRNDc4IDY0NyA0MjIuMCA2NzMuNVEzNjYgNzAwIDI4OSA3MDBaTTE5NiAzNjlWNTk2SDI4OVEzNTAgNTk2IDM4Ny4wIDU2Ny41UTQyNCA1MzkgNDI0LjAgNDgzLjBRNDI0IDQyNyAzODcuMCAzOTguMFEzNTAgMzY5IDI4OSAzNjlaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTg3NC4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTggNTkxSDE5M1YwSDMxMVY1OTFINDk2VjcwMEg4WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY1MjcuMTcgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik03MyA3MDBWMjMwUTczIDE3MiA5MS41IDEyNi41UTExMCA4MSAxNDQuMCA0OS4wUTE3OCAxNyAyMjUuMCAwLjBRMjcyIC0xNyAzMjggLTE3UTM4NCAtMTcgNDMxLjAgMC4wUTQ3OCAxNyA1MTIuNSA0OS4wUTU0NyA4MSA1NjUuNSAxMjYuNVE1ODQgMTcyIDU4NCAyMzBWNzAwSDQ2NVYyMzVRNDY1IDE3MSA0MzAuNSAxMzEuMFEzOTYgOTEgMzI4IDkxUTI2MSA5MSAyMjYuMCAxMzEuMFExOTEgMTcxIDE5MSAyMzVWNzAwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcyNjMuMTcgMCkgc2NhbGUoMS4wMDAwMCAtMS4wMDAwMCkiIGQ9Ik03OCA3MDBWMEgxOTZWMjY1SDI2OUw0NDUgMEg1ODhMMzkwIDI3OFE0MTAgMjg0IDQyNyAyOTJRNDgzIDMxOSA1MTQuNSAzNjguMFE1NDYgNDE3IDU0Ni4wIDQ4My4wUTU0NiA1NDkgNTE0LjUgNTk3LjVRNDgzIDY0NiA0MjcuMCA2NzMuMFEzNzEgNzAwIDI5NCA3MDBaTTE5NiAzNjNWNTk4SDI4OVEzMzAgNTk4IDM2MC4wIDU4NC4wUTM5MCA1NzAgNDA3LjAgNTQ0LjBRNDI0IDUxOCA0MjQgNDgwUTQyNCA0NDMgNDA3LjAgNDE2LjVRMzkwIDM5MCAzNjAuMCAzNzYuNVEzMzAgMzYzIDI4OSAzNjNaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAwMy4xNyAwKSBzY2FsZSgxLjAwMDAwIC0xLjAwMDAwKSIgZD0iTTc4IDcwMFYwSDUwNFYxMDRIMTk0VjMyNEg0ODRWNDI2SDE5NFY1OTZINTA0VjcwMFoiLz48L2c+PC9nPjwvc3ZnPg=="></a><p class="small" style="margin-top:14px;max-width:24em">Gray is the colour between white and black, and the beginning of all colours.</p></div>
       <div class="foot-links" id="footLinks"></div>
     </div>
-    <div class="legal"><span style="display:flex;align-items:center;gap:14px">© 2026 Gray Capture, Accra</span><button id="adminLink">Team login</button></div>
+    <div class="legal"><span style="display:flex;align-items:center;gap:14px" data-path="copy.legal" data-copy="legal"></span><button id="adminLink">Team login</button></div>
   </div>
 </footer>
 
@@ -520,6 +543,8 @@ const RANDOM_POPULAR=true; /* for now: Most Popular lands randomly on the 2nd or
 const popPick={};
 const TAB_NOTES={weddings:'Additional frames can be arranged on request at an extra cost. If you need help booking a makeup artist or other vendors, we are happy to recommend excellent professionals.',video:'Every film includes licensed music, delivery by online link and the number of revisions listed. Travel outside Accra, extra shoot days and extra revisions are quoted separately.'};
 const DEFAULT={
+ copy:{"workEyebrow": "Selected work", "workTitle": "Moments we kept.", "svcEyebrow": "Services", "svcTitle": "Choose what you need.\nSee what it costs.", "aboutEyebrow": "The team", "aboutTitle": "Gray is where it begins.", "howEyebrow": "How it works", "howTitle": "Three simple steps.", "faqEyebrow": "Questions", "faqTitle": "Before you book.", "bookEyebrow": "Book", "bookTitle": "Let's plan your day.", "bookLede": "Tell us what you have in mind. We reply within a day.", "pkgFoot": "Prices are in Ghana cedis. Tap a package to start your booking.", "heroMeta": "2026 / ACCRA, GHANA", "legal": "© 2026 Gray Capture, Accra"},
+ tabNotes:JSON.parse(JSON.stringify(TAB_NOTES)),
  settings:{depositAmount:300,currency:"GHS",sheetsWebhookUrl:""},
  hero:{headline:"We keep the moments that matter.",sub:"A small team of photographers and videographers in Accra, making honest, timeless images.",img:""},
  manifesto:{items:[{title:"Capture",text:"We pay attention, so you can simply be present."},{title:"Create",text:"Light, mood and detail, shaped with care."},{title:"Preserve",text:"Images made to be held for generations."}]},
@@ -626,7 +651,8 @@ function popIdx(list){const k=S.tab;if(!RANDOM_POPULAR)return list.findIndex(p=>
 function renderPkgs(anim){
   const list=S.c.pricingByCategory[S.tab]||[];const el=$('#pkgs');const pi=popIdx(list);
   el.innerHTML=list.map((p,i)=>`<article class="pkg ${i===pi?'feat':''}" data-i="${i}">${i===pi?'<span class="tag">Most Popular</span>':''}<div class="pkg-top"><h4>${esc(tc(p.name))}</h4><div class="price"><small>From</small>${money(p.price)}</div></div>${p.blurb?`<p class="blurb">${esc(p.blurb)}</p>`:''}<ul>${p.features.map(f=>`<li>${esc(tc(f))}</li>`).join('')}</ul><button class="btn ghost pick" data-act="pick">Book This</button><div class="edit-tools"><button data-act="pkg-edit">Edit</button><button data-act="pkg-del">Remove</button></div></article>`).join('')||'<p class="note">Pricing for this service is coming soon. Send us a request and we will quote you.</p>';
-  const tn=$('#pkgNote');if(tn){tn.textContent=TAB_NOTES[S.tab]||'';tn.style.display=TAB_NOTES[S.tab]?'block':'none'}
+  const sb=$('#svcBack'),cs=S.c.services.find(v=>v.tag===S.tab);if(sb)sb.textContent='\u2191 '+(cs?tc(cs.title)+' \u00b7 ':'')+'All services';
+  const tn=$('#pkgNote');if(tn){if(!S.c.tabNotes)S.c.tabNotes={};tn.dataset.path='tabNotes.'+S.tab;tn.textContent=S.c.tabNotes[S.tab]||'';tn.style.display=(S.c.tabNotes[S.tab]||S.admin)?'block':'none'}
   if(anim){el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')}
 }
 function renderAbout(){
@@ -650,17 +676,19 @@ function updDep(){const p=curPkg();$('#depAmt').textContent=p?money(Math.round(p
   $('#depNote').textContent=p?`50% of ${money(p.price)}. The balance is settled before the day.`:'Half of your package price, worked out for you.'}
 function fillPkgs(){const sel=$('#f-pkg'),cur=sel.value,l=pkgList(),has=SERVICE_LIST.indexOf($('#f-service').value)>-1&&SERVICE_LIST.indexOf($('#f-service').value)<7;
   sel.innerHTML=`<option value="">${has?'Choose a package':($('#f-service').value?'Not sure yet? Chat with us below':'Choose a service first')}</option>`+l.map((p,j)=>`<option value="${j}">${esc(tc(p.name))}, ${money(p.price)}</option>`).join('');
-  if(cur!==''&&l[+cur])sel.value=cur;updDep()}
+  if(cur!==''&&l[+cur])sel.value=cur;updDep();if(typeof renderPicks==='function')renderPicks()}
 function renderForm(){
   const sel=$('#f-service'),cur=sel.value;
-  sel.innerHTML='<option value="">Choose a service</option>'+SERVICE_LIST.map(s=>`<option>${esc(s)}</option>`).join('');sel.value=cur;fillPkgs()}
+  sel.innerHTML='<option value="">Choose a service</option>'+SERVICE_LIST.map(s=>`<option>${esc(s)}</option>`).join('');sel.value=cur;fillPkgs();renderPicks();qShow(qi)}
 $('#f-service').addEventListener('change',()=>{$('#f-pkg').value='';fillPkgs()});$('#f-pkg').addEventListener('change',updDep);
 function applyAdmin(){
   document.body.classList.toggle('admin',S.admin);
   $$('[data-path]').forEach(e=>e.contentEditable=S.admin?'plaintext-only':'false');
+  const _n=$('#pkgNote');if(_n&&S.c.tabNotes)_n.style.display=(S.c.tabNotes[S.tab]||S.admin)?'block':'none';
   $('#adminLink').textContent=(auth&&auth.currentUser)?'Team dashboard':'Team login';
 }
-function renderAll(){renderHero();renderWork();renderServices();renderAbout();renderContact();renderFaq();renderForm();applyAdmin()}
+function renderCopy(){$$('[data-copy]').forEach(e=>{if(document.activeElement!==e)e.textContent=S.c.copy[e.dataset.copy]||''})}
+function renderAll(){renderCopy();renderHero();renderWork();renderServices();renderAbout();renderContact();renderFaq();renderForm();applyAdmin()}
 
 /* load */
 function fixLegacy(){S.c.services.forEach((v,i)=>{if(!TABS.includes(v.tag)&&TABS[i])v.tag=TABS[i]})}
@@ -671,10 +699,10 @@ document.addEventListener('click',async e=>{
   const t=e.target;
   if(S.admin&&t.closest('summary')){e.preventDefault()}
   const f=t.closest('[data-f]');if(f){S.filter=f.dataset.f;renderWork();return}
-  const sv=t.closest('.svc-item');if(sv&&!(S.admin&&t.closest('[data-path]')&&S.tab===sv.dataset.tag)){S.tab=sv.dataset.tag;try{sv.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(_){}$$('.svc-item').forEach(x=>x.classList.toggle('on',x===sv));renderPkgs(true)}
+  const sv=t.closest('.svc-item');if(sv&&!(S.admin&&t.closest('[data-path]')&&S.tab===sv.dataset.tag)){S.tab=sv.dataset.tag;if(innerWidth<=900){setTimeout(()=>{try{$('#pkgs').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}},60)}$$('.svc-item').forEach(x=>x.classList.toggle('on',x===sv));renderPkgs(true)}
     const a=t.closest('[data-act]');
   if(a){const act=a.dataset.act;
-    if(act==='pick'){const i=+a.closest('.pkg').dataset.i;const map={weddings:0,couples:1,portraits:2,events:3,corporate:4,graduations:5,video:6};$('#f-service').value=SERVICE_LIST[map[S.tab]];fillPkgs();$('#f-pkg').value=String(i);updDep();document.getElementById('book').scrollIntoView();setTimeout(()=>$('#f-name').focus({preventScroll:true}),600)}
+    if(act==='pick'){const i=+a.closest('.pkg').dataset.i;const map={weddings:0,couples:1,portraits:2,events:3,corporate:4,graduations:5,video:6};$('#f-service').value=SERVICE_LIST[map[S.tab]];fillPkgs();$('#f-pkg').value=String(i);updDep();saveLead(2);qShow(2);document.getElementById('book').scrollIntoView()}
     else if(act==='hero-img'){const r=await chooseImage();if(r){S.c.hero.img=r.url;commit()}}
     else if(act==='about-img'){const r=await chooseImage();if(r){S.c.about.img=r.url;commit()}}
     else if(act==='t-add'){const r=await chooseImage();if(r){S.c.portfolio.unshift({id:uid(),category:$('#newCat').value,caption:'',ratio:+(r.w/r.h).toFixed(3),img:r.url});commit()}}
@@ -695,6 +723,7 @@ document.addEventListener('keydown',e=>{
   if($('#lb').classList.contains('open')){if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')stepLb(1);if(e.key==='ArrowLeft')stepLb(-1)}
   if(e.key==='Escape')closeModal();
 });
+$('#svcBack').addEventListener('click',e=>{e.preventDefault();$('#svcList').scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('focusout',e=>{const el=e.target;if(S.admin&&el.dataset&&el.dataset.path){let v=el.innerText.trim();if(el.dataset.tc)v=tc(v);if(v!==String(get(el.dataset.path))){set(el.dataset.path,v);save()}}});
 
 /* lightbox */
@@ -721,9 +750,9 @@ function closeModal(){$('#modal').classList.remove('open')}
 $('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')closeModal()});
 function pkgModal(i){
   const p=i>-1?S.c.pricingByCategory[S.tab][i]:{name:'',price:'',featured:false,features:[]};
-  openModal(`<h3>${i>-1?'Edit package':'New package'}</h3><div class="field"><label>Name</label><input id="m-name" value="${esc(p.name)}"></div><div class="field"><label>Price (GH₵)</label><input id="m-price" type="number" value="${esc(p.price)}"></div><div class="field"><label>Features, one per line</label><textarea id="m-feat" rows="5" style="border:1px solid var(--light-gray);padding:8px">${esc(p.features.join('\n'))}</textarea></div><label style="font-size:14px"><input type="checkbox" id="m-feat2" ${p.featured?'checked':''}> Mark as most popular</label><div class="actions"><button class="btn" id="m-save">Save</button><button class="btn ghost" id="m-x" style="color:var(--carbon)">Cancel</button></div>`);
+  openModal(`<h3>${i>-1?'Edit package':'New package'}</h3><div class="field"><label>Name</label><input id="m-name" value="${esc(p.name)}"></div><div class="field"><label>Price (GH₵)</label><input id="m-price" type="number" value="${esc(p.price)}"></div><div class="field"><label>Short line under the name (optional)</label><input id="m-blurb" value="${esc(p.blurb||'')}"></div><div class="field"><label>Features, one per line</label><textarea id="m-feat" rows="5" style="border:1px solid var(--light-gray);padding:8px">${esc(p.features.join('\n'))}</textarea></div><label style="font-size:14px"><input type="checkbox" id="m-feat2" ${p.featured?'checked':''}> Mark as most popular</label><div class="actions"><button class="btn" id="m-save">Save</button><button class="btn ghost" id="m-x" style="color:var(--carbon)">Cancel</button></div>`);
   $('#m-x').onclick=closeModal;
-  $('#m-save').onclick=()=>{const o={blurb:p.blurb,id:p.id||uid(),name:tc($('#m-name').value.trim()||'Package'),price:+$('#m-price').value||0,featured:$('#m-feat2').checked,features:$('#m-feat').value.split('\n').map(s=>tc(s.trim())).filter(Boolean)};
+  $('#m-save').onclick=()=>{const o={blurb:$('#m-blurb').value.trim(),id:p.id||uid(),name:tc($('#m-name').value.trim()||'Package'),price:+$('#m-price').value||0,featured:$('#m-feat2').checked,features:$('#m-feat').value.split('\n').map(s=>tc(s.trim())).filter(Boolean)};
     const l=S.c.pricingByCategory[S.tab]=S.c.pricingByCategory[S.tab]||[];if(i>-1)l[i]=o;else l.push(o);closeModal();commit()};
 }
 function settingsModal(){const s=S.c.settings,c=S.c.contact;
@@ -732,23 +761,107 @@ function settingsModal(){const s=S.c.settings,c=S.c.contact;
   $('#m-save').onclick=()=>{c.email=$('#s-e').value.trim();c.phone=$('#s-p').value.trim();c.whatsapp=$('#s-wa').value.trim();c.instagram=$('#s-i').value.trim();s.sheetsWebhookUrl=$('#s-w').value.trim();closeModal();commit()}}
 
 /* auth */
-$('#adminLink').onclick=()=>{ if(auth&&auth.currentUser){openDash();return}
-  openModal(`<h3>Team login</h3><div class="field"><label>Email</label><input id="a-e" type="email" autocomplete="username"></div><div class="field"><label>Password</label><input id="a-p" type="password" autocomplete="current-password"></div><p class="s" id="a-s"></p><div class="actions"><button class="btn" id="a-go">Log in</button><button class="btn ghost" id="m-x" style="color:var(--carbon)">Cancel</button></div><p class="s" style="display:flex;gap:16px;flex-wrap:wrap"><button id="a-new" style="text-decoration:underline">First time? Create your login</button><button id="a-reset" style="text-decoration:underline">Forgot password</button></p>`);
-  const msg=e=>({'auth/email-already-in-use':'That email already has a login. Use Log in.','auth/weak-password':'Use a password of at least 6 characters.','auth/invalid-email':'That email does not look right.','auth/user-not-found':'No login for that email yet.'}[e.code]||'Something went wrong. Try again.');
-  $('#a-new').onclick=()=>{if(!auth)return;auth.createUserWithEmailAndPassword($('#a-e').value.trim(),$('#a-p').value).then(closeModal).catch(e=>$('#a-s').textContent=msg(e))};
-  $('#a-reset').onclick=()=>{if(!auth)return;const em=$('#a-e').value.trim();if(!em){$('#a-s').textContent='Type your email first.';return}auth.sendPasswordResetEmail(em).then(()=>$('#a-s').textContent='Password reset email sent.').catch(e=>$('#a-s').textContent=msg(e))};
-  $('#m-x').onclick=closeModal;
-  const go=()=>{if(!auth){$('#a-s').textContent='Login is unavailable right now.';return}
-    auth.signInWithEmailAndPassword($('#a-e').value.trim(),$('#a-p').value).then(closeModal).catch(()=>$('#a-s').textContent='Wrong email or password.')};
-  $('#a-go').onclick=go;$('#a-p').addEventListener('keydown',e=>{if(e.key==='Enter')go()});$('#a-e').focus()};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.brand');if(!a)return;e.preventDefault();
+  if(!$('#dash').hidden)closeDash();try{closeModal()}catch(_){}
+  if(location.search||location.hash)history.replaceState(null,'',location.pathname);
+  document.body.classList.remove('menu-open');document.body.style.overflow='';scrollTo({top:0,behavior:'smooth'})});
+$('#adminLink').onclick=()=>{ if(auth&&auth.currentUser){openDash();return} openLogin()};
+/* team login: the email is checked against the team list before any password is asked for */
+async function memberState(em){
+  if(!db)return {s:'unknown'};
+  try{const iv=await db.collection('invites').doc(em).get();
+    if(iv.exists){const d=iv.data()||{};return {s:d.registered?'registered':'invited',name:d.name||''}}
+    const os=await db.collection('config').doc('ownerSet').get();
+    return os.exists?{s:'none'}:{s:'owner-open'}
+  }catch(e){return {s:'unknown'}}}
+function openLogin(prefill){
+  const emsg=e=>({'auth/email-already-in-use':'already','auth/weak-password':'Use a password of at least 8 characters.','auth/invalid-email':'That email does not look right.','auth/user-not-found':'No login for that email yet.','auth/wrong-password':'Wrong email or password.','auth/invalid-credential':'Wrong email or password.','auth/too-many-requests':'Too many tries. Wait a few minutes, or use Forgot password.'}[e.code]||'Something went wrong. Try again.');
+  const shell=h=>openModal('<h3>Team login</h3>'+h);
+  const stepEmail=(em,note)=>{
+    shell(`<div class="field"><label>Your team email</label><input id="a-e" type="email" autocomplete="username" value="${esc(em||'')}"></div><p class="s" id="a-s">${esc(note||'')}</p><div class="actions"><button class="btn" id="a-go">Continue</button><button class="btn ghost" id="m-x" style="color:var(--carbon)">Cancel</button></div><p class="s">We first check that your email is on the team. Then you will be asked for your password.</p>`);
+    $('#m-x').onclick=closeModal;
+    const go=async()=>{const v=$('#a-e').value.trim().toLowerCase();
+      if(!/^\S+@\S+\.\S+$/.test(v)){$('#a-s').textContent='Type your email address.';return}
+      if(!auth){$('#a-s').textContent='Login is unavailable right now.';return}
+      $('#a-go').disabled=true;$('#a-s').textContent='Checking…';
+      stepSecret(v,await memberState(v))};
+    $('#a-go').onclick=go;$('#a-e').addEventListener('keydown',e=>{if(e.key==='Enter')go()});$('#a-e').focus()};
+  const stepSecret=(em,st,note)=>{
+    if(st.s==='none'){shell(`<p>${esc(em)} is not on the team.</p><p class="s">Ask the owner to add you in Dashboard, then Team. After that, come back here.</p><div class="actions"><button class="btn" id="a-back">Use a different email</button></div>`);$('#a-back').onclick=()=>stepEmail();return}
+    if(st.s==='invited'||st.s==='owner-open'){
+      const who=st.s==='owner-open'?'You are the first to log in, so this login will become the <b>owner</b> of the Gray Capture dashboard.':`Welcome${st.name?', '+esc(st.name.split(' ')[0]):''}. Your email is on the team.`;
+      shell(`<p>${who}</p><p class="s">Choose a password for <b>${esc(em)}</b>. You will use this email and password every time you log in.</p><div class="field"><label>New password</label><input id="a-p" type="password" autocomplete="new-password"></div><div class="field"><label>Type it again</label><input id="a-p2" type="password" autocomplete="new-password"></div><p class="s" id="a-s">${esc(note||'')}</p><div class="actions"><button class="btn" id="a-go">Create my login</button><button class="btn ghost" id="m-x" style="color:var(--carbon)">Cancel</button></div><p class="s"><button id="a-back" style="text-decoration:underline">Use a different email</button></p>`);
+      $('#m-x').onclick=closeModal;$('#a-back').onclick=()=>stepEmail();
+      const make=()=>{const p=$('#a-p').value,p2=$('#a-p2').value;
+        if(p.length<8){$('#a-s').textContent='Use at least 8 characters.';return}
+        if(p!==p2){$('#a-s').textContent='The two passwords do not match.';return}
+        $('#a-go').disabled=true;$('#a-s').textContent='Creating your login…';
+        auth.createUserWithEmailAndPassword(em,p).then(closeModal).catch(e=>{const m=emsg(e);
+          if(m==='already')stepSecret(em,{s:'registered',name:st.name},'You already have a login with this email. Enter your password.');
+          else{$('#a-go').disabled=false;$('#a-s').textContent=m}})};
+      $('#a-go').onclick=make;$('#a-p2').addEventListener('keydown',e=>{if(e.key==='Enter')make()});$('#a-p').focus();return}
+    shell(`${st.s==='registered'&&st.name?`<p>Welcome back, ${esc(st.name.split(' ')[0])}.</p>`:''}<div class="field"><label>Password for ${esc(em)}</label><input id="a-p" type="password" autocomplete="current-password"></div><p class="s" id="a-s">${esc(note||(st.s==='unknown'?'We could not check the team list just now. You can still try to log in.':''))}</p><div class="actions"><button class="btn" id="a-go">Log in</button><button class="btn ghost" id="m-x" style="color:var(--carbon)">Cancel</button></div><p class="s" style="display:flex;gap:16px;flex-wrap:wrap"><button id="a-reset" style="text-decoration:underline">Forgot password</button><button id="a-back" style="text-decoration:underline">Use a different email</button></p>`);
+    $('#m-x').onclick=closeModal;$('#a-back').onclick=()=>stepEmail();
+    $('#a-reset').onclick=()=>auth.sendPasswordResetEmail(em).then(()=>$('#a-s').textContent='A password reset link has been emailed to you.').catch(e=>$('#a-s').textContent=emsg(e));
+    const go=()=>{$('#a-go').disabled=true;auth.signInWithEmailAndPassword(em,$('#a-p').value).then(closeModal).catch(e=>{$('#a-go').disabled=false;$('#a-s').textContent=emsg(e)==='already'?'Wrong email or password.':emsg(e)})};
+    $('#a-go').onclick=go;$('#a-p').addEventListener('keydown',e=>{if(e.key==='Enter')go()});$('#a-p').focus()};
+  stepEmail(prefill)}
 if(auth)auth.onAuthStateChanged(async u=>{
-  if(!u){S.admin=false;closeDash();renderAll();return}
+  if(!u){S.admin=false;closeDash();stopBeat();renderAll();return}
   await resolveRole(u);S.admin=can('editSite');renderAll();openDash('overview')});
 
 /* booking */
+/* one-question-at-a-time booking, saving each answer as a lead */
+const SVC_WORD=['wedding coverage','pre-wedding shoot','portrait session','event coverage','corporate shoot','graduation shoot','video project'];
+const svcWord=()=>{const i=SERVICE_LIST.indexOf($('#f-service').value);return i>-1&&i<7?SVC_WORD[i]:'booking'};
+const Q_LAST=8,Q_REQ={4:1,5:1,6:1};let qi=0,leadId=null,leadT=null;
+try{leadId=localStorage.getItem('gc_lead')}catch(_){}
+const STEP_NAMES=['service','package','date','location','phone','email','name','note','review'];
+function qShow(n){qi=n;$$('#bookForm .qstep').forEach(x=>x.classList.toggle('on',+x.dataset.s===n));
+  $('#qnav').style.display=n===Q_LAST?'none':'flex';$('#qback').style.visibility=n===0?'hidden':'visible';
+  $('#qbar').style.width=Math.round(n/Q_LAST*100)+'%';$('#qerr').textContent='';
+  $('#q-pkg').textContent=`Which package suits your ${svcWord()} best?`;$('#q-date').textContent=`When do you need us for your ${svcWord()}?`;
+  $('#q-phone').textContent=`Where should we send the details of your ${svcWord()} on WhatsApp?`;
+  if(n===Q_LAST)qSummary();qNextLabel();
+  const f=$(`#bookForm .qstep[data-s="${n}"] input,#bookForm .qstep[data-s="${n}"] textarea`);if(f&&n>1&&n<8)setTimeout(()=>f.focus({preventScroll:true}),120)}
+function qNextLabel(){const st=$(`#bookForm .qstep[data-s="${qi}"]`),f=st&&st.querySelector('input,textarea');const opt=!Q_REQ[qi]&&qi>1;$('#qnext').textContent=opt&&f&&!f.value.trim()?'Skip':(qi===7?'Review':'Next')}
+function qSkipPkg(){return !pkgList().length||SERVICE_LIST.indexOf($('#f-service').value)>6}
+function qGo(n){ // skip package step when not applicable
+  if(n===1&&qSkipPkg())n=2;qShow(n)}
+function qCheck(){const d=formData();
+  if(qi===0&&!d.service)return 'Please pick one so we can show you the right options.';
+  if(qi===1&&!d._p&&!qSkipPkg())return 'Pick a package, or go back and choose Not Sure Yet.';
+  if(qi===4&&d.phone.replace(/\D/g,'').length<9)return 'Please enter a number we can reach, at least 9 digits.';
+  if(qi===5&&!/^\S+@\S+\.\S+$/.test(d.email))return 'That email address does not look right.';
+  if(qi===6&&d.name.length<2)return 'Please tell us your name.';return ''}
+function qNext(){const e=qCheck();if(e){$('#qerr').textContent=e;return}saveLead(qi+1);
+  let n=qi+1;if(n===1&&qSkipPkg())n=2;qShow(n)}
+function qBack(){let n=qi-1;if(n===1&&qSkipPkg())n=0;qShow(Math.max(0,n))}
+function qSummary(){const d=formData(),p=d._p,rows=[['Service',d.service],['Package',p?`${tc(p.name)}, ${money(p.price)}`:''],['Date',d.date],['Location',d.location],['WhatsApp',d.phone],['Email',d.email],['Name',d.name],['Note',d.message]].filter(r=>r[1]);
+  $('#qsum').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}
+function renderPicks(){
+  const cur=$('#f-service').value;
+  $('#svcPick').innerHTML=SERVICE_LIST.map(x=>`<button type="button" data-v="${esc(x)}" class="${x===cur?'on':''}">${esc(x)}</button>`).join('');
+  const l=pkgList(),has=!qSkipPkg(),pv=$('#f-pkg').value;
+  $('#pkgPick').innerHTML=has?l.map((p,j)=>`<button type="button" data-v="${j}" class="${String(j)===pv?'on':''}"><span>${esc(tc(p.name))}${p.blurb?`<small>${esc(p.blurb)}</small>`:''}</span><b>${money(p.price)}</b></button>`).join(''):''}
+$('#svcPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#f-service').value=b.dataset.v;$('#f-pkg').value='';fillPkgs();saveLead(1);qGo(1)});
+$('#pkgPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#f-pkg').value=b.dataset.v;updDep();renderPicks();saveLead(2);qShow(2)});
+$('#qnext').onclick=qNext;$('#qback').onclick=qBack;$('#qback2').onclick=()=>qShow(7);
+$('#f-service').addEventListener('change',()=>{fillPkgs()});
+$('#bookForm').addEventListener('input',()=>{qNextLabel();clearTimeout(leadT);leadT=setTimeout(()=>saveLead(),900)});
+$('#bookForm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'&&qi<Q_LAST){e.preventDefault();qNext()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveLead()});
+async function saveLead(step){if(!db)return;const d=formData();
+  if(!d.service&&!d.phone&&!d.email&&!d.name)return;
+  if(typeof step==='number')window._lstep=step;
+  const doc={name:d.name.slice(0,120),email:d.email.slice(0,160),phone:d.phone.slice(0,40),service:d.service.slice(0,80),package:d._p?String(d._p.name).slice(0,80):'',date:d.date.slice(0,20),location:d.location.slice(0,160),message:d.message.slice(0,500),step:STEP_NAMES[Math.min(window._lstep!=null?window._lstep:qi,8)],status:'partial',updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  try{if(!leadId){leadId=db.collection('leads').doc().id;try{localStorage.setItem('gc_lead',leadId)}catch(_){}doc.createdAt=firebase.firestore.FieldValue.serverTimestamp()}
+    await db.collection('leads').doc(leadId).set(doc,{merge:true})}catch(e){console.warn('lead',e)}}
+async function finishLead(){if(!db||!leadId)return;try{await db.collection('leads').doc(leadId).set({status:'submitted',step:'review',updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(_){}
+  leadId=null;try{localStorage.removeItem('gc_lead')}catch(_){}}
 function formData(){const v=id=>$(id).value.trim();return {name:v('#f-name'),email:v('#f-email'),phone:v('#f-phone'),service:v('#f-service'),date:v('#f-date'),location:v('#f-loc'),message:v('#f-msg'),_p:curPkg()}}
 function setStatus(m,k){const s=$('#status');s.textContent=m;s.className='status '+(k||'')}
-function valid(d,needPkg){if(!d.name||!d.email||!d.phone||!d.service){setStatus('Please fill in your name, email, phone and service.','err');return false}
+function valid(d,needPkg){if(!d.name||!d.email||!d.phone||!d.service){setStatus('Please go back and fill in your name, email, phone and service.','err');return false}
   if(needPkg&&!d._p){setStatus('Choose a package so we can work out your 50% deposit, or chat with us on WhatsApp.','err');return false}
   if(!/^\S+@\S+\.\S+$/.test(d.email)){setStatus('That email address does not look right.','err');return false}return true}
 async function deliver(d,paidNote){
@@ -761,7 +874,7 @@ async function deliver(d,paidNote){
   if(url){try{fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...base,status:(paidNote||'').startsWith('Deposit paid')?'Deposit paid':'New',timestamp:new Date().toISOString()})})}catch(e){}}
   return r.every(x=>x.status==='fulfilled');
 }
-function done(ok,req){ if(ok){setStatus(req?'Thank you. Your request is in. Once we approve it, we will send you a link to pay your deposit, so you will not need to fill this in again.':'Thank you. Your deposit is received and a confirmation is on its way to your inbox.','ok');$('#bookForm').reset();fillPkgs()}
+function done(ok,req){ if(ok){setStatus(req?'Thank you. Your request is in. Once we approve it, we will send you a link to pay your deposit, so you will not need to fill this in again.':'Thank you. Your deposit is received and a confirmation is on its way to your inbox.','ok');finishLead();$('#bookForm').reset();fillPkgs();qShow(0)}
   else setStatus('Your request was received but we could not send the emails. Please call or email us directly.','err');
   $$('#bookForm .btn').forEach(b=>b.disabled=false)}
 $('#bookForm').addEventListener('submit',async e=>{e.preventDefault();const d=formData();if(!valid(d))return;
@@ -791,7 +904,28 @@ async function resolveRole(u){
     if(!o.exists){await oc.set({email});ROLE.owner=true;D.ownerEmail=email}else{D.ownerEmail=o.data().email;ROLE.owner=D.ownerEmail===email}
     if(!ROLE.owner){const t=await db.collection('team').doc(email).get();if(t.exists){ROLE.perms=t.data().perms||{};ROLE.name=t.data().name||email}}
   }catch(e){console.warn('role',e);ROLE.owner=true;ROLE.legacy=true}
+  if(!ROLE.legacy){try{
+    const ts=firebase.firestore.FieldValue.serverTimestamp(),iv=db.collection('invites').doc(email),ig=await iv.get();
+    if(ROLE.owner){ROLE.name='Owner';await db.collection('config').doc('ownerSet').set({at:ts});if(!ig.exists)await iv.set({name:'Owner',registered:true})}
+    else if(ig.exists&&!ig.data().registered)await iv.update({registered:true})
+  }catch(e){console.warn('invite',e)}
+  if(ROLE.owner||ROLE.perms.viewRequests||ROLE.perms.approve||ROLE.perms.editSite)startBeat();
+  if(ROLE.owner)listenPresence()}
   return ROLE}
+/* who is online: every signed-in team member pings once a minute, the owner sees it */
+function startBeat(){
+  const beat=(on=true)=>{if(!db||!ROLE.email)return;db.collection('presence').doc(ROLE.email).set({email:ROLE.email,name:ROLE.name||ROLE.email,online:on,at:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{})};
+  D.beatFn=beat;beat();clearInterval(D.beatT);D.beatT=setInterval(()=>{if(document.visibilityState==='visible')beat()},60000);
+  if(!D.beatBound){D.beatBound=true;addEventListener('pagehide',()=>{if(D.beatFn)D.beatFn(false)});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D.beatFn)D.beatFn(true)})}}
+function stopBeat(){clearInterval(D.beatT);if(D.beatFn)D.beatFn(false);D.beatFn=null;if(D.presUnsub){D.presUnsub();D.presUnsub=null}D.pres={}}
+function listenPresence(){if(D.presUnsub||!db)return;D.pres=D.pres||{};
+  D.presUnsub=db.collection('presence').onSnapshot(sn=>{D.pres={};sn.docs.forEach(x=>D.pres[x.id]=x.data());updPresence()},e=>console.warn('presence',e));
+  clearInterval(D.presT);D.presT=setInterval(updPresence,30000)}
+const agoTxt=ms=>{const m=Math.round(ms/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+function presState(email){const p=(D.pres||{})[email];if(!p||!p.at||!p.at.toDate)return {on:false,txt:'Not seen yet'};const age=Date.now()-p.at.toDate().getTime();
+  return p.online&&age<150000?{on:true,txt:'Online now'}:{on:false,txt:'Last seen '+agoTxt(age)}}
+function updPresence(){$$('[data-pres]').forEach(el=>{const st=presState(el.dataset.pres);el.innerHTML=`<span class="dot ${st.on?'on':''}"></span>${st.txt}`});
+  const on=$('#onlineNow');if(on){const names=[D.ownerEmail,...D.team.map(t=>t.id)].filter(e=>e&&presState(e).on).map(teamName);on.textContent=names.length?names.join(', '):'Nobody else right now'}}
 const todayISO=()=>new Date().toISOString().slice(0,10);
 function logAct(text){ if(!db||!ROLE.email)return; try{db.collection('activity').add({at:firebase.firestore.FieldValue.serverTimestamp(),by:ROLE.email,text}).catch(()=>{})}catch(e){} }
 const mail=(tpl,p)=>emailjs.send(EMAILJS.serviceId,tpl,p);
@@ -808,7 +942,10 @@ function stopListen(){if(D.unsub){D.unsub();D.unsub=null}}
 async function loadDash(){
   if(can('viewRequests')){try{const sn=await db.collection('bookings').orderBy('createdAt','desc').limit(100).get();D.rows=sn.docs.map(x=>({id:x.id,...x.data()}))}catch(e){D.rows=[];D.err=e.code||e.message}}
   try{const sn=await db.collection('team').get();D.team=sn.docs.map(x=>({id:x.id,...x.data()}))}catch(e){D.team=[]}
-  if(ROLE.owner){try{const sn=await db.collection('activity').orderBy('at','desc').limit(60).get();D.act=sn.docs.map(x=>x.data())}catch(e){D.act=[]}}
+  if(ROLE.owner){try{const sn=await db.collection('activity').orderBy('at','desc').limit(60).get();D.act=sn.docs.map(x=>x.data())}catch(e){D.act=[]}
+    try{const sn=await db.collection('invites').get();D.inv={};sn.docs.forEach(x=>D.inv[x.id]=x.data());
+      for(const t of D.team){if(!D.inv[t.id]){const o={name:t.name||'',registered:false};await db.collection('invites').doc(t.id).set(o);D.inv[t.id]=o}}}catch(e){D.inv=D.inv||{}}}
+  if(can('viewRequests')){try{const sn=await db.collection('leads').orderBy('updatedAt','desc').limit(60).get();D.leads=sn.docs.map(x=>({id:x.id,...x.data()}))}catch(e){D.leads=[]}}
   setBadge();listenBookings()}
 function openDash(tab){const el=$('#dash');el.hidden=false;document.body.style.overflow='hidden';renderDash(tab||D.tab||'overview',true)}
 function closeDash(){stopListen();$('#dash').hidden=true;document.body.style.overflow=''}
@@ -817,35 +954,44 @@ async function renderDash(tab,reload){
   if(reload){el.innerHTML='<div class="dmain" style="padding-top:80px"><p class="note">Loading…</p></div>';await loadDash()}
   const any=ROLE.owner||Object.values(ROLE.perms).some(Boolean);
   const tabs=[['overview','Overview',any],['requests','Requests',can('viewRequests')],['team','Team',ROLE.owner],['activity','Activity',ROLE.owner]].filter(t=>t[2]);
-  const head=`<div class="dh"><a class="brand" href="#top" onclick="return false"><img class="logo-img" alt="Gray Capture" src="${$('#hdr .logo-img').src}"></a><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="who">${esc(ROLE.name)}${ROLE.owner?' · Owner':''}</span>${can('editSite')?'<button class="admin-btn" id="d-site">Edit the website</button>':'<button class="admin-btn" id="d-site">View the website</button>'}<button class="admin-btn" id="d-out">Log out</button></div></div>`;
+  const head=`<div class="dh"><a class="brand" href="./"><img class="logo-img" alt="Gray Capture" src="${$('#hdr .logo-img').src}"></a><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="who">${esc(ROLE.name)}${ROLE.owner?' · Owner':''}</span>${can('editSite')?'<button class="admin-btn" id="d-site">Edit the website</button>':'<button class="admin-btn" id="d-site">View the website</button>'}<button class="admin-btn" id="d-out">Log out</button></div></div>`;
   let body='';
   if(!any){body='<div class="dmain"><h2>Welcome</h2><p class="lede">Your login works, but no access has been given to you yet. Ask the owner to set your permissions, then log in again.</p></div>'}
   else{
     body=`<div class="dtabs">${tabs.map(t=>`<button data-dt="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}${t[0]==='requests'&&D.rows.filter(r=>r.status==='new').length?' ('+D.rows.filter(r=>r.status==='new').length+')':''}</button>`).join('')}${'Notification' in window&&Notification.permission==='default'?'<button class="admin-btn" id="d-alert" style="margin-left:auto">Turn on alerts</button>':''}</div><div class="dmain">${ROLE.legacy?'<div class="banner">Team permissions are not switched on yet. Publish the new Firestore rules to turn them on.</div>':''}`+(tab==='requests'?dReq():tab==='team'?dTeam():tab==='activity'?dAct():dOver())+'</div>'}
   el.innerHTML=head+body;
-  $('#d-out').onclick=()=>auth.signOut();
+  $('#d-out').onclick=()=>{stopBeat();setTimeout(()=>auth.signOut(),250)};
   const al=$('#d-alert');if(al)al.onclick=()=>Notification.requestPermission().then(()=>renderDash(D.tab,false));
   $('#d-site').onclick=()=>{closeDash();scrollTo(0,0)};
   $$('[data-dt]',el).forEach(b=>b.onclick=()=>renderDash(b.dataset.dt));
-  bindDash(el);
+  bindDash(el);updPresence();
 }
 function clashes(){const m={};D.rows.filter(r=>r.date&&['approved','paid'].includes(r.status)).forEach(r=>m[r.date]=(m[r.date]||0)+1);return m}
 function dOver(){const R=D.rows;const n=s=>R.filter(r=>r.status===s).length;
   const up=R.filter(r=>r.date&&r.date>=todayISO()&&['approved','paid'].includes(r.status)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8);
   const cl=clashes();
-  return `<h2>Overview</h2>${can('viewRequests')?`<div class="stats"><div class="stat"><b>${n('new')}</b><span>New requests</span></div><div class="stat"><b>${n('approved')}</b><span>Waiting for deposit</span></div><div class="stat"><b>${n('paid')}</b><span>Deposits paid</span></div></div>
+  return `<h2>Overview</h2>${can('viewRequests')?`<div class="stats"><div class="stat"><b>${n('new')}</b><span>New requests</span></div><div class="stat"><b>${n('approved')}</b><span>Waiting for deposit</span></div><div class="stat"><b>${n('paid')}</b><span>Deposits paid</span></div>${n('refund_due')?`<div class="stat"><b style="color:#c8553d">${n('refund_due')}</b><span>Refunds to process</span></div>`:''}</div>${ROLE.owner?'<p class="note" style="margin:0 0 18px"><span class="dot on"></span>Online now: <span id="onlineNow">…</span></p>':''}
   <h2 style="font-size:28px">Coming up</h2>${up.length?up.map(r=>`<div class="drow s-${esc(r.status)}" data-id="${r.id}"><div class="top"><strong style="font-weight:500">${esc(r.date)} · ${esc(r.name)}</strong><span class="tag st st-${esc(r.status)}">✓ ${r.status==='paid'?'Deposit paid':'Approved'}</span></div><div class="meta">${esc(r.service)}${r.package?' · '+esc(r.package):''} · ${esc(r.location||'No location')}${r.handledBy?' · Handled by '+esc(teamName(r.handledBy)):''}${cl[r.date]>1?'<br><span class="warn">More than one booking on this date</span>':''}</div>${can('approve')?'<div class="bar"><button class="admin-btn" data-rq="purge">Delete</button></div>':''}</div>`).join(''):'<p class="note">No approved dates yet.</p>'}`:'<p class="lede">Use the buttons above to edit the website.</p>'}`}
 const teamName=e=>e===D.ownerEmail?'Owner':(D.team.find(t=>t.id===e)?.name||e);
 function dReq(){
   if(D.err)return `<h2>Requests</h2><p class="note">Could not load requests (${esc(D.err)}). Check that the new Firestore rules are published.</p>`;
-  const cl=clashes();const badge={new:'New',approved:'Approved',paid:'Deposit paid',denied:'Denied'};
+  const cl=clashes();const badge={new:'New',approved:'Approved',paid:'Deposit paid',denied:'Denied',refund_due:'Refund due',refunded:'Refunded'};const canR=b=>ROLE.owner||(b.handledBy&&b.handledBy===ROLE.email);
   const people=[[D.ownerEmail,'Owner'],...D.team.map(t=>[t.id,t.name||t.id])].filter(p=>p[0]);
-  return '<h2>Requests</h2>'+(D.rows.length?D.rows.map(b=>`<div class="drow s-${esc(b.status)}" data-id="${b.id}"><div class="top"><strong style="font-weight:500">${esc(b.name)}</strong><span class="tag st st-${esc(b.status)}">${b.status==='approved'||b.status==='paid'?'✓ ':''}${badge[b.status]||esc(b.status)}</span></div><div class="meta">${esc(b.service)}${b.package?' · '+esc(b.package)+' ('+money(b.price)+')':''}<br>${esc(b.date||'No date')} · ${esc(b.location||'No location')}<br>${esc(b.phone)} · ${esc(b.email)}${b.message?'<br>“'+esc(b.message.slice(0,160))+'”':''}${b.approvedBy?'<br>Approved by '+esc(teamName(b.approvedBy)):''}${b.status==='denied'?'<br>Denied'+(b.denyReason?': '+esc(b.denyReason):'')+(b.deniedBy?' by '+esc(teamName(b.deniedBy)):''):''}${b.date&&b.status!=='paid'&&(cl[b.date]>1||(b.status==='new'&&cl[b.date]>=1))?'<br><span class="warn">Another booking is already on this date</span>':''}</div>
+  return '<h2>Requests</h2>'+dLeads()+(D.rows.length?D.rows.map(b=>`<div class="drow s-${esc(b.status)}" data-id="${b.id}"><div class="top"><strong style="font-weight:500">${esc(b.name)}</strong><span class="tag st st-${esc(b.status)}">${b.status==='approved'||b.status==='paid'?'✓ ':''}${badge[b.status]||esc(b.status)}</span></div><div class="meta">${esc(b.service)}${b.package?' · '+esc(b.package)+' ('+money(b.price)+')':''}<br>${esc(b.date||'No date')} · ${esc(b.location||'No location')}<br>${esc(b.phone)} · ${esc(b.email)}${b.message?'<br>“'+esc(b.message.slice(0,160))+'”':''}${b.approvedBy?'<br>Approved by '+esc(teamName(b.approvedBy)):''}${['denied','refund_due','refunded'].includes(b.status)?'<br>Denied'+(b.denyReason?': '+esc(b.denyReason):'')+(b.deniedBy?' by '+esc(teamName(b.deniedBy)):''):''}${b.date&&b.status!=='paid'&&(cl[b.date]>1||(b.status==='new'&&cl[b.date]>=1))?'<br><span class="warn">Another booking is already on this date</span>':''}</div>
   <div class="bar"><span class="meta">Handled by</span><select data-rq="assign" ${can('approve')?'':'disabled'}><option value="">Nobody yet</option>${people.map(p=>`<option value="${esc(p[0])}" ${b.handledBy===p[0]?'selected':''}>${esc(p[1])}</option>`).join('')}</select></div>
-  <div class="bar">${b.status==='denied'?(can('approve')?'<button class="admin-btn" data-rq="purge">Delete</button>':''):b.status==='paid'?`<span class="meta">Paid GH₵ ${Number(b.deposit).toLocaleString()} · ${esc(b.payRef)}</span>`:can('approve')?`<span class="meta">Deposit GH₵</span><input class="dep-in" type="number" value="${esc(b.deposit)}" style="width:100px">${b.status==='new'?'<button class="admin-btn go" data-rq="approve">Approve</button>':'<button class="admin-btn" data-rq="update">Update amount</button><button class="admin-btn" data-rq="copy">Copy pay link</button><button class="admin-btn" data-rq="mail">Email pay link</button><button class="admin-btn" data-rq="wa">Send on WhatsApp</button>'}`:''}${can('approve')&&b.status!=='paid'&&b.status!=='denied'?'<button class="admin-btn no" data-rq="deny">Deny</button>':''}${can('approve')&&b.status!=='denied'?'<button class="admin-btn" data-rq="purge">Delete</button>':''}</div></div>`).join(''):'<p class="note">No requests yet.</p>')}
+  <div class="bar">${b.status==='denied'?(can('approve')?'<button class="admin-btn" data-rq="purge">Delete</button>':''):b.status==='paid'?`<span class="meta">Paid GH₵ ${Number(b.deposit).toLocaleString()} · ${esc(b.payRef)}</span>${canR(b)?'<button class="admin-btn no" data-rq="refund">Deny and refund</button>':'<span class="meta">Only the owner or the person handling this client can cancel a paid booking.</span>'}`:b.status==='refund_due'?`<span class="meta">Refund to process: GH₵ ${Number(b.refundAmount||b.deposit).toLocaleString()} · ${esc(b.payRef)}</span><button class="admin-btn" data-rq="copyref">Copy payment reference</button><a class="admin-btn" target="_blank" rel="noopener" href="https://dashboard.paystack.com/#/transactions">Open Paystack</a>${canR(b)?'<button class="admin-btn go" data-rq="refunded">Mark as refunded</button>':''}`:b.status==='refunded'?`<span class="meta">Refunded GH₵ ${Number(b.refundAmount||b.deposit).toLocaleString()}${b.refundedBy?' by '+esc(teamName(b.refundedBy)):''}</span>`:can('approve')?`<span class="meta">Deposit GH₵</span><input class="dep-in" type="number" value="${esc(b.deposit)}" style="width:100px">${b.status==='new'?'<button class="admin-btn go" data-rq="approve">Approve</button>':'<button class="admin-btn" data-rq="update">Update amount</button><button class="admin-btn" data-rq="copy">Copy pay link</button><button class="admin-btn" data-rq="mail">Email pay link</button><button class="admin-btn" data-rq="wa">Send on WhatsApp</button>'}`:''}${can('approve')&&['new','approved'].includes(b.status)?'<button class="admin-btn no" data-rq="deny">Deny</button>':''}${can('approve')&&b.status!=='denied'&&(b.status!=='paid'||ROLE.owner)?'<button class="admin-btn" data-rq="purge">Delete</button>':''}</div></div>`).join(''):'<p class="note">No requests yet.</p>')}
+const STEP_LABEL={service:'Choosing a service',package:'Choosing a package',date:'Picking a date',location:'Giving a location',phone:'Giving a phone number',email:'Giving an email',name:'Giving a name',message:'Writing a message',review:'Reviewing the booking'};
+function dLeads(){
+  const done=new Set(D.rows.flatMap(r=>[(r.email||'').toLowerCase(),String(r.phone||'').replace(/\D/g,'')]).filter(Boolean));
+  const L=(D.leads||[]).filter(l=>l.status==='partial'&&!done.has((l.email||'').toLowerCase())&&!done.has(String(l.phone||'').replace(/\D/g,'')));
+  const withC=L.filter(l=>l.phone||l.email),noC=L.length-withC.length;
+  if(!L.length)return '';
+  const ago=l=>l.updatedAt&&l.updatedAt.toDate?agoTxt(Date.now()-l.updatedAt.toDate().getTime()):'just now';
+  return `<h3 style="font-family:var(--serif);font-weight:400;font-size:24px;margin:6px 0 4px">Unfinished requests (${withC.length})</h3><p class="note" style="margin-bottom:12px">Visitors who started the booking form and left. Each answer is saved as they give it, so you can follow up.${noC?` ${noC} more left before sharing any contact details.`:''}</p>`+withC.map(l=>{const first=(l.name||'').split(' ')[0]||'there';return `<div class="drow s-lead" data-lead="${l.id}"><div class="top"><strong style="font-weight:500">${esc(l.name||'Name not given yet')}</strong><span class="tag st">Unfinished</span></div><div class="meta">${esc(l.service||'Service not chosen')}${l.package?' · '+esc(l.package):''}${l.date?'<br>'+esc(l.date)+(l.location?' · '+esc(l.location):''):l.location?'<br>'+esc(l.location):''}<br>${esc(l.phone||'')}${l.phone&&l.email?' · ':''}${esc(l.email||'')}<br>Stopped at: ${esc(STEP_LABEL[l.step]||'the form')} · ${ago(l)}</div><div class="bar">${l.phone?`<button class="admin-btn go" data-ld="wa">WhatsApp ${esc(first)}</button>`:''}${l.email?`<a class="admin-btn" href="mailto:${esc(l.email)}?subject=${encodeURIComponent('Your Gray Capture booking')}">Email</a>`:''}${can('approve')?'<button class="admin-btn" data-ld="del">Dismiss</button>':''}</div></div>`}).join('')+'<h3 style="font-family:var(--serif);font-weight:400;font-size:24px;margin:22px 0 8px">Booking requests</h3>'}
 function dTeam(){
-  return `<h2>Team</h2><p class="note" style="margin-bottom:18px">You decide what each person can do. They create a login with the same email from "Team login" on the website, and the dashboard opens for them automatically.</p>
-  ${D.team.map(t=>`<div class="drow" data-email="${esc(t.id)}"><div class="top"><strong style="font-weight:500">${esc(t.name||t.id)}</strong><span class="meta">${esc(t.id)}</span></div><div class="perms">${PERM_LABELS.map(([k,l])=>`<label><input type="checkbox" data-perm="${k}" ${t.perms&&t.perms[k]?'checked':''}> ${l}</label>`).join('')}</div><div class="bar"><button class="admin-btn" data-tm="del">Remove from team</button></div></div>`).join('')||'<p class="note">No team members yet.</p>'}
+  return `<h2>Team</h2><p class="note" style="margin-bottom:18px">You decide what each person can do. When you add someone, their email is placed on the team list. They tap "Team login" on the website, type that email, and are asked to choose a password. A green dot means they are online now.</p>
+  <div class="drow"><div class="top"><strong style="font-weight:500">${esc(ROLE.name)} (you, Owner)</strong><span class="meta">${esc(D.ownerEmail)}</span></div><div class="meta"><span class="dot on"></span>Registered · <span data-pres="${esc(D.ownerEmail)}"></span></div></div>
+  ${D.team.map(t=>`<div class="drow" data-email="${esc(t.id)}"><div class="top"><strong style="font-weight:500">${esc(t.name||t.id)}</strong><span class="meta">${esc(t.id)}</span></div><div class="meta" style="margin-bottom:8px">${(D.inv||{})[t.id]&&D.inv[t.id].registered?'Registered':'Invited, has not created a login yet'} · <span data-pres="${esc(t.id)}"></span></div><div class="perms">${PERM_LABELS.map(([k,l])=>`<label><input type="checkbox" data-perm="${k}" ${t.perms&&t.perms[k]?'checked':''}> ${l}</label>`).join('')}</div><div class="bar"><button class="admin-btn" data-tm="del">Remove from team</button></div></div>`).join('')||'<p class="note">No team members yet.</p>'}
   <div class="drow" id="addm"><strong style="font-weight:500">Add a team member</strong><div class="bar"><input id="tm-name" placeholder="Name"><input id="tm-email" type="email" placeholder="Their email" style="min-width:220px"></div><div class="perms">${PERM_LABELS.map(([k,l])=>`<label><input type="checkbox" data-np="${k}" ${k==='viewRequests'?'checked':''}> ${l}</label>`).join('')}</div><div class="bar"><button class="btn" id="tm-add" style="padding:10px 20px">Add member</button></div></div>`}
 function dAct(){return '<h2>Activity</h2>'+((D.act||[]).length?D.act.map(a=>`<div class="drow"><div class="top"><span>${esc(a.text)}</span><span class="meta">${a.at&&a.at.toDate?a.at.toDate().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'just now'}</span></div><div class="meta">${esc(teamName(a.by))}</div></div>`).join(''):'<p class="note">Nothing yet. Approvals, assignments, team changes and website edits will appear here.</p>')}
 const DENY_REASONS=[['Date not available','Unfortunately we are not available on your chosen date.'],['Fully booked','We are fully booked for that period.'],['Outside our area','That location is outside the area we can cover for now.'],['Service not offered','That service is not something we offer at the moment.'],['Need more details','We need a few more details before we can confirm your request. Please reply with them.'],['Other','']];
@@ -860,13 +1006,32 @@ function denyModal(b){
   $('#dn-w').onclick=()=>{open(waLink(b.phone,$('#dn-m').value),'_blank');finish('WhatsApp')};
   $('#dn-e').onclick=async()=>{try{await mail(EMAILJS.bookerTemplateId,{...mailBase(b),message:$('#dn-m').value,to_email:b.email});finish('email')}catch(e){toast('The email could not be sent. Try WhatsApp.')}};
 }
+const REFUND_REASONS=[...DENY_REASONS.slice(0,5),['Client asked to cancel','As requested, we have cancelled your booking.'],['Other','']];
+function refundModal(b){
+  const first=b.name.split(' ')[0],amt=Number(b.deposit).toLocaleString();
+  const build=()=>{const i=+$('#dn-r').value,note=$('#dn-n').value.trim();return `Hello ${first}, thank you for booking with Gray Capture. ${REFUND_REASONS[i][1]}${note?' '+note:''} We are sorry we cannot go ahead with your booking${b.date?' on '+b.date:''}. Your deposit of GH₵ ${amt} will be refunded to the account you paid from. Refunds can take up to 10 working days to show, depending on your bank or Mobile Money provider. If you would rather move to another date, just reply to this message.`.replace(/\s+/g,' ').trim()};
+  openModal(`<h3>Deny and refund</h3><p class="s">${esc(b.name)} · ${esc(b.service)}${b.date?' · '+esc(b.date):''}<br>Deposit paid: GH₵ ${amt} · ${esc(b.payRef||'')}</p><div class="field"><label>Reason</label><select id="dn-r">${REFUND_REASONS.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('')}</select></div><div class="field"><label>Add a note (optional)</label><input id="dn-n" placeholder="For example, we could do the following Saturday"></div><div class="field"><label>Message to ${esc(first)}</label><textarea id="dn-m" rows="6" style="border:1px solid var(--light-gray);padding:8px"></textarea></div><p class="s">This marks the booking as <b>Refund due</b>. The money itself is sent back from your Paystack dashboard. This page then tracks it until you tap Mark as refunded.</p><div class="actions"><button class="btn" id="dn-e" style="padding:11px 18px">Deny, refund and email</button><button class="btn" id="dn-w" style="padding:11px 18px">Deny, refund and WhatsApp</button><button class="btn ghost" id="dn-o" style="padding:11px 18px;color:var(--carbon)">Deny and refund without sending</button></div><p class="s"><button id="dn-x" style="text-decoration:underline">Cancel</button></p>`);
+  const sync=()=>{$('#dn-m').value=build()};sync();$('#dn-r').onchange=sync;$('#dn-n').oninput=sync;$('#dn-x').onclick=closeModal;
+  const finish=async how=>{const why=REFUND_REASONS[+$('#dn-r').value][0];
+    try{await db.collection('bookings').doc(b.id).update({status:'refund_due',denyReason:why,deniedBy:ROLE.email,deniedAt:firebase.firestore.FieldValue.serverTimestamp(),refundAmount:Number(b.deposit),refundDueAt:firebase.firestore.FieldValue.serverTimestamp()});
+      logAct('Denied the paid booking of '+b.name+' and started a refund of GH₵ '+amt+' ('+why+(how?', sent by '+how:'')+')');
+      if(!ROLE.owner){try{await mail(EMAILJS.ownerTemplateId,{...mailBase(b),message:`${ROLE.name} cancelled this paid booking. A refund of GH₵ ${amt} is due. Payment reference: ${b.payRef||'none'}. Open the dashboard, then the Requests tab, to process it in Paystack.`,to_email:D.ownerEmail||OWNER_EMAIL})}catch(_){}}
+      closeModal();toast('Marked as refund due. Process it in Paystack.');renderDash('requests',true)}catch(err){toast('Could not do that: '+(err.code||err.message))}};
+  $('#dn-o').onclick=()=>finish('');
+  $('#dn-w').onclick=()=>{open(waLink(b.phone,$('#dn-m').value),'_blank');finish('WhatsApp')};
+  $('#dn-e').onclick=async()=>{try{await mail(EMAILJS.bookerTemplateId,{...mailBase(b),message:$('#dn-m').value,to_email:b.email});finish('email')}catch(e){toast('The email could not be sent. Try WhatsApp.')}};
+}
 function bindDash(el){
   el.onclick=async e=>{
-    const bt=e.target.closest('[data-rq],[data-tm],#tm-add');if(!bt)return;
+    const bt=e.target.closest('[data-rq],[data-tm],[data-ld],#tm-add');if(!bt)return;
     try{
       if(bt.id==='tm-add'){const name=$('#tm-name').value.trim(),email=$('#tm-email').value.trim().toLowerCase();if(!name||!/^\S+@\S+\.\S+$/.test(email)){toast('Enter a name and a valid email');return}
-        const perms={};$$('[data-np]').forEach(c=>perms[c.dataset.np]=c.checked);await db.collection('team').doc(email).set({name,email,perms,addedAt:firebase.firestore.FieldValue.serverTimestamp()});logAct('Added '+name+' to the team');toast(name+' added. Ask them to create a login with this email.');renderDash('team',true);return}
-      if(bt.dataset.tm==='del'){const em=bt.closest('.drow').dataset.email;if(confirm('Remove this person from the team?')){await db.collection('team').doc(em).delete();logAct('Removed '+teamName(em)+' from the team');renderDash('team',true)}return}
+        const perms={};$$('[data-np]').forEach(c=>perms[c.dataset.np]=c.checked);await db.collection('team').doc(email).set({name,email,perms,addedAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection('invites').doc(email).set({name,registered:false},{merge:true});logAct('Added '+name+' to the team');toast(name+' added. Ask them to tap Team login, enter this email, and choose a password.');renderDash('team',true);return}
+      if(bt.dataset.ld){const lr=bt.closest('.drow'),l=(D.leads||[]).find(x=>x.id===lr.dataset.lead);
+        if(bt.dataset.ld==='wa'&&l)open(waLink(l.phone,`Hello ${(l.name||'').split(' ')[0]||'there'}, this is Gray Capture. We saw you started a booking for ${l.service||'a session'}. Can we help you finish it or answer any questions?`),'_blank');
+        if(bt.dataset.ld==='del'&&l){await db.collection('leads').doc(l.id).delete();D.leads=D.leads.filter(x=>x.id!==l.id);renderDash('requests',false)}
+        return}
+      if(bt.dataset.tm==='del'){const em=bt.closest('.drow').dataset.email;if(confirm('Remove this person from the team?')){await db.collection('team').doc(em).delete();try{await db.collection('invites').doc(em).delete()}catch(_){}logAct('Removed '+teamName(em)+' from the team');renderDash('team',true)}return}
       const row=bt.closest('.drow'),id=row.dataset.id,b=D.rows.find(x=>x.id===id),act=bt.dataset.rq;
       const amt=()=>Math.round(+row.querySelector('.dep-in')?.value||0);
       if(act==='approve'||act==='update'){if(amt()<1){toast('Enter a deposit amount');return}
@@ -875,6 +1040,9 @@ function bindDash(el){
       else if(act==='copy'){await navigator.clipboard.writeText(payLink(id));toast('Pay link copied')}
       else if(act==='wa'){open(waLink(b.phone,`Hello ${b.name.split(' ')[0]}, your Gray Capture request is approved. Pay your deposit of GH₵ ${Number(row.querySelector('.dep-in').value).toLocaleString()} here, no need to fill the form again: ${payLink(id)}`),'_blank')}
       else if(act==='deny'){denyModal(b)}
+      else if(act==='refund'){refundModal(b)}
+      else if(act==='copyref'){await navigator.clipboard.writeText(b.payRef||'');toast('Payment reference copied. Search for it in Paystack, Transactions.')}
+      else if(act==='refunded'){if(confirm('Have you already sent the refund from your Paystack dashboard?')){await db.collection('bookings').doc(id).update({status:'refunded',refundedBy:ROLE.email,refundedAt:firebase.firestore.FieldValue.serverTimestamp()});logAct('Refund completed for '+b.name+' (GH₵ '+Number(b.refundAmount||b.deposit).toLocaleString()+')');toast('Marked as refunded');renderDash('requests',true)}}
       else if(act==='purge'&&confirm(b.status==='paid'?'This booking has a paid deposit. Deleting removes it from this list only. The payment stays in your Paystack dashboard. Delete it?':'Delete this booking for good?')){await db.collection('bookings').doc(id).delete();logAct('Deleted the request from '+b.name);renderDash(D.tab,true)}
     }catch(err){toast('Could not do that: '+(err.code||err.message))}};
   el.onchange=async e=>{const t=e.target;
@@ -894,6 +1062,8 @@ async function payPage(id){
   const sum=`<p class="s">${esc(b.service)}${b.package?' · '+esc(b.package):''}<br>${esc(b.date||'Date to be confirmed')}${b.location?' · '+esc(b.location):''}</p>`;
   const hi='<h3>Hello '+esc(b.name.split(' ')[0])+'</h3>';
   if(b.status==='paid'){show(hi+sum+'<p>Your deposit is received. Thank you. We will be in touch to finalise the details.</p><div class="actions">'+talk+'</div>');return}
+  if(b.status==='refund_due'){show(hi+sum+'<p>We are sorry, we could not go ahead with this booking. Your deposit is being refunded to the account you paid from. Refunds can take up to 10 working days to show.</p><div class="actions">'+talk+'</div>');return}
+  if(b.status==='refunded'){show(hi+sum+'<p>We are sorry we could not go ahead with this booking. Your deposit has been refunded to the account you paid from. It can take a few days to show.</p><div class="actions">'+talk+'</div>');return}
   if(b.status==='denied'){show(hi+sum+'<p>We are sorry, we could not take this booking. We would be glad to help with another date or service.</p><div class="actions">'+talk+'</div>');return}
   if(b.status!=='approved'){show(hi+sum+'<p>We are still reviewing your request. We will message you here as soon as it is approved.</p><div class="actions">'+talk+'</div>');return}
   show(hi+sum+`<p>Your request is approved. Your deposit to hold the date is:</p><div class="price" style="font-size:40px">GH₵ ${Number(b.deposit).toLocaleString()}</div><p class="s" id="pp-s"></p><div class="actions"><button class="btn" id="pp-pay">Pay deposit</button>${talk}</div>`);
