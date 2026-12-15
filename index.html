@@ -49,8 +49,6 @@ section{padding-block:clamp(72px,11vw,150px)}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--olive-ink);background:transparent}
-.on-dark .btn.ghost{color:var(--ivory);border-color:rgba(245,243,238,.45)}
-.on-dark .btn.ghost:hover{border-color:var(--ivory)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:36px}
 .cta-row .note{margin:0}
 .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}
@@ -519,7 +517,7 @@ footer{padding:70px 0 34px}
         <p class="note" style="margin:4px 0 12px">Pick one now so we can work out your deposit, or talk to <span class="tk-name"></span> and we will help you choose.</p>
         <div class="field"><label for="rv-svc">Service</label><select id="rv-svc"></select></div>
         <div class="field"><label for="rv-pkg">Package</label><select id="rv-pkg"></select></div>
-        <a class="btn ghost" id="kofiBtn" style="margin-top:6px" target="_blank" rel="noopener" href="#book">Talk to <span class="tk-name"></span> on WhatsApp</a>
+        <a class="btn ghost" id="kofiBtn" style="margin-top:6px" target="_blank" rel="noopener" href="#book">Talk to Kofi on WhatsApp</a>
       </div>
       <div class="dep">
         <div class="dep-row" style="justify-content:space-between"><div><strong style="font-weight:500">Deposit to hold your date</strong><div class="note" id="depNote" style="margin:2px 0 0">Half of your package price, worked out for you.</div></div><div class="price" id="depAmt" style="font-size:30px">Choose a package</div></div>
@@ -887,7 +885,7 @@ function rvFill(){const sv=$('#rv-svc'),pk=$('#rv-pkg');if(!sv)return;
   sv.innerHTML='<option value="">Choose a service</option>'+SERVICE_LIST.slice(0,7).map(x=>`<option>${esc(x)}</option>`).join('');sv.value=$('#f-service').value;
   const l=pkgList();pk.innerHTML=`<option value="">${l.length?'Choose a package':'Pick a service first'}</option>`+l.map((p,j)=>`<option value="${j}">${esc(tc(p.name))}, ${money(p.price)}</option>`).join('');pk.value=$('#f-pkg').value;
   const d=formData();$('#kofiBtn').href='https://wa.me/'+(window._wa||'')+'?text='+encodeURIComponent(`Hi ${TALK_NAME}, I am ${d.name||'a visitor'} and I am not sure which package suits my ${d.service&&d.service!=='Not Sure Yet'?d.service.toLowerCase():'booking'}. Can you help me choose?`);
-  $$('.tk-name').forEach(e=>e.textContent=TALK_NAME)}
+  $('#kofiBtn').textContent='Talk to '+TALK_NAME+' on WhatsApp';$$('.tk-name').forEach(e=>e.textContent=TALK_NAME)}
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='rv-svc'){$('#f-service').value=t.value;$('#f-pkg').value='';fillPkgs();rvFill();qSummary();saveLead(8)}
   if(t.id==='rv-pkg'){$('#f-pkg').value=t.value;updDep();renderPicks();rvFill();qSummary();saveLead(8)}});
